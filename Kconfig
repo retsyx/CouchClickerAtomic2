@@ -6,7 +6,8 @@ config CCA_SCREENKEY
 	select PWM
 	help
 	  Drive the ScreenKey displays described by the "cca,screenkeys"
-	  devicetree node. Each press of a ScreenKey's switch toggles its face.
+	  devicetree node. Each ScreenKey shows its uploaded image, or a
+	  default face when it has none.
 
 if CCA_SCREENKEY
 
@@ -25,11 +26,42 @@ config CCA_SCREENKEY_RESET_INIT_PRIORITY
 
 config CCA_SCREENKEY_THREAD_STACK_SIZE
 	int "Drawing thread stack size"
-	default 1024
+	default 1536
 
 config CCA_SCREENKEY_THREAD_PRIORITY
-	int "Drawing thread priority"
+	int "Drawing and image service thread priority"
 	default 10
+
+config CCA_SCREENKEY_IMAGES
+	bool "ScreenKey images uploaded over BLE"
+	default y
+	depends on ZMK_BLE
+	depends on $(dt_nodelabel_has_prop,screenkeys,image-partition)
+	select FLASH
+	select FLASH_MAP
+	help
+	  Keep one image per ScreenKey in the flash partition given by the
+	  screenkeys node's image-partition property, and accept images from
+	  bonded hosts through a custom GATT service.
+
+if CCA_SCREENKEY_IMAGES
+
+config CCA_SCREENKEY_IMAGES_THREAD_STACK_SIZE
+	int "Image service thread stack size"
+	default 1536
+
+# Fit a 240-byte image chunk (plus its offset) in one ATT write and one
+# link-layer packet. Zephyr's defaults allow only 62-byte writes.
+config BT_L2CAP_TX_MTU
+	default 247
+
+config BT_BUF_ACL_RX_SIZE
+	default 251
+
+config BT_CTLR_DATA_LENGTH_MAX
+	default 251
+
+endif # CCA_SCREENKEY_IMAGES
 
 module = CCA_SCREENKEY
 module-str = ScreenKey

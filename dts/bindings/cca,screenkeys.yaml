@@ -1,12 +1,18 @@
 description: |
   Waveshare 0.85" ScreenKeys. Each ScreenKey is a display (a
   sitronix,st7735r node on a shared SPI bus, with its own chip select) and a
-  switch wired into the ZMK key matrix. Each press of a ScreenKey's switch
-  toggles the face shown on its display.
+  switch wired into the ZMK key matrix. ScreenKey i shows image slot i, or a
+  default face while the slot is empty.
 
 compatible: "cca,screenkeys"
 
 properties:
+  image-partition:
+    type: phandle
+    description: |
+      Flash partition (a fixed-partitions child) holding one uploaded image
+      per ScreenKey. Omit it to show only the default face.
+
   reset-gpios:
     type: phandle-array
     description: |
