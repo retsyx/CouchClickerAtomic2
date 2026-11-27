@@ -8,7 +8,7 @@
 
 - When working on a feature, don't change ancillary items that are not directly related to the feature. If in doubt, ask.
 
-- Don't babble in documents. Only update documents with information that is pertinent to the long term understanding of Amity's architecture and codebase.
+- Don't babble in documents. Only update documents with information that is pertinent to the long term understanding of the architecture and codebase.
 
 - Do not byline commits with co-authorship.
 
