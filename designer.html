@@ -443,7 +443,7 @@ kbd {
     <p><b>Slots</b> are cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick the Slot tool (S) and click to place one; its center snaps to the grid like a key's. Each slot has its own size in mm, 8 × 1.5&nbsp;mm unless set otherwise under Slots, which works like <b>Key</b>: with slots selected it shows and changes their size. A slot only has to stay clear of other cutouts, so it can sit inside a key's footprint. Slots do not change the plate size.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
-    <p>While you place a key or slot, dashed guides run to existing key and slot centers that line up with it along X or Y. They only show alignment; nothing snaps to them.</p>
+    <p>While you place or move a key or slot, dashed guides run to other key and slot centers that line up with it along X or Y. They only show alignment; nothing snaps to them.</p>
     <h4>Mouse</h4>
     <dl class="shortcuts">
       <dt>Click / drag a key</dt><dd>Select it / move the selection (Select tool)</dd>
@@ -652,6 +652,7 @@ var KPGeometry = (function () {
   const display = { labels: true, footprints: true, dimensions: true };
   let labelEdit = null;               // { id, original } while the on-canvas label editor is open
   let focusId = null;                 // key that keyboard selection moves from (last key picked)
+  let nudgeGuide = { id: null, until: 0 }; // item that shows guides after an arrow-key move, and until when
   let fileHandle = null;              // File System Access handle of the open design, when available
   let savedDesign = '';               // serialized design at the last save/open, for the dirty flag
   let analysis = {
@@ -743,6 +744,7 @@ var KPGeometry = (function () {
   const selectedItems = () => selectedKeys().concat(selectedSlots());
   const isSlot = it => state.slots.includes(it);
   const keyById = id => state.keys.find(k => k.id === id);
+  const itemById = id => keyById(id) || state.slots.find(o => o.id === id);
   const describe = (nk, ns) => [nk ? plural(nk, 'key') : '', ns ? plural(ns, 'slot') : ''].filter(Boolean).join(' and ');
   const slotRectsMm = () => { const s = unitMm(); return state.slots.map(o => slotHole(o, s)); };
 
@@ -1138,6 +1140,9 @@ var KPGeometry = (function () {
     if (!sel.every(k => fitsAt(k, k.x + dx, k.y + dy, selection))) { toast('Blocked: that would be too close to another key or cutout.', 'error'); return; }
     for (const k of sel) { k.x += dx; k.y += dy; }
     commit('nudge:' + sel.map(k => k.id).sort((a, b) => a - b).join(','));
+    const f = (selection.has(focusId) && itemById(focusId)) || sel[0];
+    nudgeGuide = { id: f.id, until: Date.now() + 1200 };
+    setTimeout(requestRender, 1250);
   }
 
   // ---------------------------------------------------------------- keyboard selection
@@ -1483,11 +1488,13 @@ var KPGeometry = (function () {
     return [gx, gy];
   }
 
-  // Alignment guides while placing: a dashed line from the new cutout's center through every existing
-  // key or slot center with exactly the same X or Y, with a mark on each. Nothing snaps to them.
-  function drawGuides(gx, gy) {
+  // Alignment guides while placing or moving: a dashed line from the cutout's center through every
+  // other key or slot center with exactly the same X or Y, with a mark on each. Items in exclude (the
+  // ones moving along with it) are skipped. Nothing snaps to them.
+  function drawGuides(gx, gy, exclude) {
     const step = unitMm(), sx = w2sx(gx * step), sy = w2sy(gy * step), col = [], row = [];
     for (const it of state.keys.concat(state.slots)) {
+      if (exclude && exclude.has(it.id)) continue;
       if (it.x === gx && it.y !== gy) col.push(w2sy(it.y * step));
       else if (it.y === gy && it.x !== gx) row.push(w2sx(it.x * step));
     }
@@ -1624,6 +1631,13 @@ var KPGeometry = (function () {
 
     const g = ghostPos();
     if (g) drawGuides(...g);
+    else {
+      // Moving: guides from the dragged item, or after an arrow-key move from the last item picked.
+      let mv = null;
+      if (pointer && pointer.mode === 'move' && pointer.moved) mv = itemById(pointer.anchorId);
+      else if (!pointer && selection.has(nudgeGuide.id) && Date.now() < nudgeGuide.until) mv = itemById(nudgeGuide.id);
+      if (mv) drawGuides(mv.x, mv.y, selection);
+    }
     if (g && tool === 'slot') {
       const [gx, gy] = g, ok = canPlaceSlot(gx, gy, newSlot.w, newSlot.h), go = { x: gx, y: gy, w: newSlot.w, h: newSlot.h };
       const x = w2sx(gx * step), y = w2sy(gy * step);
