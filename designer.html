@@ -194,6 +194,9 @@ select:focus, .num:focus, .txt:focus { outline: none; border-color: var(--accent
 .block-row { display: flex; align-items: center; gap: 8px; }
 .block-row label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
 .block-row .num { width: 50px; }
+#slotRow .num { width: 64px; }
+.block-row .unit { color: var(--muted); }
+.block-row.on-sel label, .block-row.on-sel .unit { color: var(--accent); }
 
 /* ---------- stage overlays ---------- */
 .zoombar {
@@ -254,6 +257,10 @@ kbd {
 }
 .dlg-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
 
+/* Narrower windows: the brand keeps its icon, then the tools keep their icons, so the toolbar stays on one row. */
+@media (max-width: 1500px) { .brand span { display: none; } }
+@media (max-width: 1400px) { .seg button span { display: none; } }
+
 @media (max-width: 820px) {
   .main { flex-direction: column-reverse; }
   .sidebar { width: auto; height: 40%; border-right: 0; border-top: 1px solid var(--border); }
@@ -271,6 +278,7 @@ kbd {
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
   <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-7.5L21 10z"/><path d="M13.5 13.5l6 6"/></symbol>
   <symbol id="i-add" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-slot" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1.5"/></symbol>
   <symbol id="i-erase" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
@@ -306,6 +314,7 @@ kbd {
   <div class="seg" role="group" aria-label="Tool">
     <button data-tool="select" aria-pressed="true" title="Select &amp; move keys (V)"><svg class="ic"><use href="#i-select"/></svg><span>Select</span></button>
     <button data-tool="add" aria-pressed="false" title="Add keys (A)"><svg class="ic"><use href="#i-add"/></svg><span>Add</span></button>
+    <button data-tool="slot" aria-pressed="false" title="Add slots: cutouts that are not keys (S)"><svg class="ic"><use href="#i-slot"/></svg><span>Slot</span></button>
     <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
   </div>
   <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select></label>
@@ -331,7 +340,7 @@ kbd {
       <h2>Selection</h2>
       <p class="muted" id="selNone">Nothing selected. Click a key, press <kbd>Tab</kbd>, or drag a box around several.</p>
       <div id="selOne" hidden>
-        <label class="field wide"><span>Label</span><input class="txt" id="selLabel" type="text" maxlength="24" spellcheck="false" autocomplete="off" placeholder="e.g. Esc, F1, Play"></label>
+        <label class="field wide" id="selLabelRow"><span>Label</span><input class="txt" id="selLabel" type="text" maxlength="24" spellcheck="false" autocomplete="off" placeholder="e.g. Esc, F1, Play"></label>
         <div class="xy">
           <span></span><span class="hdr">u</span><span class="hdr">mm</span>
           <span>X</span><input class="num" id="selXu" type="number"><input class="num" id="selXmm" type="number" step="any">
@@ -339,7 +348,7 @@ kbd {
         </div>
         <p class="hint" id="selDims"></p>
       </div>
-      <p class="muted" id="selMany" hidden><b id="selCount"></b> keys selected · <span id="selSize" class="mono"></span></p>
+      <p class="muted" id="selMany" hidden><b id="selCount"></b> <span id="selWhat">keys</span> selected · <span id="selSize" class="mono"></span></p>
       <div class="actions" id="selActions" hidden>
         <button class="btn sm" id="btnDup" title="Duplicate (Mod+D)"><svg class="ic"><use href="#i-copy"/></svg>Duplicate</button>
         <button class="btn sm danger" id="btnDel" title="Remove (Delete)"><svg class="ic"><use href="#i-trash"/></svg>Remove</button>
@@ -351,6 +360,7 @@ kbd {
       <h2>Plate</h2>
       <dl class="kv">
         <dt>Keys</dt><dd id="sumKeys">0</dd>
+        <dt>Slots</dt><dd id="sumSlots">0</dd>
         <dt>Size</dt><dd id="sumSize">—</dd>
         <dt>Thickness</dt><dd id="sumThick">—</dd>
         <dt>Edge wall</dt><dd id="sumEdge">—</dd>
@@ -369,6 +379,17 @@ kbd {
         <button class="btn sm" id="btnClearLabels" title="Clear the labels of the selected keys (or all keys)">Clear</button>
       </div>
       <p class="hint">Number and Clear apply to the selected keys, or to every key when nothing is selected.</p>
+    </section>
+
+    <section class="section">
+      <h2>Slots</h2>
+      <p class="hint" style="margin-top:0">Cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick <b>Slot</b> (S) and click to place one. Its center snaps to the grid, and it only has to stay clear of other cutouts.</p>
+      <div class="block-row" id="slotRow">
+        <label>W <input class="num" id="slotW" type="number" min="0.1" max="100" step="0.1" placeholder="–"></label>
+        <label>H <input class="num" id="slotH" type="number" min="0.1" max="100" step="0.1" placeholder="–"></label>
+        <span class="unit">mm</span>
+      </div>
+      <p class="hint" id="slotInfo"></p>
     </section>
 
     <section class="section">
@@ -417,6 +438,7 @@ kbd {
     <h3 id="helpTitle">Key Plate Designer</h3>
     <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
     <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.125, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
+    <p><b>Slots</b> are cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick the Slot tool (S) and click to place one; its center snaps to the grid like a key's. Each slot has its own size in mm, 8 × 1.5&nbsp;mm unless set otherwise under Slots, which works like <b>Key</b>: with slots selected it shows and changes their size. A slot only has to stay clear of other cutouts, so it can sit inside a key's footprint. Slots do not change the plate size.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
     <h4>Mouse</h4>
@@ -426,13 +448,14 @@ kbd {
       <dt><kbd>Shift</kbd> + click</dt><dd>Add a key to the selection, or take it out</dd>
       <dt>Drag on empty space</dt><dd>Box-select (Select tool)</dd>
       <dt>Click / drag</dt><dd>Place keys; dragging places a straight row or column (Add tool)</dd>
-      <dt>Right-click a key</dt><dd>Remove it (any tool)</dd>
+      <dt>Click</dt><dd>Place a slot (Slot tool)</dd>
+      <dt>Right-click a key or slot</dt><dd>Remove it (any tool)</dd>
       <dt>Scroll · <kbd>Space</kbd> + drag · middle drag</dt><dd>Pan</dd>
       <dt><kbd>Mod</kbd> + scroll · pinch</dt><dd>Zoom</dd>
     </dl>
     <h4>Keyboard</h4>
     <dl class="shortcuts">
-      <dt><kbd>V</kbd> <kbd>A</kbd> <kbd>E</kbd></dt><dd>Select, Add, Remove tool</dd>
+      <dt><kbd>V</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>E</kbd></dt><dd>Select, Add, Slot, Remove tool</dd>
       <dt><kbd>Enter</kbd></dt><dd>Label the selected key</dd>
       <dt><kbd>Tab</kbd> · <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>While labeling: save and go to the next / previous key, row by row</dd>
       <dt><kbd>Tab</kbd> · <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>Select the next / previous key, row by row</dd>
@@ -447,7 +470,7 @@ kbd {
       <dt><kbd>Esc</kbd></dt><dd>Cancel a drag, deselect all</dd>
     </dl>
     <h4>Files</h4>
-    <p>Designs are saved as JSON with the parameters, key centers, key sizes and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in u from the origin (+Y down) and in millimetres. Changing the spacing keeps keys at the same positions in u, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
+    <p>Designs are saved as JSON with the parameters, key centers, key sizes, key labels and slots. Labels are for reference only and are not part of the STL. Key positions are stored in u from the origin (+Y down) and in millimetres. Changing the spacing keeps keys at the same positions in u, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
     <div class="dlg-foot"><button class="btn" id="helpClose">Close</button></div>
   </div>
 </dialog>
@@ -476,17 +499,20 @@ var KPGeometry = (function () {
   // Splits the plate into a grid of cells along every plate and cutout edge and marks each cell
   // solid or open. Output coordinates have the plate corner at the origin and +Y up, so the model's
   // top view matches the design view. Overlapping cutouts and cutouts past the plate edge are handled
-  // naturally: they simply open more cells.
-  function plateCells(centers, cutout, margin) {
+  // naturally: they simply open more cells. extra: more rectangular holes { x, y, w, h } (center and
+  // size) that do not size the plate.
+  function plateCells(centers, cutout, margin, extra) {
     const b = plateBounds(centers, margin);
     if (!b) return null;
     const q = v => Math.round(v * 1e6) / 1e6;
     const W = q(b.x1 - b.x0), H = q(b.y1 - b.y0);
     if (!(W > 0 && H > 0)) return null;
-    const h = cutout / 2, holes = [], xs = new Set([0, W]), ys = new Set([0, H]);
-    for (const c of centers) {
-      const x0 = q(Math.max(0, c.x - h - b.x0)), x1 = q(Math.min(W, c.x + h - b.x0));
-      const y0 = q(Math.max(0, b.y1 - c.y - h)), y1 = q(Math.min(H, b.y1 - c.y + h));
+    const rects = centers.map(c => ({ x: c.x, y: c.y, w: cutout, h: cutout })).concat(extra || []);
+    const holes = [], xs = new Set([0, W]), ys = new Set([0, H]);
+    for (const r of rects) {
+      const hw = r.w / 2, hh = r.h / 2;
+      const x0 = q(Math.max(0, r.x - hw - b.x0)), x1 = q(Math.min(W, r.x + hw - b.x0));
+      const y0 = q(Math.max(0, b.y1 - r.y - hh)), y1 = q(Math.min(H, b.y1 - r.y + hh));
       if (!(x1 > x0 && y1 > y0)) continue;
       holes.push([x0, y0, x1, y1]);
       xs.add(x0); xs.add(x1); ys.add(y0); ys.add(y1);
@@ -502,8 +528,8 @@ var KPGeometry = (function () {
     return { W, H, X, Y, nx, ny, solid, holes: holes.length };
   }
 
-  function solidArea(centers, cutout, margin) {
-    const g = plateCells(centers, cutout, margin);
+  function solidArea(centers, cutout, margin, extra) {
+    const g = plateCells(centers, cutout, margin, extra);
     if (!g) return 0;
     let a = 0;
     for (let j = 0; j < g.ny; j++) {
@@ -517,8 +543,8 @@ var KPGeometry = (function () {
   // plus a wall on every side that borders an open cell or the outside. Because every face is split
   // on the same cell grid there are no T-junctions. Returns 12 floats per triangle: normal, then three
   // counter-clockwise vertices (seen from outside).
-  function buildPlateMesh(centers, cutout, margin, thickness) {
-    const g = plateCells(centers, cutout, margin);
+  function buildPlateMesh(centers, cutout, margin, thickness, extra) {
+    const g = plateCells(centers, cutout, margin, extra);
     if (!g) return null;
     const { X, Y, nx, ny, solid } = g, T = thickness, out = [];
     const isSolid = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && solid[j * nx + i] === 1;
@@ -579,6 +605,7 @@ var KPGeometry = (function () {
   // changing the grid never moves a key.
   const FINE = 64;
   const GRID_CHOICES = [1, 2, 4, 8, 16, 32, 64];
+  const SLOT_DEFAULT = Object.freeze({ w: 8, h: 1.5 }); // mm: a ScreenKey ribbon cable slot
   const SIZE_CHOICES = Array.from({ length: 23 }, (_, i) => (i + 2) / 8); // key sizes in u: 0.25 … 3 in steps of 1/8
   const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
   const PX_PER_MM = 96 / 25.4;
@@ -600,6 +627,8 @@ var KPGeometry = (function () {
     warnings: $('warnings'), emptyHint: $('emptyHint'), zoomLabel: $('zoomLabel'), stHint: $('stHint'), stCursor: $('stCursor'),
     toast: $('toast'), drop: $('dropOverlay'), fileInput: $('fileInput'), help: $('helpDialog'),
     selLabel: $('selLabel'), labelEditor: $('labelEditor'), selDims: $('selDims'), newW: $('newW'), newH: $('newH'), sizePick: $('sizePick'),
+    sumSlots: $('sumSlots'), selLabelRow: $('selLabelRow'), selWhat: $('selWhat'),
+    slotW: $('slotW'), slotH: $('slotH'), slotRow: $('slotRow'), slotInfo: $('slotInfo'),
   };
   const PARAM_INPUTS = {
     cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pGrid'),
@@ -609,10 +638,12 @@ var KPGeometry = (function () {
   // ---------------------------------------------------------------- state
   // Keys are { id, x, y, w, h, label }. Positions are integers in 1/FINE of the key spacing; +Y is down.
   // w, h are the key's size in u (its footprint, centered on the key), fixed when it is placed.
-  const state = { name: 'untitled-plate', params: { ...DEFAULTS }, keys: [], nextId: 1 };
+  // Slots are { id, x, y, w, h }: cutouts that are not keys, placed like keys, with w, h in mm.
+  const state = { name: 'untitled-plate', params: { ...DEFAULTS }, keys: [], slots: [], nextId: 1 };
   let selection = new Set();
   let tool = 'select';
   const newSize = { w: 1, h: 1 };     // size of keys being placed, in u
+  const newSlot = { ...SLOT_DEFAULT }; // size of slots being placed, in mm
   const view = { scale: 4, ox: 0, oy: 0 }; // CSS px per mm, screen position of the design origin
   let initialView = null;             // view restored from the autosave, if any
   const display = { labels: true, footprints: true, dimensions: true };
@@ -620,7 +651,10 @@ var KPGeometry = (function () {
   let focusId = null;                 // key that keyboard selection moves from (last key picked)
   let fileHandle = null;              // File System Access handle of the open design, when available
   let savedDesign = '';               // serialized design at the last save/open, for the dirty flag
-  let analysis = { invalid: new Set(), overlaps: 0, minWeb: Infinity, minEdge: 0, bounds: null, area: 0 };
+  let analysis = {
+    invalid: new Set(), tooClose: new Set(), badSlots: new Set(), outside: new Set(),
+    overlaps: 0, minWeb: Infinity, keyEdge: 0, slotEdge: Infinity, minEdge: 0, bounds: null, area: 0,
+  };
   let pointer = null;                 // active drag gesture
   const hover = { sx: 0, sy: 0, inside: false, keyId: null };
   let spaceDown = false;
@@ -642,6 +676,7 @@ var KPGeometry = (function () {
     return s;
   }
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
+  const slotMm = (v, fallback) => (Number.isFinite(v) && v >= 0.1 && v <= 100 ? Math.round(v * 1000) / 1000 : fallback);
   const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 8) / 8, 0.25, 3) : 1);
   const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -661,14 +696,27 @@ var KPGeometry = (function () {
   // need at least the spacing along X or Y.
   const conflicts = (a, b) =>
     2 * Math.abs(a.x - b.x) < (a.w + b.w) * FINE && 2 * Math.abs(a.y - b.y) < (a.h + b.h) * FINE;
+  // Cutout rectangles in mm, { x, y, w, h } centered on the key or slot.
+  const keyHole = (k, s = unitMm()) => ({ x: k.x * s, y: k.y * s, w: state.params.cutoutSize, h: state.params.cutoutSize });
+  const slotHole = (o, s = unitMm()) => ({ x: o.x * s, y: o.y * s, w: o.w, h: o.h });
+  // Cutouts may touch but not overlap.
+  const holesOverlap = (a, b) => 2 * Math.abs(a.x - b.x) < a.w + b.w - 1e-6 && 2 * Math.abs(a.y - b.y) < a.h + b.h - 1e-6;
+  // A key fits where its footprint clears other keys' footprints and its cutout clears every slot.
   function canPlace(x, y, w, h, ignore) {
-    const c = { x, y, w, h };
-    for (const k of state.keys) {
-      if (ignore && ignore.has(k.id)) continue;
-      if (conflicts(k, c)) return false;
-    }
+    const c = { x, y, w, h }, hole = keyHole(c);
+    for (const k of state.keys) if (!(ignore && ignore.has(k.id)) && conflicts(k, c)) return false;
+    for (const o of state.slots) if (!(ignore && ignore.has(o.id)) && holesOverlap(hole, slotHole(o))) return false;
     return true;
   }
+  // A slot has no footprint: it fits wherever its cutout clears every other cutout.
+  function canPlaceSlot(x, y, w, h, ignore) {
+    const hole = slotHole({ x, y, w, h });
+    for (const k of state.keys) if (!(ignore && ignore.has(k.id)) && holesOverlap(hole, keyHole(k))) return false;
+    for (const o of state.slots) if (!(ignore && ignore.has(o.id)) && holesOverlap(hole, slotHole(o))) return false;
+    return true;
+  }
+  // Whether a key or slot would fit at (x, y); ignore must include its own id.
+  const fitsAt = (it, x, y, ignore) => (isSlot(it) ? canPlaceSlot : canPlace)(x, y, it.w, it.h, ignore);
   function keyAt(wx, wy) {
     const step = unitMm(), D = state.params.keySpacing;
     let best = null, bd = Infinity;
@@ -688,7 +736,23 @@ var KPGeometry = (function () {
     return state.keys.map(k => ({ x: k.x * s, y: k.y * s, ex: (Math.max(0, k.w - 1) * D) / 2, ey: (Math.max(0, k.h - 1) * D) / 2 }));
   };
   const selectedKeys = () => state.keys.filter(k => selection.has(k.id));
+  const selectedSlots = () => state.slots.filter(o => selection.has(o.id));
+  const selectedItems = () => selectedKeys().concat(selectedSlots());
+  const isSlot = it => state.slots.includes(it);
   const keyById = id => state.keys.find(k => k.id === id);
+  const describe = (nk, ns) => [nk ? plural(nk, 'key') : '', ns ? plural(ns, 'slot') : ''].filter(Boolean).join(' and ');
+  const slotRectsMm = () => { const s = unitMm(); return state.slots.map(o => slotHole(o, s)); };
+
+  // The slot or key under a design point. Slots come first, with a few pixels of slack as they are thin.
+  function itemAt(wx, wy) {
+    const s = unitMm(), tol = 4 / view.scale;
+    let best = null, bd = Infinity;
+    for (const o of state.slots) {
+      const dx = Math.abs(wx - o.x * s), dy = Math.abs(wy - o.y * s);
+      if (dx <= o.w / 2 + tol && dy <= o.h / 2 + tol && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = o; }
+    }
+    return best || keyAt(wx, wy);
+  }
 
   // Row-by-row, left-to-right order. Keys less than 3/4 of a spacing below the top of a row count as
   // part of that row, so column-staggered layouts still read across.
@@ -705,32 +769,50 @@ var KPGeometry = (function () {
 
   function analyze() {
     const p = state.params, keys = state.keys, step = unitMm(), c = p.cutoutSize;
-    const invalid = new Set();
-    let overlaps = 0, minWeb = Infinity;
+    const invalid = new Set(), tooClose = new Set(), badSlots = new Set(), outside = new Set();
     for (let i = 0; i < keys.length; i++) {
-      const a = keys[i];
       for (let j = i + 1; j < keys.length; j++) {
-        const b = keys[j], dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
-        if (conflicts(a, b)) { invalid.add(a.id); invalid.add(b.id); }
-        const gx = dx * step - c, gy = dy * step - c;
+        if (conflicts(keys[i], keys[j])) { tooClose.add(keys[i].id); tooClose.add(keys[j].id); }
+      }
+    }
+    // Webs between all cutouts; a slot may not overlap another cutout.
+    const holes = keys.map(k => ({ id: k.id, slot: false, ...keyHole(k, step) }))
+      .concat(state.slots.map(o => ({ id: o.id, slot: true, ...slotHole(o, step) })));
+    let overlaps = 0, minWeb = Infinity;
+    for (let i = 0; i < holes.length; i++) {
+      const a = holes[i];
+      for (let j = i + 1; j < holes.length; j++) {
+        const b = holes[j];
+        const gx = Math.abs(a.x - b.x) - (a.w + b.w) / 2, gy = Math.abs(a.y - b.y) - (a.h + b.h) / 2;
         const web = gx > 0 || gy > 0 ? Math.hypot(Math.max(gx, 0), Math.max(gy, 0)) : 0;
         if (web < 1e-6) overlaps++;
         if (web < minWeb) minWeb = web;
+        if ((a.slot || b.slot) && holesOverlap(a, b)) {
+          for (const q of [a, b]) { invalid.add(q.id); if (q.slot) badSlots.add(q.id); }
+        }
       }
     }
-    const centers = centersMm(), bounds = KPGeometry.plateBounds(centers, p.plateMargin);
-    // Narrowest plate edge beside a cutout.
-    let minEdge = p.plateMargin - c / 2;
+    const centers = centersMm(), slotRects = holes.filter(q => q.slot), bounds = KPGeometry.plateBounds(centers, p.plateMargin);
+    // Narrowest plate edge beside a cutout. Slots do not size the plate, so they can reach past it.
+    let keyEdge = p.plateMargin - c / 2, slotEdge = Infinity;
     if (bounds) {
-      minEdge = Infinity;
-      for (const q of centers) minEdge = Math.min(minEdge, q.x - bounds.x0, bounds.x1 - q.x, q.y - bounds.y0, bounds.y1 - q.y);
-      minEdge -= c / 2;
+      keyEdge = Infinity;
+      for (const q of centers) keyEdge = Math.min(keyEdge, q.x - bounds.x0, bounds.x1 - q.x, q.y - bounds.y0, bounds.y1 - q.y);
+      keyEdge -= c / 2;
+      for (const r of slotRects) {
+        const e = Math.min(r.x - r.w / 2 - bounds.x0, bounds.x1 - r.x - r.w / 2, r.y - r.h / 2 - bounds.y0, bounds.y1 - r.y - r.h / 2);
+        if (e < -1e-6) { outside.add(r.id); invalid.add(r.id); } else slotEdge = Math.min(slotEdge, e);
+      }
     }
-    analysis = { invalid, overlaps, minWeb, minEdge, bounds, area: KPGeometry.solidArea(centers, c, p.plateMargin) };
+    for (const id of tooClose) invalid.add(id);
+    analysis = {
+      invalid, tooClose, badSlots, outside, overlaps, minWeb, keyEdge, slotEdge, minEdge: Math.min(keyEdge, slotEdge), bounds,
+      area: KPGeometry.solidArea(centers, c, p.plateMargin, slotRects),
+    };
   }
 
   // ---------------------------------------------------------------- history & persistence
-  const snapshotState = () => JSON.stringify({ p: state.params, k: state.keys, n: state.nextId });
+  const snapshotState = () => JSON.stringify({ p: state.params, k: state.keys, s: state.slots, n: state.nextId });
 
   function resetHistory() { history.stack = [snapshotState()]; history.index = 0; }
 
@@ -761,8 +843,9 @@ var KPGeometry = (function () {
     lastCommit = { tag: null, time: 0 };
     state.params = { ...d.p };
     state.keys = d.k.map(k => ({ ...k }));
+    state.slots = d.s.map(o => ({ ...o }));
     state.nextId = d.n;
-    const ids = new Set(state.keys.map(k => k.id));
+    const ids = new Set(state.keys.concat(state.slots).map(k => k.id));
     selection = new Set([...selection].filter(id => ids.has(id)));
     syncParamInputs(true);
     changed();
@@ -773,22 +856,26 @@ var KPGeometry = (function () {
 
   function designObject() {
     const step = unitMm();
-    const keys = state.keys.slice().sort((a, b) => a.y - b.y || a.x - b.x);
+    const order = (a, b) => a.y - b.y || a.x - b.x;
+    const keys = state.keys.slice().sort(order), slots = state.slots.slice().sort(order);
     return {
       format: FORMAT,
       version: 2,
       name: state.name,
       units: 'mm',
       params: { ...state.params },
-      keyPositions: 'x, y: centers in u (multiples of keySpacing) from the origin, +y down; w, h: key size in u, centered on the key; xMm, yMm: the centers in mm',
+      keyPositions: 'x, y: centers in u (multiples of keySpacing) from the origin, +y down; xMm, yMm: the same centers in mm. keys: w, h: key size in u, centered on the key. slots (cutouts that are not keys): wMm, hMm: cutout size in mm',
       keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x / FINE + 0, y: k.y / FINE + 0, w: k.w, h: k.h, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
+      slots: slots.map(o => ({ x: o.x / FINE + 0, y: o.y / FINE + 0, wMm: o.w, hMm: o.h, xMm: r4(o.x * step), yMm: r4(o.y * step) })),
     };
   }
-  // One key per line in the saved file.
+  // One key or slot per line in the saved file.
   function serializeDesign() {
     return JSON.stringify(designObject(), null, 2).replace(
       /\{\s+(?:("label": "(?:[^"\\]|\\.)*"),\s+)?("x": [^,]+),\s+("y": [^,]+),\s+("w": [^,]+),\s+("h": [^,]+),\s+("xMm": [^,]+),\s+("yMm": [^\s}]+)\s+\}/g,
-      (m, label, ...f) => `{ ${label ? label + ', ' : ''}${f.slice(0, 6).join(', ')} }`) + '\n';
+      (m, label, ...f) => `{ ${label ? label + ', ' : ''}${f.slice(0, 6).join(', ')} }`).replace(
+      /\{\s+("x": [^,]+),\s+("y": [^,]+),\s+("wMm": [^,]+),\s+("hMm": [^,]+),\s+("xMm": [^,]+),\s+("yMm": [^\s}]+)\s+\}/g,
+      (m, ...f) => `{ ${f.slice(0, 6).join(', ')} }`) + '\n';
   }
   const isDirty = () => serializeDesign() !== savedDesign;
 
@@ -806,23 +893,29 @@ var KPGeometry = (function () {
     if (div >= 1) params.gridDivisions = GRID_CHOICES.filter(g => g <= div).pop();
     const perU = d.version === 1 ? (div >= 1 ? div : DEFAULTS.gridDivisions) : 1;
     const toFine = v => Math.round((v * FINE) / perU) + 0;
-    const step = params.keySpacing / FINE, keys = [];
+    const step = params.keySpacing / FINE, keys = [], slots = [];
+    const pos = (k, a) => (Number.isFinite(k[a]) ? toFine(k[a]) : Number.isFinite(k[a + 'Mm']) ? Math.round(k[a + 'Mm'] / step) : NaN);
     for (const k of d.keys) {
       if (!k || typeof k !== 'object') continue;
-      const x = Number.isFinite(k.x) ? toFine(k.x) : Number.isFinite(k.xMm) ? Math.round(k.xMm / step) : NaN;
-      const y = Number.isFinite(k.y) ? toFine(k.y) : Number.isFinite(k.yMm) ? Math.round(k.yMm / step) : NaN;
+      const x = pos(k, 'x'), y = pos(k, 'y');
       const label = typeof k.label === 'string' ? k.label.trim().slice(0, MAX_LABEL) : '';
       if (Number.isFinite(x) && Number.isFinite(y)) keys.push({ x, y, w: sizeOf(k.w), h: sizeOf(k.h), label });
     }
+    for (const o of Array.isArray(d.slots) ? d.slots : []) {
+      if (!o || typeof o !== 'object') continue;
+      const x = pos(o, 'x'), y = pos(o, 'y');
+      if (Number.isFinite(x) && Number.isFinite(y)) slots.push({ x, y, w: slotMm(o.wMm, SLOT_DEFAULT.w), h: slotMm(o.hMm, SLOT_DEFAULT.h) });
+    }
     const name = typeof d.name === 'string' && d.name.trim() ? d.name.trim() : (fallbackName || 'untitled-plate');
-    return { name, params, keys };
+    return { name, params, keys, slots };
   }
 
   function applyDesign(d) {
     state.name = d.name;
     state.params = { ...d.params };
     state.keys = d.keys.map((k, i) => ({ id: i + 1, x: k.x, y: k.y, w: k.w, h: k.h, label: k.label || '' }));
-    state.nextId = state.keys.length + 1;
+    state.slots = d.slots.map((o, i) => ({ id: d.keys.length + i + 1, x: o.x, y: o.y, w: o.w, h: o.h }));
+    state.nextId = state.keys.length + state.slots.length + 1;
     selection = new Set();
     els.name.value = state.name;
     syncParamInputs(true);
@@ -833,7 +926,7 @@ var KPGeometry = (function () {
   function autosave() {
     try {
       localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
-        design: serializeDesign(), saved: savedDesign, view: { ...view }, display: { ...display }, newSize: { ...newSize },
+        design: serializeDesign(), saved: savedDesign, view: { ...view }, display: { ...display }, newSize: { ...newSize }, newSlot: { ...newSlot },
       }));
     } catch (e) { /* storage unavailable: nothing to do */ }
   }
@@ -847,6 +940,7 @@ var KPGeometry = (function () {
       savedDesign = a.saved === a.design ? serializeDesign() : typeof a.saved === 'string' ? a.saved : '';
       if (a.display) for (const k of Object.keys(display)) display[k] = a.display[k] !== false;
       if (a.newSize) { newSize.w = sizeOf(a.newSize.w); newSize.h = sizeOf(a.newSize.h); }
+      if (a.newSlot) { newSlot.w = slotMm(a.newSlot.w, SLOT_DEFAULT.w); newSlot.h = slotMm(a.newSlot.h, SLOT_DEFAULT.h); }
       const v = a.view;
       const restoredView = v && [v.scale, v.ox, v.oy].every(Number.isFinite) ? { scale: clamp(v.scale, MIN_SCALE, MAX_SCALE), ox: v.ox, oy: v.oy } : null;
       return { view: restoredView };
@@ -892,7 +986,7 @@ var KPGeometry = (function () {
   }
 
   function confirmDiscard(action) {
-    return !isDirty() || !state.keys.length || confirm(`The current design has unsaved changes. ${action} anyway?`);
+    return !isDirty() || !(state.keys.length || state.slots.length) || confirm(`The current design has unsaved changes. ${action} anyway?`);
   }
 
   async function openDesign() {
@@ -920,7 +1014,7 @@ var KPGeometry = (function () {
       savedDesign = serializeDesign();
       commit();
       fitView();
-      toast(`Opened ${fileName || d.name} · ${plural(d.keys.length, 'key')}`);
+      toast(`Opened ${fileName || d.name} · ${describe(d.keys.length, d.slots.length) || 'no keys'}`);
     } catch (e) {
       toast(e.message || 'Could not open that file.', 'error');
     }
@@ -929,6 +1023,7 @@ var KPGeometry = (function () {
   function newDesign() {
     if (!confirmDiscard('Start a new design')) return;
     state.keys = [];
+    state.slots = [];
     state.name = 'untitled-plate';
     els.name.value = state.name;
     selection = new Set();
@@ -940,12 +1035,12 @@ var KPGeometry = (function () {
 
   async function exportSTL() {
     if (!state.keys.length) { toast('Add some keys first.', 'error'); return; }
-    if (analysis.invalid.size && !confirm(`${plural(analysis.invalid.size, 'key')} are closer than the minimum spacing. Export anyway?`)) return;
+    if (analysis.invalid.size && !confirm('Some keys or slots are too close or past the plate edge (shown in red). Export anyway?')) return;
     const p = state.params;
-    const mesh = KPGeometry.buildPlateMesh(centersMm(), p.cutoutSize, p.plateMargin, p.plateThickness);
+    const mesh = KPGeometry.buildPlateMesh(centersMm(), p.cutoutSize, p.plateMargin, p.plateThickness, slotRectsMm());
     if (!mesh || !mesh.triangles) { toast('Nothing to export: the plate has no solid area.', 'error'); return; }
     const dims = `${fmt(mesh.width, 2)} × ${fmt(mesh.height, 2)} × ${fmt(p.plateThickness, 2)} mm`;
-    const buf = KPGeometry.encodeBinarySTL(mesh.data, `${safeName()}: ${state.keys.length} keys, ${num(mesh.width, 2)}x${num(mesh.height, 2)}x${num(p.plateThickness, 2)} mm`);
+    const buf = KPGeometry.encodeBinarySTL(mesh.data, `${safeName()}: ${describe(state.keys.length, state.slots.length)}, ${num(mesh.width, 2)}x${num(mesh.height, 2)}x${num(p.plateThickness, 2)} mm`);
     const blob = new Blob([buf], { type: 'model/stl' }), suggested = safeName() + '.stl';
     let saved = null;
     if (window.showSaveFilePicker) {
@@ -988,32 +1083,56 @@ var KPGeometry = (function () {
     return true;
   }
 
+  // Placing a slot clears the selection too.
+  function addSlot(x, y) {
+    const { w, h } = newSlot;
+    if (!canPlaceSlot(x, y, w, h)) return false;
+    state.slots.push({ id: state.nextId++, x, y, w, h });
+    selection = new Set();
+    return true;
+  }
+
+  // Resizes the selected slots about their centers, unless one would then overlap a cutout it did
+  // not overlap before.
+  function resizeSlots(dim, v) {
+    const sel = selectedSlots(), s = unitMm(), resized = o => (selection.has(o.id) ? { ...o, [dim]: v } : o);
+    for (const o of sel) {
+      const a0 = slotHole(o, s), a1 = slotHole(resized(o), s);
+      for (const k of state.keys) { const kh = keyHole(k, s); if (holesOverlap(a1, kh) && !holesOverlap(a0, kh)) return false; }
+      for (const q of state.slots) if (q !== o && holesOverlap(a1, slotHole(resized(q), s)) && !holesOverlap(a0, slotHole(q, s))) return false;
+    }
+    for (const o of sel) o[dim] = v;
+    commit();
+    return true;
+  }
+
   function removeIds(ids) {
-    const before = state.keys.length;
+    const nk = state.keys.length, ns = state.slots.length;
     state.keys = state.keys.filter(k => !ids.has(k.id));
+    state.slots = state.slots.filter(o => !ids.has(o.id));
     for (const id of ids) selection.delete(id);
-    return before - state.keys.length;
+    return [nk - state.keys.length, ns - state.slots.length];
   }
 
   function deleteSelection() {
     if (!selection.size) return;
-    const n = removeIds(new Set(selection));
+    const [nk, ns] = removeIds(new Set(selection));
     commit();
-    toast(`Removed ${plural(n, 'key')}`);
+    toast(`Removed ${describe(nk, ns)}`);
   }
 
   function selectAll() {
-    selection = new Set(state.keys.map(k => k.id));
+    selection = new Set(state.keys.concat(state.slots).map(k => k.id));
     if (tool !== 'select') setTool('select');
     changed();
   }
 
-  // Moves the selection by whole grid stops; keys off the current grid keep their offset.
+  // Moves the selection by whole grid stops; keys and slots off the current grid keep their offset.
   function nudge(dx, dy) {
-    const sel = selectedKeys();
+    const sel = selectedItems();
     if (!sel.length) { toast('Select a key first: click it or press Tab.'); return; }
     dx *= gridStep(); dy *= gridStep();
-    if (!sel.every(k => canPlace(k.x + dx, k.y + dy, k.w, k.h, selection))) { toast('Blocked: that would be too close to another key.', 'error'); return; }
+    if (!sel.every(k => fitsAt(k, k.x + dx, k.y + dy, selection))) { toast('Blocked: that would be too close to another key or cutout.', 'error'); return; }
     for (const k of sel) { k.x += dx; k.y += dy; }
     commit('nudge:' + sel.map(k => k.id).sort((a, b) => a - b).join(','));
   }
@@ -1054,21 +1173,24 @@ var KPGeometry = (function () {
     if (best) selectKey(best, extend);
   }
 
-  // Copies the selection below itself, at the first offset (in whole key spacings) where it fits.
+  // Copies the selection below itself: first just clear of it (rounded up to whole grid steps, so
+  // copies stay on the grid), then 1 u further each try until it fits.
   function duplicateSelection() {
-    const sel = selectedKeys();
-    if (!sel.length) return;
-    const top = Math.min(...sel.map(k => k.y - (k.h * FINE) / 2)), bottom = Math.max(...sel.map(k => k.y + (k.h * FINE) / 2));
-    let dy = bottom - top;
+    const ks = selectedKeys(), os = selectedSlots(), s = unitMm(), g = gridStep();
+    if (!ks.length && !os.length) return;
+    const tops = ks.map(k => k.y - (k.h * FINE) / 2).concat(os.map(o => o.y - o.h / 2 / s));
+    const bottoms = ks.map(k => k.y + (k.h * FINE) / 2).concat(os.map(o => o.y + o.h / 2 / s));
+    let dy = Math.ceil((Math.max(...bottoms) - Math.min(...tops)) / g - 1e-9) * g;
     for (let tries = 0; tries < 400; tries++, dy += FINE) {
-      if (!sel.every(k => canPlace(k.x, k.y + dy, k.w, k.h))) continue;
+      if (!ks.every(k => canPlace(k.x, k.y + dy, k.w, k.h)) || !os.every(o => canPlaceSlot(o.x, o.y + dy, o.w, o.h))) continue;
       const ids = new Set();
-      for (const k of sel) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, w: k.w, h: k.h, label: '' }; state.keys.push(nk); ids.add(nk.id); }
+      for (const k of ks) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, w: k.w, h: k.h, label: '' }; state.keys.push(nk); ids.add(nk.id); }
+      for (const o of os) { const no = { id: state.nextId++, x: o.x, y: o.y + dy, w: o.w, h: o.h }; state.slots.push(no); ids.add(no.id); }
       selection = ids;
       if (tool !== 'select') setTool('select');
       commit();
       ensureVisible();
-      toast(`Duplicated ${plural(sel.length, 'key')}`);
+      toast(`Duplicated ${describe(ks.length, os.length)}`);
       return;
     }
   }
@@ -1078,9 +1200,10 @@ var KPGeometry = (function () {
   function addBlock(rows, cols) {
     const g = gridStep(), { w, h } = newSize, pw = w * FINE, ph = h * FINE;
     let x0 = 0, y0 = 0;
-    if (state.keys.length) {
-      const right = Math.max(...state.keys.map(k => k.x + (k.w * FINE) / 2));
-      const top = Math.min(...state.keys.map(k => k.y - (k.h * FINE) / 2));
+    if (state.keys.length || state.slots.length) {
+      const s = unitMm();
+      const right = Math.max(...state.keys.map(k => k.x + (k.w * FINE) / 2), ...state.slots.map(o => o.x + o.w / 2 / s));
+      const top = Math.min(...state.keys.map(k => k.y - (k.h * FINE) / 2), ...state.slots.map(o => o.y - o.h / 2 / s));
       x0 = Math.ceil((right + FINE + pw / 2) / g) * g + 0;
       y0 = Math.round((top + ph / 2) / g) * g + 0;
     }
@@ -1149,7 +1272,7 @@ var KPGeometry = (function () {
       requestRender();
     }
   }
-  const labelTargets = () => readingOrder(selection.size ? selectedKeys() : state.keys);
+  const labelTargets = () => readingOrder(selectedKeys().length ? selectedKeys() : state.keys);
   function labelInOrder() {
     const list = readingOrder(state.keys);
     if (!list.length) { toast('Add some keys first.', 'error'); return; }
@@ -1170,17 +1293,17 @@ var KPGeometry = (function () {
     toast(`Cleared ${plural(list.length, 'label')}`);
   }
 
-  // A typed position (in u) goes to the nearest grid stop, unless it is where the key already is.
+  // A typed position (in u) goes to the nearest grid stop, unless it is where the key or slot already is.
   function setSelectedPos(axis, u) {
-    const sel = selectedKeys();
+    const sel = selectedItems();
     if (sel.length !== 1 || !Number.isFinite(u)) { updateSelectionPanel(true); return; }
     const k = sel[0], cur = axis === 'x' ? k.x : k.y;
     if (Math.abs(u * FINE - cur) < 1e-6) { updateSelectionPanel(true); return; }
     const v = Math.round(u * state.params.gridDivisions) * gridStep() + 0;
     const nx = axis === 'x' ? v : k.x, ny = axis === 'y' ? v : k.y;
     if (nx === k.x && ny === k.y) { updateSelectionPanel(true); return; }
-    if (!canPlace(nx, ny, k.w, k.h, new Set([k.id]))) {
-      toast('Too close to another key.', 'error');
+    if (!fitsAt(k, nx, ny, new Set([k.id]))) {
+      toast(isSlot(k) ? 'That would overlap another cutout.' : 'Too close to another key.', 'error');
       updateSelectionPanel(true);
       return;
     }
@@ -1349,7 +1472,7 @@ var KPGeometry = (function () {
   }
 
   function ghostPos() {
-    if (tool !== 'add' || !hover.inside || spaceDown) return null;
+    if ((tool !== 'add' && tool !== 'slot') || !hover.inside || spaceDown) return null;
     if (pointer && pointer.mode !== 'paint') return null;
     let [gx, gy] = gridPos(s2wx(hover.sx), s2wy(hover.sy));
     if (pointer && pointer.axis === 'x') gy = pointer.sy;
@@ -1443,17 +1566,47 @@ var KPGeometry = (function () {
     group(k => selection.has(k.id), q => holePath(q, 2), () => { ctx.strokeStyle = movingBad ? C.danger : C.accent; ctx.stroke(); });
     group(k => analysis.invalid.has(k.id) && !selection.has(k.id), q => holePath(q, 2), () => { ctx.strokeStyle = C.danger; ctx.stroke(); });
 
+    // Slots: plain cutouts, at least 1 px so thin ones stay visible, outlined like keys when selected or bad.
+    const slotRect = (o, grow = 0) => {
+      const hw = Math.max(0.5, (o.w / 2) * s) + grow, hh = Math.max(0.5, (o.h / 2) * s) + grow;
+      ctx.rect(w2sx(o.x * step) - hw, w2sy(o.y * step) - hh, hw * 2, hh * 2);
+    };
+    const slotGroup = (test, grow, paint) => {
+      ctx.beginPath();
+      let any = false;
+      for (const o of state.slots) if (test(o)) { slotRect(o, grow); any = true; }
+      if (any) paint();
+    };
+    const slotBad = o => analysis.invalid.has(o.id) || (movingBad && selection.has(o.id));
+    slotGroup(slotBad, 3, () => { ctx.fillStyle = C.dangerFill; ctx.fill(); });
+    slotGroup(o => selection.has(o.id) && !slotBad(o), 3, () => { ctx.fillStyle = C.accentFill; ctx.fill(); });
+    slotGroup(() => true, 0, () => { ctx.fillStyle = C.hole; ctx.fill(); ctx.strokeStyle = C.holeEdge; ctx.lineWidth = 1; ctx.stroke(); });
+    ctx.lineWidth = 2;
+    slotGroup(o => selection.has(o.id), 3, () => { ctx.strokeStyle = movingBad ? C.danger : C.accent; ctx.stroke(); });
+    slotGroup(o => analysis.invalid.has(o.id) && !selection.has(o.id), 3, () => { ctx.strokeStyle = C.danger; ctx.stroke(); });
+
     if (hover.keyId != null && !pointer && hover.inside) {
-      const q = pts.find(q => q.k.id === hover.keyId);
-      if (q) {
-        ctx.beginPath(); footPath(q);
+      const q = pts.find(q => q.k.id === hover.keyId), o = q ? null : state.slots.find(o => o.id === hover.keyId);
+      if (q || o) {
+        ctx.beginPath();
+        if (q) footPath(q); else slotRect(o, 3);
         if (tool === 'erase') { ctx.fillStyle = C.dangerFill; ctx.fill(); }
         ctx.strokeStyle = tool === 'erase' ? C.danger : C.accent; ctx.lineWidth = 1.5; ctx.stroke();
       }
     }
 
     const g = ghostPos();
-    if (g) {
+    if (g && tool === 'slot') {
+      const [gx, gy] = g, ok = canPlaceSlot(gx, gy, newSlot.w, newSlot.h), go = { x: gx, y: gy, w: newSlot.w, h: newSlot.h };
+      const x = w2sx(gx * step), y = w2sy(gy * step);
+      ctx.beginPath(); slotRect(go, 3);
+      ctx.fillStyle = ok ? C.okFill : C.dangerFill; ctx.fill();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = ok ? C.ok : C.danger; ctx.lineWidth = 1; ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); slotRect(go); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4);
+      ctx.lineWidth = 1; ctx.stroke();
+    } else if (g) {
       const [gx, gy] = g, { w, h } = newSize, ok = canPlace(gx, gy, w, h);
       const gq = { x: w2sx(gx * step), y: w2sy(gy * step), fw: w * fp, fh: h * fp }, x = gq.x, y = gq.y;
       if (ok) {
@@ -1500,13 +1653,14 @@ var KPGeometry = (function () {
   }
 
   function updateSelectionPanel(force) {
-    const sel = selectedKeys(), D = FINE, step = unitMm();
+    const sel = selectedItems(), D = FINE, step = unitMm();
     els.selNone.hidden = sel.length > 0;
     els.selOne.hidden = sel.length !== 1;
     els.selMany.hidden = sel.length < 2;
     els.selActions.hidden = sel.length === 0;
     if (sel.length === 1) {
-      const k = sel[0];
+      const k = sel[0], slot = isSlot(k);
+      els.selLabelRow.hidden = slot;
       els.selXu.step = els.selYu.step = String(1 / state.params.gridDivisions);
       setVal(els.selLabel, k.label || '', force);
       setVal(els.selXu, num(k.x / D, 4), force);
@@ -1514,16 +1668,19 @@ var KPGeometry = (function () {
       setVal(els.selXmm, num(k.x * step, 4), force);
       setVal(els.selYmm, num(k.y * step, 4), force);
       const mmPerU = state.params.keySpacing;
-      els.selDims.textContent = `Size ${fmt(k.w, 3)} × ${fmt(k.h, 3)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
+      els.selDims.textContent = slot ? `Slot ${fmt(k.w, 3)} × ${fmt(k.h, 3)} mm`
+        : `Size ${fmt(k.w, 3)} × ${fmt(k.h, 3)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
+      const nk = selectedKeys().length;
       els.selCount.textContent = sel.length;
+      els.selWhat.textContent = nk === sel.length ? 'keys' : nk ? 'keys and slots' : 'slots';
       els.selSize.textContent = `${fmt((Math.max(...xs) - Math.min(...xs)) / D, 4)} × ${fmt((Math.max(...ys) - Math.min(...ys)) / D, 4)} u apart`;
     }
   }
 
   function updatePanels() {
-    const p = state.params, n = state.keys.length, b = analysis.bounds, dirty = isDirty();
+    const p = state.params, n = state.keys.length, ns = state.slots.length, b = analysis.bounds, dirty = isDirty();
     els.dirty.hidden = !dirty;
     document.title = `${dirty ? '• ' : ''}${state.name || 'untitled'} — Key Plate Designer`;
     els.undo.disabled = history.index <= 0;
@@ -1532,21 +1689,27 @@ var KPGeometry = (function () {
     els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} = ${fmt(gridMm(), 4)} mm`;
     updateSelectionPanel(false);
     syncSizeInputs();
+    syncSlotInputs(false);
 
     const edge = analysis.minEdge;
     els.sumKeys.textContent = n;
+    els.sumSlots.textContent = ns;
     els.sumSize.textContent = b ? `${fmt(b.x1 - b.x0, 2)} × ${fmt(b.y1 - b.y0, 2)} mm` : '—';
     els.sumThick.textContent = `${fmt(p.plateThickness, 2)} mm`;
     els.sumEdge.textContent = `${fmt(edge, 2)} mm`;
-    els.sumWeb.textContent = n > 1 ? `${fmt(analysis.minWeb, 2)} mm` : '—';
+    els.sumWeb.textContent = n + ns > 1 ? `${fmt(analysis.minWeb, 2)} mm` : '—';
     els.sumVol.textContent = b ? `${fmt((analysis.area * p.plateThickness) / 1000, 2)} cm³` : '—';
 
     const notes = [];
-    if (analysis.invalid.size) notes.push(['err', `${plural(analysis.invalid.size, 'key')} closer than the minimum spacing (shown in red).`]);
+    const A = analysis, verb = (m, one, many) => (m === 1 ? one : many);
+    if (A.tooClose.size) notes.push(['err', `${plural(A.tooClose.size, 'key')} closer than the minimum spacing (shown in red).`]);
+    if (A.badSlots.size) notes.push(['err', `${plural(A.badSlots.size, 'slot')} ${verb(A.badSlots.size, 'overlaps', 'overlap')} another cutout (shown in red).`]);
+    if (A.outside.size) notes.push(['err', `${plural(A.outside.size, 'slot')} ${verb(A.outside.size, 'reaches', 'reach')} past the plate edge (shown in red).`]);
     if (analysis.overlaps) notes.push(['err', `${plural(analysis.overlaps, 'pair')} of cutouts touch or overlap and will merge into one opening.`]);
-    else if (n > 1 && analysis.minWeb < 1) notes.push(['warn', `The thinnest web between cutouts is ${fmt(analysis.minWeb, 2)} mm.`]);
-    if (edge <= 0) notes.push(['err', 'The margin is not larger than half the cutout, so the outer cutouts break through the plate edge.']);
-    else if (edge < 1) notes.push(['warn', `The plate edge is only ${fmt(edge, 2)} mm wide beside the outer cutouts.`]);
+    else if (n + ns > 1 && analysis.minWeb < 1) notes.push(['warn', `The thinnest web between cutouts is ${fmt(analysis.minWeb, 2)} mm.`]);
+    if (A.slotEdge < 1) notes.push(['warn', `A slot is only ${fmt(A.slotEdge, 2)} mm from the plate edge.`]);
+    if (A.keyEdge <= 0) notes.push(['err', 'The margin is not larger than half the cutout, so the outer cutouts break through the plate edge.']);
+    else if (A.keyEdge < 1) notes.push(['warn', `The plate edge is only ${fmt(A.keyEdge, 2)} mm wide beside the outer cutouts.`]);
     els.warnings.innerHTML = notes.map(([k, t]) => `<div class="note ${k}">${esc(t)}</div>`).join('');
 
     els.emptyHint.hidden = n > 0;
@@ -1554,7 +1717,7 @@ var KPGeometry = (function () {
 
   // Key shows the selected keys' size (blank where they differ), or the size of new keys.
   function syncSizeInputs() {
-    const sel = selection.size ? selectedKeys() : null;
+    const ks = selectedKeys(), sel = ks.length ? ks : null;
     for (const [dim, el] of [['w', els.newW], ['h', els.newH]]) {
       const vals = new Set(sel ? sel.map(k => k[dim]) : [newSize[dim]]);
       const v = vals.size === 1 ? String([...vals][0]) : '';
@@ -1564,10 +1727,22 @@ var KPGeometry = (function () {
     els.sizePick.title = sel ? `Size of the ${plural(sel.length, 'selected key')} in u, along X and Y` : 'Size of new keys in u, along X and Y';
   }
 
+  // Slots W × H shows the selected slots' size (blank where they differ), or the size of new slots.
+  function syncSlotInputs(force) {
+    const sel = selectedSlots();
+    for (const [dim, el] of [['w', els.slotW], ['h', els.slotH]]) {
+      const vals = new Set(sel.length ? sel.map(o => o[dim]) : [newSlot[dim]]);
+      setVal(el, vals.size === 1 ? num([...vals][0], 3) : '', force);
+    }
+    els.slotRow.classList.toggle('on-sel', sel.length > 0);
+    els.slotInfo.textContent = sel.length ? `Size of the ${plural(sel.length, 'selected slot')}.` : 'Size of new slots.';
+  }
+
   const HINTS = {
     select: 'Click or Tab to select · arrows move 1 grid stop · double-click or Enter to label · drag empty space to box-select',
     add: 'Click to place a key · drag to place a row or column · double-click a key to label it',
-    erase: 'Click or drag across keys to remove them',
+    slot: 'Click to place a slot (a cutout that is not a key) · its center snaps to the grid · set its size under Slots',
+    erase: 'Click or drag across keys or slots to remove them',
   };
   function updateHint() { els.stHint.textContent = `${HINTS[tool]} · scroll to pan, ${MOD}+scroll or pinch to zoom`; }
 
@@ -1581,7 +1756,7 @@ var KPGeometry = (function () {
     let c = 'default';
     if (pointer && (pointer.mode === 'pan' || pointer.mode === 'move')) c = 'grabbing';
     else if (spaceDown) c = 'grab';
-    else if (tool === 'add') c = 'crosshair';
+    else if (tool === 'add' || tool === 'slot') c = 'crosshair';
     else if (tool === 'erase') c = hover.keyId != null ? 'pointer' : 'crosshair';
     else if (hover.keyId != null) c = 'grab';
     canvas.style.cursor = c;
@@ -1603,7 +1778,7 @@ var KPGeometry = (function () {
 
   function refreshHover() {
     if (!hover.inside || pointer) return;
-    const k = tool !== 'add' ? keyAt(s2wx(hover.sx), s2wy(hover.sy)) : null;
+    const k = tool === 'select' || tool === 'erase' ? itemAt(s2wx(hover.sx), s2wy(hover.sy)) : null;
     hover.keyId = k ? k.id : null;
     updateCursor();
     updateCursorStatus();
@@ -1611,17 +1786,14 @@ var KPGeometry = (function () {
   }
 
   function applyOffset(orig, dx, dy) {
-    for (const k of state.keys) {
+    for (const k of state.keys.concat(state.slots)) {
       const o = orig.get(k.id);
       if (o) { k.x = o.x + dx; k.y = o.y + dy; }
     }
   }
   function movedPlacementValid(orig) {
-    for (const k of state.keys) {
-      if (!orig.has(k.id)) continue;
-      for (const o of state.keys) if (!orig.has(o.id) && conflicts(k, o)) return false;
-    }
-    return true;
+    const ids = new Set(orig.keys());
+    return state.keys.concat(state.slots).every(k => !ids.has(k.id) || fitsAt(k, k.x, k.y, ids));
   }
 
   function marqueeSelect() {
@@ -1631,6 +1803,10 @@ var KPGeometry = (function () {
     for (const k of state.keys) {
       const cx = k.x * step, cy = k.y * step;
       if (cx + h >= x0 && cx - h <= x1 && cy + h >= y0 && cy - h <= y1) sel.add(k.id);
+    }
+    for (const o of state.slots) {
+      const cx = o.x * step, cy = o.y * step;
+      if (cx + o.w / 2 >= x0 && cx - o.w / 2 <= x1 && cy + o.h / 2 >= y0 && cy - o.h / 2 <= y1) sel.add(o.id);
     }
     selection = sel;
   }
@@ -1656,7 +1832,7 @@ var KPGeometry = (function () {
   }
 
   function eraseAt(wx, wy) {
-    const k = keyAt(wx, wy);
+    const k = itemAt(wx, wy);
     if (k && removeIds(new Set([k.id]))) { pointer.removed++; hover.keyId = null; return true; }
     return false;
   }
@@ -1674,7 +1850,7 @@ var KPGeometry = (function () {
       return;
     }
     if (e.button === 2) {
-      const k = keyAt(wx, wy);
+      const k = itemAt(wx, wy);
       if (k) { removeIds(new Set([k.id])); hover.keyId = null; commit(); }
       return;
     }
@@ -1682,7 +1858,7 @@ var KPGeometry = (function () {
     canvas.setPointerCapture(e.pointerId);
     const additive = e.shiftKey || e.metaKey || e.ctrlKey;
     if (tool === 'select') {
-      const k = keyAt(wx, wy);
+      const k = itemAt(wx, wy);
       if (k) {
         let deferred = null;
         focusId = k.id;
@@ -1690,7 +1866,7 @@ var KPGeometry = (function () {
         else if (!selection.has(k.id)) selection = new Set([k.id]);
         else deferred = 'only';
         const orig = new Map();
-        for (const kk of state.keys) if (selection.has(kk.id)) orig.set(kk.id, { x: kk.x, y: kk.y });
+        for (const kk of selectedItems()) orig.set(kk.id, { x: kk.x, y: kk.y });
         pointer = { mode: 'move', anchorId: k.id, sx, sy, wx, wy, orig, moved: false, valid: true, lastDx: 0, lastDy: 0, deferred };
       } else {
         pointer = { mode: 'marquee', sx, sy, wx0: wx, wy0: wy, wx1: wx, wy1: wy, base: additive ? new Set(selection) : new Set(), moved: false };
@@ -1701,7 +1877,13 @@ var KPGeometry = (function () {
       const [gx, gy] = gridPos(wx, wy);
       pointer = { mode: 'paint', sx: gx, sy: gy, lx: gx, ly: gy, axis: null, added: 0 };
       if (addKey(gx, gy)) pointer.added++;
-      else if (!keyAt(wx, wy)) toast('Too close to another key.', 'error');
+      else if (!itemAt(wx, wy)) toast('Too close to another key or slot.', 'error');
+      changed();
+    } else if (tool === 'slot') {
+      const [gx, gy] = gridPos(wx, wy);
+      pointer = { mode: 'place', added: 0 };
+      if (addSlot(gx, gy)) pointer.added++;
+      else toast('That slot would overlap another cutout.', 'error');
       changed();
     } else if (tool === 'erase') {
       pointer = { mode: 'erase', removed: 0 };
@@ -1770,7 +1952,7 @@ var KPGeometry = (function () {
         }
         break;
       case 'marquee': changed(); break;
-      case 'paint': if (P.added) commit(); else changed(); break;
+      case 'paint': case 'place': if (P.added) commit(); else changed(); break;
       case 'erase': if (P.removed) commit(); break;
     }
     refreshHover();
@@ -1790,8 +1972,8 @@ var KPGeometry = (function () {
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('dblclick', e => {
     if (tool === 'erase' || e.button !== 0) return;
-    const [sx, sy] = localXY(e), k = keyAt(s2wx(sx), s2wy(sy));
-    if (k) startLabelEdit(k);
+    const [sx, sy] = localXY(e), k = itemAt(s2wx(sx), s2wy(sy));
+    if (k && !isSlot(k)) startLabelEdit(k);
   });
 
   els.labelEditor.addEventListener('input', () => {
@@ -1874,6 +2056,7 @@ var KPGeometry = (function () {
         break;
       case 'v': setTool('select'); break;
       case 'a': setTool('add'); break;
+      case 's': setTool('slot'); break;
       case 'e': setTool('erase'); break;
       case 'f': fitView(); break;
       case '+': case '=': zoomAt(cw / 2, ch / 2, 1.25); break;
@@ -1939,8 +2122,19 @@ var KPGeometry = (function () {
       el.blur();
       if (!el.value) return;
       const v = sizeOf(Number(el.value));
-      if (!selection.size) { newSize[dim] = v; scheduleAutosave(); refreshHover(); updatePanels(); }
+      if (!selectedKeys().length) { newSize[dim] = v; scheduleAutosave(); refreshHover(); updatePanels(); }
       else if (!resizeSelection(dim, v)) { toast('Blocked: at that size a key would overlap another key.', 'error'); syncSizeInputs(); }
+    });
+  }
+
+  // Slots W × H: with slots selected it resizes them (undoably); otherwise it sets the size of new slots.
+  for (const [dim, el] of [['w', els.slotW], ['h', els.slotH]]) {
+    el.addEventListener('change', () => {
+      const v = Math.round(parseFloat(el.value) * 1000) / 1000;
+      if (!(v >= 0.1 && v <= 100)) { toast('Slot sizes go from 0.1 to 100 mm.', 'error'); syncSlotInputs(true); return; }
+      if (!selectedSlots().length) { newSlot[dim] = v; scheduleAutosave(); refreshHover(); syncSlotInputs(true); }
+      else if (!resizeSlots(dim, v)) { toast('Blocked: at that size a slot would overlap another cutout.', 'error'); syncSlotInputs(true); }
+      else syncSlotInputs(true);
     });
   }
 
