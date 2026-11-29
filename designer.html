@@ -151,6 +151,7 @@ button, input, select { font: inherit; color: inherit; }
 .seg button:hover { color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .14), 0 0 0 1px var(--border); }
 .grid-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.grid-pick.on-sel { color: var(--accent); }
 
 select, .num, .txt {
   height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--input);
@@ -308,7 +309,7 @@ kbd {
     <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
   </div>
   <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select></label>
-  <div class="grid-pick" title="Size of new keys in u, along X and Y. Keys keep the size they were placed with."><span class="label-wide">Key</span><select id="newW" aria-label="Width of new keys (u)"></select><span>×</span><select id="newH" aria-label="Height of new keys (u)"></select><span>u</span></div>
+  <div class="grid-pick" id="sizePick"><span class="label-wide">Key</span><select id="newW" aria-label="Key width (u)"></select><span>×</span><select id="newH" aria-label="Key height (u)"></select><span>u</span></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnExport" title="Export the plate as an STL file (Mod+E)"><svg class="ic"><use href="#i-cube"/></svg>Export STL</button>
   <button class="btn icon" id="btnHelp" title="Help &amp; shortcuts (?)"><svg class="ic"><use href="#i-help"/></svg></button>
@@ -415,7 +416,7 @@ kbd {
   <div class="dlg">
     <h3 id="helpTitle">Key Plate Designer</h3>
     <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
-    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.25, separately along X and Y. Each key keeps the size it was placed with. The switch cutout is always at the key's center.</p>
+    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.25, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
     <h4>Mouse</h4>
@@ -598,7 +599,7 @@ var KPGeometry = (function () {
     sumKeys: $('sumKeys'), sumSize: $('sumSize'), sumThick: $('sumThick'), sumEdge: $('sumEdge'), sumWeb: $('sumWeb'), sumVol: $('sumVol'),
     warnings: $('warnings'), emptyHint: $('emptyHint'), zoomLabel: $('zoomLabel'), stHint: $('stHint'), stCursor: $('stCursor'),
     toast: $('toast'), drop: $('dropOverlay'), fileInput: $('fileInput'), help: $('helpDialog'),
-    selLabel: $('selLabel'), labelEditor: $('labelEditor'), selDims: $('selDims'), newW: $('newW'), newH: $('newH'),
+    selLabel: $('selLabel'), labelEditor: $('labelEditor'), selDims: $('selDims'), newW: $('newW'), newH: $('newH'), sizePick: $('sizePick'),
   };
   const PARAM_INPUTS = {
     cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pGrid'),
@@ -964,10 +965,26 @@ var KPGeometry = (function () {
   }
 
   // ---------------------------------------------------------------- editing
+  // Placing a key clears the selection, so Key goes back to setting the size of new keys.
   function addKey(x, y) {
     const { w, h } = newSize;
     if (!canPlace(x, y, w, h)) return false;
     state.keys.push({ id: state.nextId++, x, y, w, h, label: '' });
+    selection = new Set();
+    return true;
+  }
+
+  // Resizes the selected keys about their centers, unless a footprint would then overlap one it did
+  // not overlap before.
+  function resizeSelection(dim, v) {
+    const sel = selectedKeys(), next = new Map(sel.map(k => [k.id, { ...k, [dim]: v }]));
+    for (const a of sel) {
+      for (const b of state.keys) {
+        if (b !== a && conflicts(next.get(a.id), next.get(b.id) || b) && !conflicts(a, b)) return false;
+      }
+    }
+    for (const k of sel) k[dim] = v;
+    commit();
     return true;
   }
 
@@ -1514,6 +1531,7 @@ var KPGeometry = (function () {
     els.exportBtn.disabled = n === 0;
     els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} = ${fmt(gridMm(), 4)} mm`;
     updateSelectionPanel(false);
+    syncSizeInputs();
 
     const edge = analysis.minEdge;
     els.sumKeys.textContent = n;
@@ -1532,6 +1550,18 @@ var KPGeometry = (function () {
     els.warnings.innerHTML = notes.map(([k, t]) => `<div class="note ${k}">${esc(t)}</div>`).join('');
 
     els.emptyHint.hidden = n > 0;
+  }
+
+  // Key shows the selected keys' size (blank where they differ), or the size of new keys.
+  function syncSizeInputs() {
+    const sel = selection.size ? selectedKeys() : null;
+    for (const [dim, el] of [['w', els.newW], ['h', els.newH]]) {
+      const vals = new Set(sel ? sel.map(k => k[dim]) : [newSize[dim]]);
+      const v = vals.size === 1 ? String([...vals][0]) : '';
+      if (el.value !== v) el.value = v;
+    }
+    els.sizePick.classList.toggle('on-sel', !!sel);
+    els.sizePick.title = sel ? `Size of the ${plural(sel.length, 'selected key')} in u, along X and Y` : 'Size of new keys in u, along X and Y';
   }
 
   const HINTS = {
@@ -1902,9 +1932,16 @@ var KPGeometry = (function () {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });
 
   for (const key of Object.keys(PARAM_INPUTS)) PARAM_INPUTS[key].addEventListener('change', () => onParamChange(key));
-  // The size of new keys is an editor setting: it is not part of the design and never changes placed keys.
+  // Key: with keys selected it resizes them (undoably); otherwise it sets the size of new keys, an
+  // editor setting that is not part of the design.
   for (const [dim, el] of [['w', els.newW], ['h', els.newH]]) {
-    el.addEventListener('change', () => { newSize[dim] = sizeOf(Number(el.value)); el.blur(); scheduleAutosave(); refreshHover(); });
+    el.addEventListener('change', () => {
+      el.blur();
+      if (!el.value) return;
+      const v = sizeOf(Number(el.value));
+      if (!selection.size) { newSize[dim] = v; scheduleAutosave(); refreshHover(); updatePanels(); }
+      else if (!resizeSelection(dim, v)) { toast('Blocked: at that size a key would overlap another key.', 'error'); syncSizeInputs(); }
+    });
   }
 
   const mmToU = el => parseFloat(el.value) / state.params.keySpacing;
@@ -1964,7 +2001,9 @@ var KPGeometry = (function () {
     else if (el.textContent === 'Alt' && isMac) el.textContent = '⌥';
   }
 
-  for (const el of [els.newW, els.newH]) el.innerHTML = SIZE_CHOICES.map(v => `<option value="${v}">${v}</option>`).join('');
+  for (const el of [els.newW, els.newH]) {
+    el.innerHTML = '<option value="" disabled hidden>–</option>' + SIZE_CHOICES.map(v => `<option value="${v}">${v}</option>`).join('');
+  }
   PARAM_INPUTS.gridDivisions.innerHTML = GRID_CHOICES.slice().reverse().map(d => `<option value="${d}">${gridLabel(d)}</option>`).join('');
   const restored = restoreAutosave();
   initialView = restored && restored.view;
@@ -1972,7 +2011,6 @@ var KPGeometry = (function () {
   if (!restored) savedDesign = serializeDesign();
   els.name.value = state.name;
   syncParamInputs(true);
-  els.newW.value = String(newSize.w); els.newH.value = String(newSize.h);
   $('dispLabels').checked = display.labels;
   $('dispFoot').checked = display.footprints;
   $('dispDims').checked = display.dimensions;
