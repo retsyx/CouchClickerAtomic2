@@ -2,6 +2,10 @@
  * ScreenKey displays. ScreenKey i shows the image stored in slot i, or the
  * default smiley while the slot is empty.
  *
+ * Temporary, for testing the switches: each press of a ScreenKey (its key
+ * position) toggles a sad face in place of its image or smiley. Changing the
+ * slot's image clears the sad face.
+ *
  * Redraw requests only flag a key; a low-priority thread reads the image (or
  * renders the face) and sends it, so callers are never blocked by SPI.
  */
@@ -16,6 +20,9 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/util.h>
+
+#include <zmk/event_manager.h>
+#include <zmk/events/position_state_changed.h>
 
 #include "face.h"
 #include "screenkey.h"
@@ -43,6 +50,13 @@ BUILD_ASSERT(SCREENKEY_HEIGHT % STRIP_ROWS == 0, "Strips must tile the display")
 static const struct device *const displays[] = {
 	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_DISPLAY)};
 
+#define SCREENKEY_POSITION(node) DT_PROP(node, key_position),
+
+static const uint32_t key_positions[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_POSITION)};
+
+/* Bit i: ScreenKey i shows the sad face. */
+static atomic_t sad_faces;
 /* Bit i: ScreenKey i needs redrawing. */
 static atomic_t dirty;
 static K_SEM_DEFINE(redraw_sem, 0, 1);
@@ -118,7 +132,7 @@ static bool has_image(size_t key)
 #endif
 }
 
-static int fill_strip(size_t key, bool image, int y)
+static int fill_strip(size_t key, bool image, bool happy, int y)
 {
 #if IS_ENABLED(CONFIG_CCA_SCREENKEY_IMAGES)
 	if (image) {
@@ -126,7 +140,7 @@ static int fill_strip(size_t key, bool image, int y)
 					strip, sizeof(strip));
 	}
 #endif
-	face_render_rows(strip, true, y, STRIP_ROWS);
+	face_render_rows(strip, happy, y, STRIP_ROWS);
 	return 0;
 }
 
@@ -156,10 +170,11 @@ static int screenkey_draw(size_t key)
 		.height = STRIP_ROWS,
 		.pitch = SCREENKEY_WIDTH,
 	};
-	const bool image = has_image(key);
+	const bool sad = atomic_test_bit(&sad_faces, key);
+	const bool image = !sad && has_image(key);
 
 	for (int y = 0; y < SCREENKEY_HEIGHT; y += STRIP_ROWS) {
-		int err = fill_strip(key, image, y);
+		int err = fill_strip(key, image, !sad, y);
 
 		if (err < 0) {
 			return err;
@@ -191,6 +206,8 @@ static void screenkey_redraw_dirty(atomic_val_t usable)
 void screenkey_redraw(size_t key)
 {
 	if (key < SCREENKEY_COUNT) {
+		/* Show the slot's new contents, not the sad face. */
+		atomic_clear_bit(&sad_faces, key);
 		atomic_or(&dirty, BIT(key));
 		k_sem_give(&redraw_sem);
 	}
@@ -229,3 +246,23 @@ static void screenkey_thread(void)
 
 K_THREAD_DEFINE(cca_screenkey_thread, CONFIG_CCA_SCREENKEY_THREAD_STACK_SIZE, screenkey_thread,
 		NULL, NULL, NULL, CONFIG_CCA_SCREENKEY_THREAD_PRIORITY, 0, 0);
+
+static int screenkey_position_listener(const zmk_event_t *eh)
+{
+	const struct zmk_position_state_changed *ev = as_zmk_position_state_changed(eh);
+
+	if (ev == NULL || !ev->state) {
+		return ZMK_EV_EVENT_BUBBLE;
+	}
+	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
+		if (key_positions[i] == ev->position) {
+			atomic_xor(&sad_faces, BIT(i));
+			atomic_or(&dirty, BIT(i));
+			k_sem_give(&redraw_sem);
+		}
+	}
+	return ZMK_EV_EVENT_BUBBLE;
+}
+
+ZMK_LISTENER(cca_screenkey, screenkey_position_listener);
+ZMK_SUBSCRIPTION(cca_screenkey, zmk_position_state_changed);

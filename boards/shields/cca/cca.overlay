@@ -18,6 +18,30 @@
         wakeup-source;
     };
 
+    // Temporary, for testing: F1's and F2's ScreenKey switches on their own
+    // GPIOs (pins in boards/<board>.overlay). Input i reports RC(0, i + 1),
+    // the matrix position F1 or F2 already has, so the keymap is unchanged.
+    screenkey_switches: screenkey_switches {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+    };
+
+    kscan_composite: kscan_composite {
+        compatible = "zmk,kscan-composite";
+        rows = <3>;
+        columns = <5>;
+        wakeup-source;
+
+        matrix {
+            kscan = <&kscan>;
+        };
+
+        screenkey_switches {
+            kscan = <&screenkey_switches>;
+            col-offset = <1>;
+        };
+    };
+
     // ScreenKey displays are board specific: see boards/<board>.overlay.
     // Their switches are the F1-F4 keys, RC(0, 1) to RC(0, 4).
     screenkeys: screenkeys {
@@ -58,4 +82,9 @@
               RC(2, 2) RC(2, 3) RC(2, 4)
         >;
     };
+};
+
+// Temporary: scan the matrix and the ScreenKey switches together.
+&default_layout {
+    kscan = <&kscan_composite>;
 };

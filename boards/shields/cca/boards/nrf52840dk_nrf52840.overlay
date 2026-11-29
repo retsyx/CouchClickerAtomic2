@@ -31,6 +31,10 @@
 #define SK_CS2 &gpio1 10                            /* D8 */
 #define SK_CS3 &gpio1 8                             /* D7 */
 
+/* Temporary: F1's and F2's ScreenKey KEY pins, read directly. */
+#define SK_KEY0 &gpio1 4                            /* D3 */
+#define SK_KEY1 &gpio1 5                            /* D4 */
+
 &kscan {
     col-gpios
         = <CCA_COL0 GPIO_ACTIVE_HIGH>
@@ -44,6 +48,14 @@
         = <CCA_ROW0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
         , <CCA_ROW1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
         , <CCA_ROW2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        ;
+};
+
+/* A press shorts KEY to GND; the module has no pull-up. */
+&screenkey_switches {
+    input-gpios
+        = <SK_KEY0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <SK_KEY1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         ;
 };
 
