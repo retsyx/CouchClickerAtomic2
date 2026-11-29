@@ -308,6 +308,7 @@ kbd {
     <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
   </div>
   <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select></label>
+  <div class="grid-pick" title="Size of new keys in u, along X and Y. Keys keep the size they were placed with."><span class="label-wide">Key</span><select id="newW" aria-label="Width of new keys (u)"></select><span>×</span><select id="newH" aria-label="Height of new keys (u)"></select><span>u</span></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnExport" title="Export the plate as an STL file (Mod+E)"><svg class="ic"><use href="#i-cube"/></svg>Export STL</button>
   <button class="btn icon" id="btnHelp" title="Help &amp; shortcuts (?)"><svg class="ic"><use href="#i-help"/></svg></button>
@@ -322,7 +323,7 @@ kbd {
       <label class="field"><span>Plate margin</span><input class="num" id="pMargin" type="number" min="0" step="0.05"><em>mm</em></label>
       <label class="field"><span>Plate thickness</span><input class="num" id="pThickness" type="number" min="0" step="0.1"><em>mm</em></label>
       <p class="hint" id="stepInfo"></p>
-      <p class="hint">Keys need at least the spacing along X or Y, so 1&nbsp;u keycap footprints never overlap.</p>
+      <p class="hint">Each key keeps clear a footprint of its size in u (1&nbsp;u = the spacing); footprints never overlap.</p>
     </section>
 
     <section class="section">
@@ -335,6 +336,7 @@ kbd {
           <span>X</span><input class="num" id="selXu" type="number"><input class="num" id="selXmm" type="number" step="any">
           <span>Y</span><input class="num" id="selYu" type="number"><input class="num" id="selYmm" type="number" step="any">
         </div>
+        <p class="hint" id="selDims"></p>
       </div>
       <p class="muted" id="selMany" hidden><b id="selCount"></b> keys selected · <span id="selSize" class="mono"></span></p>
       <div class="actions" id="selActions" hidden>
@@ -375,7 +377,7 @@ kbd {
         <label>Cols <input class="num" id="blkCols" type="number" min="1" max="40" step="1" value="4"></label>
         <button class="btn sm" id="btnBlock">Add</button>
       </div>
-      <p class="hint">Adds a grid of keys at the minimum spacing, beside the current layout.</p>
+      <p class="hint">Adds a grid of keys of the current Key size, edge to edge, beside the current layout.</p>
     </section>
 
     <section class="section">
@@ -412,7 +414,9 @@ kbd {
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dlg">
     <h3 id="helpTitle">Key Plate Designer</h3>
-    <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key's 1&nbsp;u square footprint (its keycap) may not overlap another's, so keys are at least the minimum center spacing (1&nbsp;u) apart along X or Y. The plate is the rectangle around all key centers, grown by the margin on every side.</p>
+    <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
+    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.25, separately along X and Y. Each key keeps the size it was placed with. The switch cutout is always at the key's center.</p>
+    <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
     <h4>Mouse</h4>
     <dl class="shortcuts">
@@ -442,7 +446,7 @@ kbd {
       <dt><kbd>Esc</kbd></dt><dd>Cancel a drag, deselect all</dd>
     </dl>
     <h4>Files</h4>
-    <p>Designs are saved as JSON with the parameters, key centers and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in u from the origin (+Y down) and in millimetres. Changing the spacing keeps keys at the same positions in u, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
+    <p>Designs are saved as JSON with the parameters, key centers, key sizes and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in u from the origin (+Y down) and in millimetres. Changing the spacing keeps keys at the same positions in u, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
     <div class="dlg-foot"><button class="btn" id="helpClose">Close</button></div>
   </div>
 </dialog>
@@ -452,15 +456,18 @@ kbd {
 var KPGeometry = (function () {
   'use strict';
 
-  // Rectangle around all key centers, grown by the margin on every side (design coordinates, +Y down).
+  // Rectangle around all keys, grown by the margin on every side (design coordinates, +Y down).
+  // A center may carry ex / ey: how far the key reaches past its center before the margin starts
+  // (half of its size beyond 1 u, so the margin is kept from the middle of its outer 1 u).
   function plateBounds(centers, margin) {
     if (!centers.length) return null;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const c of centers) {
-      if (c.x < x0) x0 = c.x;
-      if (c.x > x1) x1 = c.x;
-      if (c.y < y0) y0 = c.y;
-      if (c.y > y1) y1 = c.y;
+      const ex = c.ex || 0, ey = c.ey || 0;
+      if (c.x - ex < x0) x0 = c.x - ex;
+      if (c.x + ex > x1) x1 = c.x + ex;
+      if (c.y - ey < y0) y0 = c.y - ey;
+      if (c.y + ey > y1) y1 = c.y + ey;
     }
     return { x0: x0 - margin, y0: y0 - margin, x1: x1 + margin, y1: y1 + margin };
   }
@@ -564,13 +571,14 @@ var KPGeometry = (function () {
     cutoutSize: 14.1,      // mm, side of each square switch cutout
     keySpacing: 19.05,     // mm, minimum distance between cutout centers (1 u)
     gridDivisions: 16,     // grid stops per key spacing, one of GRID_CHOICES
-    plateMargin: 14.9,     // mm, from the outermost cutout centers to the plate edge
+    plateMargin: 14.9,     // mm, from the outermost key centers (of keys over 1 u: the middle of their outer 1 u) to the plate edge
     plateThickness: 2,     // mm
   });
   // Key positions are integers in 1/FINE of the key spacing. Every grid choice divides FINE, so
   // changing the grid never moves a key.
   const FINE = 64;
   const GRID_CHOICES = [1, 2, 4, 8, 16, 32, 64];
+  const SIZE_CHOICES = Array.from({ length: 12 }, (_, i) => (i + 1) / 4); // key sizes in u: 0.25 … 3
   const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
   const PX_PER_MM = 96 / 25.4;
   const MIN_SCALE = 0.3, MAX_SCALE = 120;
@@ -590,7 +598,7 @@ var KPGeometry = (function () {
     sumKeys: $('sumKeys'), sumSize: $('sumSize'), sumThick: $('sumThick'), sumEdge: $('sumEdge'), sumWeb: $('sumWeb'), sumVol: $('sumVol'),
     warnings: $('warnings'), emptyHint: $('emptyHint'), zoomLabel: $('zoomLabel'), stHint: $('stHint'), stCursor: $('stCursor'),
     toast: $('toast'), drop: $('dropOverlay'), fileInput: $('fileInput'), help: $('helpDialog'),
-    selLabel: $('selLabel'), labelEditor: $('labelEditor'),
+    selLabel: $('selLabel'), labelEditor: $('labelEditor'), selDims: $('selDims'), newW: $('newW'), newH: $('newH'),
   };
   const PARAM_INPUTS = {
     cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pGrid'),
@@ -598,10 +606,12 @@ var KPGeometry = (function () {
   };
 
   // ---------------------------------------------------------------- state
-  // Keys are { id, x, y, label }. Positions are integers in 1/FINE of the key spacing; +Y is down.
+  // Keys are { id, x, y, w, h, label }. Positions are integers in 1/FINE of the key spacing; +Y is down.
+  // w, h are the key's size in u (its footprint, centered on the key), fixed when it is placed.
   const state = { name: 'untitled-plate', params: { ...DEFAULTS }, keys: [], nextId: 1 };
   let selection = new Set();
   let tool = 'select';
+  const newSize = { w: 1, h: 1 };     // size of keys being placed, in u
   const view = { scale: 4, ox: 0, oy: 0 }; // CSS px per mm, screen position of the design origin
   let initialView = null;             // view restored from the autosave, if any
   const display = { labels: true, footprints: true, dimensions: true };
@@ -609,7 +619,7 @@ var KPGeometry = (function () {
   let focusId = null;                 // key that keyboard selection moves from (last key picked)
   let fileHandle = null;              // File System Access handle of the open design, when available
   let savedDesign = '';               // serialized design at the last save/open, for the dirty flag
-  let analysis = { invalid: new Set(), overlaps: 0, minWeb: Infinity, bounds: null, area: 0 };
+  let analysis = { invalid: new Set(), overlaps: 0, minWeb: Infinity, minEdge: 0, bounds: null, area: 0 };
   let pointer = null;                 // active drag gesture
   const hover = { sx: 0, sy: 0, inside: false, keyId: null };
   let spaceDown = false;
@@ -631,6 +641,7 @@ var KPGeometry = (function () {
     return s;
   }
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
+  const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 4) / 4, 0.25, 3) : 1);
   const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -645,29 +656,36 @@ var KPGeometry = (function () {
     return [Math.round(wx / s) * g + 0, Math.round(wy / s) * g + 0];
   }
 
-  // Two keys conflict when their 1 u square footprints overlap, i.e. they are closer than the
-  // minimum spacing along both X and Y.
-  const conflictSteps = (dx, dy) => Math.abs(dx) < FINE && Math.abs(dy) < FINE;
-  function canPlace(x, y, ignore) {
+  // Two keys conflict when their footprints overlap. Touching footprints are fine, so 1 u keys
+  // need at least the spacing along X or Y.
+  const conflicts = (a, b) =>
+    2 * Math.abs(a.x - b.x) < (a.w + b.w) * FINE && 2 * Math.abs(a.y - b.y) < (a.h + b.h) * FINE;
+  function canPlace(x, y, w, h, ignore) {
+    const c = { x, y, w, h };
     for (const k of state.keys) {
       if (ignore && ignore.has(k.id)) continue;
-      if (conflictSteps(k.x - x, k.y - y)) return false;
+      if (conflicts(k, c)) return false;
     }
     return true;
   }
   function keyAt(wx, wy) {
-    const step = unitMm(), half = state.params.keySpacing / 2;
+    const step = unitMm(), D = state.params.keySpacing;
     let best = null, bd = Infinity;
     for (const k of state.keys) {
       const dx = wx - k.x * step, dy = wy - k.y * step;
-      if (Math.abs(dx) <= half && Math.abs(dy) <= half) {
+      if (Math.abs(dx) <= (k.w * D) / 2 && Math.abs(dy) <= (k.h * D) / 2) {
         const d = dx * dx + dy * dy;
         if (d < bd) { bd = d; best = k; }
       }
     }
     return best;
   }
-  const centersMm = () => { const s = unitMm(); return state.keys.map(k => ({ x: k.x * s, y: k.y * s })); };
+  // Key centers in mm. ex / ey: how far a key over 1 u reaches past its center before the plate
+  // margin starts (to the middle of its outer 1 u).
+  const centersMm = () => {
+    const s = unitMm(), D = state.params.keySpacing;
+    return state.keys.map(k => ({ x: k.x * s, y: k.y * s, ex: (Math.max(0, k.w - 1) * D) / 2, ey: (Math.max(0, k.h - 1) * D) / 2 }));
+  };
   const selectedKeys = () => state.keys.filter(k => selection.has(k.id));
   const keyById = id => state.keys.find(k => k.id === id);
 
@@ -692,19 +710,22 @@ var KPGeometry = (function () {
       const a = keys[i];
       for (let j = i + 1; j < keys.length; j++) {
         const b = keys[j], dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
-        if (conflictSteps(dx, dy)) { invalid.add(a.id); invalid.add(b.id); }
+        if (conflicts(a, b)) { invalid.add(a.id); invalid.add(b.id); }
         const gx = dx * step - c, gy = dy * step - c;
         const web = gx > 0 || gy > 0 ? Math.hypot(Math.max(gx, 0), Math.max(gy, 0)) : 0;
         if (web < 1e-6) overlaps++;
         if (web < minWeb) minWeb = web;
       }
     }
-    const centers = centersMm();
-    analysis = {
-      invalid, overlaps, minWeb,
-      bounds: KPGeometry.plateBounds(centers, p.plateMargin),
-      area: KPGeometry.solidArea(centers, c, p.plateMargin),
-    };
+    const centers = centersMm(), bounds = KPGeometry.plateBounds(centers, p.plateMargin);
+    // Narrowest plate edge beside a cutout.
+    let minEdge = p.plateMargin - c / 2;
+    if (bounds) {
+      minEdge = Infinity;
+      for (const q of centers) minEdge = Math.min(minEdge, q.x - bounds.x0, bounds.x1 - q.x, q.y - bounds.y0, bounds.y1 - q.y);
+      minEdge -= c / 2;
+    }
+    analysis = { invalid, overlaps, minWeb, minEdge, bounds, area: KPGeometry.solidArea(centers, c, p.plateMargin) };
   }
 
   // ---------------------------------------------------------------- history & persistence
@@ -758,15 +779,15 @@ var KPGeometry = (function () {
       name: state.name,
       units: 'mm',
       params: { ...state.params },
-      keyPositions: 'x, y: centers in u (multiples of keySpacing) from the origin, +y down; xMm, yMm: the same centers in mm',
-      keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x / FINE + 0, y: k.y / FINE + 0, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
+      keyPositions: 'x, y: centers in u (multiples of keySpacing) from the origin, +y down; w, h: key size in u, centered on the key; xMm, yMm: the centers in mm',
+      keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x / FINE + 0, y: k.y / FINE + 0, w: k.w, h: k.h, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
     };
   }
   // One key per line in the saved file.
   function serializeDesign() {
     return JSON.stringify(designObject(), null, 2).replace(
-      /\{\s+(?:("label": "(?:[^"\\]|\\.)*"),\s+)?("x": [^,]+),\s+("y": [^,]+),\s+("xMm": [^,]+),\s+("yMm": [^\s}]+)\s+\}/g,
-      (m, label, x, y, xm, ym) => `{ ${label ? label + ', ' : ''}${x}, ${y}, ${xm}, ${ym} }`) + '\n';
+      /\{\s+(?:("label": "(?:[^"\\]|\\.)*"),\s+)?("x": [^,]+),\s+("y": [^,]+),\s+("w": [^,]+),\s+("h": [^,]+),\s+("xMm": [^,]+),\s+("yMm": [^\s}]+)\s+\}/g,
+      (m, label, ...f) => `{ ${label ? label + ', ' : ''}${f.slice(0, 6).join(', ')} }`) + '\n';
   }
   const isDirty = () => serializeDesign() !== savedDesign;
 
@@ -790,7 +811,7 @@ var KPGeometry = (function () {
       const x = Number.isFinite(k.x) ? toFine(k.x) : Number.isFinite(k.xMm) ? Math.round(k.xMm / step) : NaN;
       const y = Number.isFinite(k.y) ? toFine(k.y) : Number.isFinite(k.yMm) ? Math.round(k.yMm / step) : NaN;
       const label = typeof k.label === 'string' ? k.label.trim().slice(0, MAX_LABEL) : '';
-      if (Number.isFinite(x) && Number.isFinite(y)) keys.push({ x, y, label });
+      if (Number.isFinite(x) && Number.isFinite(y)) keys.push({ x, y, w: sizeOf(k.w), h: sizeOf(k.h), label });
     }
     const name = typeof d.name === 'string' && d.name.trim() ? d.name.trim() : (fallbackName || 'untitled-plate');
     return { name, params, keys };
@@ -799,7 +820,7 @@ var KPGeometry = (function () {
   function applyDesign(d) {
     state.name = d.name;
     state.params = { ...d.params };
-    state.keys = d.keys.map((k, i) => ({ id: i + 1, x: k.x, y: k.y, label: k.label || '' }));
+    state.keys = d.keys.map((k, i) => ({ id: i + 1, x: k.x, y: k.y, w: k.w, h: k.h, label: k.label || '' }));
     state.nextId = state.keys.length + 1;
     selection = new Set();
     els.name.value = state.name;
@@ -811,7 +832,7 @@ var KPGeometry = (function () {
   function autosave() {
     try {
       localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
-        design: serializeDesign(), saved: savedDesign, view: { ...view }, display: { ...display },
+        design: serializeDesign(), saved: savedDesign, view: { ...view }, display: { ...display }, newSize: { ...newSize },
       }));
     } catch (e) { /* storage unavailable: nothing to do */ }
   }
@@ -824,6 +845,7 @@ var KPGeometry = (function () {
       // Re-serialize a clean design, so an autosave written in an older format stays clean.
       savedDesign = a.saved === a.design ? serializeDesign() : typeof a.saved === 'string' ? a.saved : '';
       if (a.display) for (const k of Object.keys(display)) display[k] = a.display[k] !== false;
+      if (a.newSize) { newSize.w = sizeOf(a.newSize.w); newSize.h = sizeOf(a.newSize.h); }
       const v = a.view;
       const restoredView = v && [v.scale, v.ox, v.oy].every(Number.isFinite) ? { scale: clamp(v.scale, MIN_SCALE, MAX_SCALE), ox: v.ox, oy: v.oy } : null;
       return { view: restoredView };
@@ -943,8 +965,9 @@ var KPGeometry = (function () {
 
   // ---------------------------------------------------------------- editing
   function addKey(x, y) {
-    if (!canPlace(x, y)) return false;
-    state.keys.push({ id: state.nextId++, x, y, label: '' });
+    const { w, h } = newSize;
+    if (!canPlace(x, y, w, h)) return false;
+    state.keys.push({ id: state.nextId++, x, y, w, h, label: '' });
     return true;
   }
 
@@ -973,7 +996,7 @@ var KPGeometry = (function () {
     const sel = selectedKeys();
     if (!sel.length) { toast('Select a key first: click it or press Tab.'); return; }
     dx *= gridStep(); dy *= gridStep();
-    if (!sel.every(k => canPlace(k.x + dx, k.y + dy, selection))) { toast('Blocked: that would be too close to another key.', 'error'); return; }
+    if (!sel.every(k => canPlace(k.x + dx, k.y + dy, k.w, k.h, selection))) { toast('Blocked: that would be too close to another key.', 'error'); return; }
     for (const k of sel) { k.x += dx; k.y += dy; }
     commit('nudge:' + sel.map(k => k.id).sort((a, b) => a - b).join(','));
   }
@@ -1018,12 +1041,12 @@ var KPGeometry = (function () {
   function duplicateSelection() {
     const sel = selectedKeys();
     if (!sel.length) return;
-    const ys = sel.map(k => k.y);
-    let dy = Math.max(...ys) - Math.min(...ys) + FINE;
+    const top = Math.min(...sel.map(k => k.y - (k.h * FINE) / 2)), bottom = Math.max(...sel.map(k => k.y + (k.h * FINE) / 2));
+    let dy = bottom - top;
     for (let tries = 0; tries < 400; tries++, dy += FINE) {
-      if (!sel.every(k => canPlace(k.x, k.y + dy))) continue;
+      if (!sel.every(k => canPlace(k.x, k.y + dy, k.w, k.h))) continue;
       const ids = new Set();
-      for (const k of sel) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, label: '' }; state.keys.push(nk); ids.add(nk.id); }
+      for (const k of sel) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, w: k.w, h: k.h, label: '' }; state.keys.push(nk); ids.add(nk.id); }
       selection = ids;
       if (tool !== 'select') setTool('select');
       commit();
@@ -1033,18 +1056,21 @@ var KPGeometry = (function () {
     }
   }
 
-  // The block starts on a grid stop at least 2 u right of the layout, level with its top row.
+  // A block of keys of the current size, edge to edge. It starts on a grid stop with at least 1 u
+  // between its footprints and the layout's, level with the layout's top.
   function addBlock(rows, cols) {
-    const g = gridStep();
+    const g = gridStep(), { w, h } = newSize, pw = w * FINE, ph = h * FINE;
     let x0 = 0, y0 = 0;
     if (state.keys.length) {
-      x0 = Math.ceil((Math.max(...state.keys.map(k => k.x)) + 2 * FINE) / g) * g + 0;
-      y0 = Math.round(Math.min(...state.keys.map(k => k.y)) / g) * g + 0;
+      const right = Math.max(...state.keys.map(k => k.x + (k.w * FINE) / 2));
+      const top = Math.min(...state.keys.map(k => k.y - (k.h * FINE) / 2));
+      x0 = Math.ceil((right + FINE + pw / 2) / g) * g + 0;
+      y0 = Math.round((top + ph / 2) / g) * g + 0;
     }
     const ids = new Set();
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const k = { id: state.nextId++, x: x0 + c * FINE, y: y0 + r * FINE, label: '' };
+        const k = { id: state.nextId++, x: x0 + c * pw, y: y0 + r * ph, w, h, label: '' };
         state.keys.push(k);
         ids.add(k.id);
       }
@@ -1136,7 +1162,7 @@ var KPGeometry = (function () {
     const v = Math.round(u * state.params.gridDivisions) * gridStep() + 0;
     const nx = axis === 'x' ? v : k.x, ny = axis === 'y' ? v : k.y;
     if (nx === k.x && ny === k.y) { updateSelectionPanel(true); return; }
-    if (!canPlace(nx, ny, new Set([k.id]))) {
+    if (!canPlace(nx, ny, k.w, k.h, new Set([k.id]))) {
       toast('Too close to another key.', 'error');
       updateSelectionPanel(true);
       return;
@@ -1346,13 +1372,14 @@ var KPGeometry = (function () {
       ctx.stroke();
     }
 
-    const pts = state.keys.map(k => ({ k, x: w2sx(k.x * step), y: w2sy(k.y * step) }));
-    const footPath = (x, y, grow = 0) => ctx.rect(x - fp - grow, y - fp - grow, (fp + grow) * 2, (fp + grow) * 2);
-    const holePath = (x, y, grow = 0) => ctx.rect(x - half - grow, y - half - grow, (half + grow) * 2, (half + grow) * 2);
+    // Each point carries its footprint's half width and height in px; cutouts are the same for every key.
+    const pts = state.keys.map(k => ({ k, x: w2sx(k.x * step), y: w2sy(k.y * step), fw: k.w * fp, fh: k.h * fp }));
+    const footPath = (q, grow = 0) => ctx.rect(q.x - q.fw - grow, q.y - q.fh - grow, (q.fw + grow) * 2, (q.fh + grow) * 2);
+    const holePath = (q, grow = 0) => ctx.rect(q.x - half - grow, q.y - half - grow, (half + grow) * 2, (half + grow) * 2);
     const group = (test, path, paint) => {
       ctx.beginPath();
       let any = false;
-      for (const q of pts) if (test(q.k)) { path(q.x, q.y); any = true; }
+      for (const q of pts) if (test(q.k)) { path(q); any = true; }
       if (any) paint();
     };
     const movingBad = pointer && pointer.mode === 'move' && !pointer.valid;
@@ -1364,7 +1391,7 @@ var KPGeometry = (function () {
 
     if (display.footprints && pts.length && fp > 3) {
       ctx.beginPath();
-      for (const q of pts) footPath(q.x, q.y);
+      for (const q of pts) footPath(q);
       ctx.setLineDash([3, 3]);
       ctx.strokeStyle = C.footprint; ctx.lineWidth = 1;
       ctx.stroke();
@@ -1373,7 +1400,7 @@ var KPGeometry = (function () {
 
     if (pts.length) {
       ctx.beginPath();
-      for (const q of pts) holePath(q.x, q.y);
+      for (const q of pts) holePath(q);
       ctx.fillStyle = C.hole; ctx.fill();
       ctx.strokeStyle = C.holeEdge; ctx.lineWidth = 1; ctx.stroke();
     }
@@ -1396,13 +1423,13 @@ var KPGeometry = (function () {
     }
 
     ctx.lineWidth = 2;
-    group(k => selection.has(k.id), (x, y) => holePath(x, y, 2), () => { ctx.strokeStyle = movingBad ? C.danger : C.accent; ctx.stroke(); });
-    group(k => analysis.invalid.has(k.id) && !selection.has(k.id), (x, y) => holePath(x, y, 2), () => { ctx.strokeStyle = C.danger; ctx.stroke(); });
+    group(k => selection.has(k.id), q => holePath(q, 2), () => { ctx.strokeStyle = movingBad ? C.danger : C.accent; ctx.stroke(); });
+    group(k => analysis.invalid.has(k.id) && !selection.has(k.id), q => holePath(q, 2), () => { ctx.strokeStyle = C.danger; ctx.stroke(); });
 
     if (hover.keyId != null && !pointer && hover.inside) {
       const q = pts.find(q => q.k.id === hover.keyId);
       if (q) {
-        ctx.beginPath(); footPath(q.x, q.y);
+        ctx.beginPath(); footPath(q);
         if (tool === 'erase') { ctx.fillStyle = C.dangerFill; ctx.fill(); }
         ctx.strokeStyle = tool === 'erase' ? C.danger : C.accent; ctx.lineWidth = 1.5; ctx.stroke();
       }
@@ -1410,22 +1437,25 @@ var KPGeometry = (function () {
 
     const g = ghostPos();
     if (g) {
-      const [gx, gy] = g, ok = canPlace(gx, gy), x = w2sx(gx * step), y = w2sy(gy * step);
+      const [gx, gy] = g, { w, h } = newSize, ok = canPlace(gx, gy, w, h);
+      const gq = { x: w2sx(gx * step), y: w2sy(gy * step), fw: w * fp, fh: h * fp }, x = gq.x, y = gq.y;
       if (ok) {
-        const m = p.plateMargin, wx = gx * step, wy = gy * step;
-        const nb = b ? { x0: Math.min(b.x0, wx - m), y0: Math.min(b.y0, wy - m), x1: Math.max(b.x1, wx + m), y1: Math.max(b.y1, wy + m) }
-          : { x0: wx - m, y0: wy - m, x1: wx + m, y1: wy + m };
+        // Same reach as plateBounds: margin from the middle of the outer 1 u of a key over 1 u.
+        const wx = gx * step, wy = gy * step;
+        const mx = p.plateMargin + (Math.max(0, w - 1) * p.keySpacing) / 2, my = p.plateMargin + (Math.max(0, h - 1) * p.keySpacing) / 2;
+        const nb = b ? { x0: Math.min(b.x0, wx - mx), y0: Math.min(b.y0, wy - my), x1: Math.max(b.x1, wx + mx), y1: Math.max(b.y1, wy + my) }
+          : { x0: wx - mx, y0: wy - my, x1: wx + mx, y1: wy + my };
         if (!b || nb.x0 < b.x0 || nb.y0 < b.y0 || nb.x1 > b.x1 || nb.y1 > b.y1) {
           ctx.setLineDash([6, 4]); ctx.strokeStyle = C.ok; ctx.lineWidth = 1;
           ctx.strokeRect(w2sx(nb.x0), w2sy(nb.y0), (nb.x1 - nb.x0) * s, (nb.y1 - nb.y0) * s);
           ctx.setLineDash([]);
         }
       }
-      ctx.beginPath(); footPath(x, y);
+      ctx.beginPath(); footPath(gq);
       ctx.fillStyle = ok ? C.okFill : C.dangerFill; ctx.fill();
       ctx.setLineDash([4, 3]); ctx.strokeStyle = ok ? C.ok : C.danger; ctx.lineWidth = 1; ctx.stroke();
       ctx.setLineDash([]);
-      ctx.beginPath(); holePath(x, y); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); holePath(gq); ctx.lineWidth = 1.5; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4);
       ctx.lineWidth = 1; ctx.stroke();
     }
@@ -1466,6 +1496,8 @@ var KPGeometry = (function () {
       setVal(els.selYu, num(k.y / D, 4), force);
       setVal(els.selXmm, num(k.x * step, 4), force);
       setVal(els.selYmm, num(k.y * step, 4), force);
+      const mmPerU = state.params.keySpacing;
+      els.selDims.textContent = `Size ${fmt(k.w, 2)} × ${fmt(k.h, 2)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
       els.selCount.textContent = sel.length;
@@ -1483,7 +1515,7 @@ var KPGeometry = (function () {
     els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} = ${fmt(gridMm(), 4)} mm`;
     updateSelectionPanel(false);
 
-    const edge = p.plateMargin - p.cutoutSize / 2;
+    const edge = analysis.minEdge;
     els.sumKeys.textContent = n;
     els.sumSize.textContent = b ? `${fmt(b.x1 - b.x0, 2)} × ${fmt(b.y1 - b.y0, 2)} mm` : '—';
     els.sumThick.textContent = `${fmt(p.plateThickness, 2)} mm`;
@@ -1557,7 +1589,7 @@ var KPGeometry = (function () {
   function movedPlacementValid(orig) {
     for (const k of state.keys) {
       if (!orig.has(k.id)) continue;
-      for (const o of state.keys) if (!orig.has(o.id) && conflictSteps(k.x - o.x, k.y - o.y)) return false;
+      for (const o of state.keys) if (!orig.has(o.id) && conflicts(k, o)) return false;
     }
     return true;
   }
@@ -1870,6 +1902,10 @@ var KPGeometry = (function () {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });
 
   for (const key of Object.keys(PARAM_INPUTS)) PARAM_INPUTS[key].addEventListener('change', () => onParamChange(key));
+  // The size of new keys is an editor setting: it is not part of the design and never changes placed keys.
+  for (const [dim, el] of [['w', els.newW], ['h', els.newH]]) {
+    el.addEventListener('change', () => { newSize[dim] = sizeOf(Number(el.value)); el.blur(); scheduleAutosave(); refreshHover(); });
+  }
 
   const mmToU = el => parseFloat(el.value) / state.params.keySpacing;
   els.selXu.addEventListener('change', () => setSelectedPos('x', parseFloat(els.selXu.value)));
@@ -1928,6 +1964,7 @@ var KPGeometry = (function () {
     else if (el.textContent === 'Alt' && isMac) el.textContent = '⌥';
   }
 
+  for (const el of [els.newW, els.newH]) el.innerHTML = SIZE_CHOICES.map(v => `<option value="${v}">${v}</option>`).join('');
   PARAM_INPUTS.gridDivisions.innerHTML = GRID_CHOICES.slice().reverse().map(d => `<option value="${d}">${gridLabel(d)}</option>`).join('');
   const restored = restoreAutosave();
   initialView = restored && restored.view;
@@ -1935,6 +1972,7 @@ var KPGeometry = (function () {
   if (!restored) savedDesign = serializeDesign();
   els.name.value = state.name;
   syncParamInputs(true);
+  els.newW.value = String(newSize.w); els.newH.value = String(newSize.h);
   $('dispLabels').checked = display.labels;
   $('dispFoot').checked = display.footprints;
   $('dispDims').checked = display.dimensions;
