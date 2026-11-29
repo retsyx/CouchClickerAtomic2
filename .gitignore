@@ -10,3 +10,4 @@ fp-info-cache
 *_sch.lck
 **/board-backups
 .zmk/
+.codex/
