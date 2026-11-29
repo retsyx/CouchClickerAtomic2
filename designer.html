@@ -260,9 +260,9 @@ kbd {
 .dlg-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
 
 /* Narrower windows: the brand, then the PCB export, then the tools keep only their icons, so the toolbar stays on one row. */
-@media (max-width: 1589px) { .brand span { display: none; } }
-@media (max-width: 1469px) { #btnExportPcb span { display: none; } }
-@media (max-width: 1429px) { .seg button span { display: none; } }
+@media (max-width: 1633px) { .brand span { display: none; } }
+@media (max-width: 1503px) { #btnExportPcb span { display: none; } }
+@media (max-width: 1463px) { .seg button span { display: none; } }
 
 @media (max-width: 820px) {
   .main { flex-direction: column-reverse; }
@@ -296,7 +296,7 @@ kbd {
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><rect x="6.5" y="5.5" width="11" height="10" rx="2.2"/></svg>
-    <span>Key Plate Designer</span>
+    <span>Key Layout Designer</span>
   </div>
   <div class="docname">
     <input id="designName" spellcheck="false" autocomplete="off" aria-label="Design name" title="Design name (used for file names)">
@@ -442,7 +442,7 @@ kbd {
   <div class="dlg">
     <h3 id="helpTitle">Key Layout Designer</h3>
     <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
-    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.125, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
+    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 1/32, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
     <p><b>Slots</b> are cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick the Slot tool (S) and click to place one; its center snaps to the grid like a key's. Each slot has its own size in mm, 8 × 1.5&nbsp;mm unless set otherwise under Slots, which works like <b>Key</b>: with slots selected it shows and changes their size. A slot only has to stay clear of other cutouts, so it can sit inside a key's footprint. Slots do not change the plate size.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
@@ -614,7 +614,7 @@ var KPGeometry = (function () {
   const FINE = 64;
   const GRID_CHOICES = [1, 2, 4, 8, 16, 32, 64];
   const SLOT_DEFAULT = Object.freeze({ w: 8, h: 1.5 }); // mm: a ScreenKey ribbon cable slot
-  const SIZE_CHOICES = Array.from({ length: 23 }, (_, i) => (i + 2) / 8); // key sizes in u: 0.25 … 3 in steps of 1/8
+  const SIZE_CHOICES = Array.from({ length: 89 }, (_, i) => (i + 8) / 32); // key sizes in u: 0.25 … 3 in steps of 1/32
   const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
   const PX_PER_MM = 96 / 25.4;
   const MIN_SCALE = 0.3, MAX_SCALE = 120;
@@ -686,7 +686,7 @@ var KPGeometry = (function () {
   }
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
   const slotMm = (v, fallback) => (Number.isFinite(v) && v >= 0.1 && v <= 100 ? Math.round(v * 1000) / 1000 : fallback);
-  const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 8) / 8, 0.25, 3) : 1);
+  const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 32) / 32, 0.25, 3) : 1);
   const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1776,7 +1776,7 @@ var KPGeometry = (function () {
       setVal(els.selYmm, num(k.y * step, 4), force);
       const mmPerU = state.params.keySpacing;
       els.selDims.textContent = slot ? `Slot ${fmt(k.w, 3)} × ${fmt(k.h, 3)} mm`
-        : `Size ${fmt(k.w, 3)} × ${fmt(k.h, 3)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
+        : `Size ${fmt(k.w, 5)} × ${fmt(k.h, 5)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
       const nk = selectedKeys().length;
