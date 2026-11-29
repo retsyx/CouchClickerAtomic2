@@ -45,6 +45,7 @@
   --c-danger: #dc2626;
   --c-danger-fill: rgba(220, 38, 38, .17);
   --c-ok: #15803d;
+  --c-guide: #c026d3;
   --c-ok-fill: rgba(22, 163, 74, .16);
   --c-dim: #566173;
   --c-label-bg: rgba(230, 233, 238, .94);
@@ -87,6 +88,7 @@
     --c-danger: #f87171;
     --c-danger-fill: rgba(248, 113, 113, .2);
     --c-ok: #4ade80;
+    --c-guide: #e879f9;
     --c-ok-fill: rgba(74, 222, 128, .16);
     --c-dim: #9aa5b6;
     --c-label-bg: rgba(17, 20, 24, .94);
@@ -441,6 +443,7 @@ kbd {
     <p><b>Slots</b> are cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick the Slot tool (S) and click to place one; its center snaps to the grid like a key's. Each slot has its own size in mm, 8 × 1.5&nbsp;mm unless set otherwise under Slots, which works like <b>Key</b>: with slots selected it shows and changes their size. A slot only has to stay clear of other cutouts, so it can sit inside a key's footprint. Slots do not change the plate size.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
+    <p>While you place a key or slot, dashed guides run to existing key and slot centers that line up with it along X or Y. They only show alignment; nothing snaps to them.</p>
     <h4>Mouse</h4>
     <dl class="shortcuts">
       <dt>Click / drag a key</dt><dd>Select it / move the selection (Select tool)</dd>
@@ -1388,7 +1391,7 @@ var KPGeometry = (function () {
       hole: g('hole'), holeEdge: g('hole-edge'), footprint: g('footprint'),
       accent: g('accent'), accentFill: g('accent-fill'), danger: g('danger'), dangerFill: g('danger-fill'),
       ok: g('ok'), okFill: g('ok-fill'), dim: g('dim'), labelBg: g('label-bg'), origin: g('origin'),
-      keyLabel: g('key-label'),
+      keyLabel: g('key-label'), guide: g('guide'),
     };
   }
 
@@ -1478,6 +1481,30 @@ var KPGeometry = (function () {
     if (pointer && pointer.axis === 'x') gy = pointer.sy;
     if (pointer && pointer.axis === 'y') gx = pointer.sx;
     return [gx, gy];
+  }
+
+  // Alignment guides while placing: a dashed line from the new cutout's center through every existing
+  // key or slot center with exactly the same X or Y, with a mark on each. Nothing snaps to them.
+  function drawGuides(gx, gy) {
+    const step = unitMm(), sx = w2sx(gx * step), sy = w2sy(gy * step), col = [], row = [];
+    for (const it of state.keys.concat(state.slots)) {
+      if (it.x === gx && it.y !== gy) col.push(w2sy(it.y * step));
+      else if (it.y === gy && it.x !== gx) row.push(w2sx(it.x * step));
+    }
+    if (!col.length && !row.length) return;
+    const X = Math.round(sx) + 0.5, Y = Math.round(sy) + 0.5, ext = 10;
+    ctx.save();
+    ctx.strokeStyle = C.guide;
+    ctx.beginPath();
+    if (col.length) { ctx.moveTo(X, Math.min(sy, ...col) - ext); ctx.lineTo(X, Math.max(sy, ...col) + ext); }
+    if (row.length) { ctx.moveTo(Math.min(sx, ...row) - ext, Y); ctx.lineTo(Math.max(sx, ...row) + ext, Y); }
+    ctx.setLineDash([5, 4]); ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath();
+    const mark = (x, y) => { ctx.moveTo(x - 4, y - 4); ctx.lineTo(x + 4, y + 4); ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); };
+    for (const y of col) mark(X, y);
+    for (const x of row) mark(x, Y);
+    ctx.setLineDash([]); ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.restore();
   }
 
   function render() {
@@ -1596,6 +1623,7 @@ var KPGeometry = (function () {
     }
 
     const g = ghostPos();
+    if (g) drawGuides(...g);
     if (g && tool === 'slot') {
       const [gx, gy] = g, ok = canPlaceSlot(gx, gy, newSlot.w, newSlot.h), go = { x: gx, y: gy, w: newSlot.w, h: newSlot.h };
       const x = w2sx(gx * step), y = w2sy(gy * step);
