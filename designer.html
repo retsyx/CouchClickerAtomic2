@@ -416,7 +416,7 @@ kbd {
   <div class="dlg">
     <h3 id="helpTitle">Key Plate Designer</h3>
     <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
-    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.25, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
+    <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.125, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
     <p>The plate is the rectangle around all keys, extending the margin past each outer key's center. For a key larger than 1&nbsp;u, the margin is measured from the middle of its outer 1&nbsp;u instead, so a wide key at the edge gets the same border as a 1&nbsp;u key.</p>
     <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
     <h4>Mouse</h4>
@@ -579,7 +579,7 @@ var KPGeometry = (function () {
   // changing the grid never moves a key.
   const FINE = 64;
   const GRID_CHOICES = [1, 2, 4, 8, 16, 32, 64];
-  const SIZE_CHOICES = Array.from({ length: 12 }, (_, i) => (i + 1) / 4); // key sizes in u: 0.25 … 3
+  const SIZE_CHOICES = Array.from({ length: 23 }, (_, i) => (i + 2) / 8); // key sizes in u: 0.25 … 3 in steps of 1/8
   const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
   const PX_PER_MM = 96 / 25.4;
   const MIN_SCALE = 0.3, MAX_SCALE = 120;
@@ -642,7 +642,7 @@ var KPGeometry = (function () {
     return s;
   }
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
-  const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 4) / 4, 0.25, 3) : 1);
+  const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 8) / 8, 0.25, 3) : 1);
   const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1514,7 +1514,7 @@ var KPGeometry = (function () {
       setVal(els.selXmm, num(k.x * step, 4), force);
       setVal(els.selYmm, num(k.y * step, 4), force);
       const mmPerU = state.params.keySpacing;
-      els.selDims.textContent = `Size ${fmt(k.w, 2)} × ${fmt(k.h, 2)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
+      els.selDims.textContent = `Size ${fmt(k.w, 3)} × ${fmt(k.h, 3)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
       els.selCount.textContent = sel.length;
