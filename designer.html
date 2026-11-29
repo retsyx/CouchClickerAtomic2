@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key Plate Designer</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --panel: #ffffff;
+  --panel-2: #f5f6f8;
+  --border: #e1e4e9;
+  --border-strong: #cdd2da;
+  --text: #1a2130;
+  --muted: #687285;
+  --btn: #ffffff;
+  --btn-hover: #f0f2f5;
+  --input: #ffffff;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(37, 99, 235, .14);
+  --warn-bg: #fff5dc;
+  --warn-fg: #7a5200;
+  --err-bg: #fdecec;
+  --err-fg: #a11d1d;
+  --shadow-pop: 0 12px 32px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .08);
+  --shadow-float: 0 4px 14px rgba(15, 23, 42, .10), 0 1px 3px rgba(15, 23, 42, .08);
+
+  /* canvas palette */
+  --c-canvas: #e6e9ee;
+  --c-plate: #fbfcfd;
+  --c-plate-edge: #96a0ae;
+  --c-shadow: rgba(15, 23, 42, .16);
+  --c-grid-minor: rgba(36, 48, 68, .05);
+  --c-grid-mid: rgba(36, 48, 68, .09);
+  --c-grid-major: rgba(36, 48, 68, .17);
+  --c-hole: #394150;
+  --c-hole-edge: #232933;
+  --c-footprint: rgba(36, 48, 68, .28);
+  --c-accent: #2563eb;
+  --c-accent-fill: rgba(37, 99, 235, .15);
+  --c-danger: #dc2626;
+  --c-danger-fill: rgba(220, 38, 38, .17);
+  --c-ok: #15803d;
+  --c-ok-fill: rgba(22, 163, 74, .16);
+  --c-dim: #566173;
+  --c-label-bg: rgba(230, 233, 238, .94);
+  --c-origin: rgba(36, 48, 68, .5);
+  --c-key-label: #f4f6f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel: #171a20;
+    --panel-2: #1e222a;
+    --border: #2a2f38;
+    --border-strong: #3a414d;
+    --text: #e5e8ee;
+    --muted: #8b95a6;
+    --btn: #1f242c;
+    --btn-hover: #282e38;
+    --input: #111419;
+    --accent: #3b82f6;
+    --accent-text: #ffffff;
+    --accent-soft: rgba(59, 130, 246, .22);
+    --warn-bg: #3a2d10;
+    --warn-fg: #f4c56a;
+    --err-bg: #3d1616;
+    --err-fg: #fca5a5;
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .3);
+    --shadow-float: 0 4px 14px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
+
+    --c-canvas: #111418;
+    --c-plate: #272d36;
+    --c-plate-edge: #4f5967;
+    --c-shadow: rgba(0, 0, 0, .55);
+    --c-grid-minor: rgba(215, 225, 240, .035);
+    --c-grid-mid: rgba(215, 225, 240, .07);
+    --c-grid-major: rgba(215, 225, 240, .13);
+    --c-hole: #0b0d10;
+    --c-hole-edge: #000000;
+    --c-footprint: rgba(215, 225, 240, .22);
+    --c-accent: #60a5fa;
+    --c-accent-fill: rgba(96, 165, 250, .18);
+    --c-danger: #f87171;
+    --c-danger-fill: rgba(248, 113, 113, .2);
+    --c-ok: #4ade80;
+    --c-ok-fill: rgba(74, 222, 128, .16);
+    --c-dim: #9aa5b6;
+    --c-label-bg: rgba(17, 20, 24, .94);
+    --c-origin: rgba(215, 225, 240, .45);
+    --c-key-label: #e3e8ef;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--panel); color: var(--text);
+  font: 13px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--panel);
+  position: relative; z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+.brand svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.docname { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.docname input {
+  width: 190px; height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: 7px;
+  background: transparent; font-weight: 500;
+}
+.docname input:hover { border-color: var(--border); }
+.docname input:focus { outline: none; border-color: var(--accent); background: var(--input); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dirty { color: var(--accent); font-size: 9px; line-height: 1; }
+.sep { width: 1px; height: 22px; background: var(--border); flex: none; }
+.group { display: flex; align-items: center; gap: 4px; }
+.spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--btn); cursor: pointer; white-space: nowrap;
+  transition: background-color .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--border-strong); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:focus-visible, .seg button:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn.icon { width: 30px; padding: 0; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 550; }
+.btn.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); filter: brightness(1.08); }
+.btn.danger { color: var(--err-fg); }
+.btn.sm { height: 28px; font-size: 12px; }
+.btn.sm.icon { width: 28px; }
+.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--border); }
+.seg button {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .14), 0 0 0 1px var(--border); }
+.snap { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+
+select, .num, .txt {
+  height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--input);
+}
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; min-width: 0; }
+.txt { width: 100%; min-width: 0; padding: 0 8px; }
+select:focus, .num:focus, .txt:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* ---------- layout ---------- */
+.main { flex: 1; display: flex; min-height: 0; }
+.sidebar { width: 300px; flex: none; overflow-y: auto; border-right: 1px solid var(--border); background: var(--panel); }
+.stage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: var(--c-canvas); }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+
+.section { padding: 14px 16px 16px; border-bottom: 1px solid var(--border); }
+.section h2 {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 0 10px; font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+.field { display: grid; grid-template-columns: 1fr 80px 26px; align-items: center; gap: 8px; margin: 7px 0; }
+.field.choice { grid-template-columns: auto 1fr; gap: 12px; }
+.field .num { width: 100%; }
+.field em { font-style: normal; color: var(--muted); font-size: 12px; }
+.field select { width: 100%; }
+.field.wide { grid-template-columns: 44px 1fr; margin: 0 0 10px; }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.linkbtn:hover { text-decoration: underline; }
+.xy { display: grid; grid-template-columns: 14px 1fr 1fr; gap: 6px 8px; align-items: center; }
+.xy .hdr { font-size: 11px; color: var(--muted); text-align: right; padding-right: 7px; }
+.xy .num { width: 100%; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.note { margin-top: 10px; padding: 8px 10px; border-radius: 7px; font-size: 12px; line-height: 1.4; }
+.note.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.note.err { background: var(--err-bg); color: var(--err-fg); }
+.muted { color: var(--muted); margin: 0; }
+.actions { display: flex; gap: 6px; margin-top: 12px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 7px 0; cursor: pointer; }
+.check input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.block-row { display: flex; align-items: center; gap: 8px; }
+.block-row label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.block-row .num { width: 50px; }
+
+/* ---------- stage overlays ---------- */
+.zoombar {
+  position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-float);
+}
+.zoombar .zl { min-width: 58px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.empty-hint {
+  position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+  max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow-float);
+  color: var(--muted); pointer-events: none; text-align: center;
+}
+.empty-hint b { color: var(--text); font-weight: 600; }
+.label-editor {
+  position: absolute; z-index: 1; transform: translate(-50%, -50%);
+  height: 30px; padding: 0 8px; border: 2px solid var(--accent); border-radius: 7px;
+  background: var(--input); color: var(--text); font: 600 13px var(--font); text-align: center;
+  box-shadow: var(--shadow-float), 0 0 0 4px var(--accent-soft); outline: none;
+}
+
+.statusbar {
+  display: flex; align-items: center; gap: 18px; height: 28px; padding: 0 12px; flex: none;
+  border-top: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden;
+}
+#stHint { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#stCursor { white-space: pre; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 44px; z-index: 10; transform: translate(-50%, 8px);
+  max-width: calc(100vw - 32px); padding: 8px 14px; border-radius: 8px;
+  background: #1f2633; color: #fff; font-size: 12.5px; box-shadow: var(--shadow-pop);
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: #b42318; }
+.drop {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); border: 3px dashed var(--accent); color: var(--accent);
+  font-size: 16px; font-weight: 600; pointer-events: none;
+}
+
+dialog {
+  width: min(660px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: var(--shadow-pop);
+}
+dialog::backdrop { background: rgba(15, 23, 42, .4); }
+.dlg { padding: 20px 24px 22px; }
+.dlg h3 { margin: 0 0 4px; font-size: 16px; }
+.dlg h4 { margin: 18px 0 8px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.dlg p { margin: 6px 0; color: var(--muted); }
+.shortcuts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; align-items: baseline; }
+.shortcuts dt { white-space: nowrap; }
+.shortcuts dd { margin: 0; color: var(--muted); }
+kbd {
+  display: inline-block; min-width: 20px; padding: 1px 5px; text-align: center;
+  font: 11px/1.5 var(--mono); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--panel-2);
+}
+.dlg-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
+
+@media (max-width: 820px) {
+  .main { flex-direction: column-reverse; }
+  .sidebar { width: auto; height: 40%; border-right: 0; border-top: 1px solid var(--border); }
+  .seg button span, .brand span, .label-wide { display: none; }
+  .docname input { width: 130px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-7.5L21 10z"/><path d="M13.5 13.5l6 6"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><rect x="6.5" y="5.5" width="11" height="10" rx="2.2"/></svg>
+    <span>Key Plate Designer</span>
+  </div>
+  <div class="docname">
+    <input id="designName" spellcheck="false" autocomplete="off" aria-label="Design name" title="Design name (used for file names)">
+    <span id="dirtyDot" class="dirty" title="Unsaved changes" hidden>●</span>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <button class="btn icon" id="btnNew" title="New design"><svg class="ic"><use href="#i-new"/></svg></button>
+    <button class="btn icon" id="btnOpen" title="Open design… (Mod+O)"><svg class="ic"><use href="#i-open"/></svg></button>
+    <button class="btn icon" id="btnSave" title="Save design (Mod+S)"><svg class="ic"><use href="#i-save"/></svg></button>
+    <button class="btn" id="btnSaveAs" title="Save design as… (Shift+Mod+S)">Save as…</button>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <button class="btn icon" id="btnUndo" title="Undo (Mod+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button class="btn icon" id="btnRedo" title="Redo (Shift+Mod+Z)"><svg class="ic"><use href="#i-redo"/></svg></button>
+  </div>
+  <div class="sep"></div>
+  <div class="seg" role="group" aria-label="Tool">
+    <button data-tool="select" aria-pressed="true" title="Select &amp; move keys (V)"><svg class="ic"><use href="#i-select"/></svg><span>Select</span></button>
+    <button data-tool="add" aria-pressed="false" title="Add keys (A)"><svg class="ic"><use href="#i-add"/></svg><span>Add</span></button>
+    <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
+  </div>
+  <label class="snap" title="Placement snapping, in units of the key spacing (u)"><span class="label-wide">Snap</span><select id="snapSelect"></select></label>
+  <div class="spacer"></div>
+  <button class="btn primary" id="btnExport" title="Export the plate as an STL file (Mod+E)"><svg class="ic"><use href="#i-cube"/></svg>Export STL</button>
+  <button class="btn icon" id="btnHelp" title="Help &amp; shortcuts (?)"><svg class="ic"><use href="#i-help"/></svg></button>
+</header>
+
+<div class="main">
+  <aside class="sidebar">
+    <section class="section">
+      <h2>Parameters <button class="linkbtn" id="btnResetParams" title="Restore the default parameters">Reset to defaults</button></h2>
+      <label class="field"><span>Cutout size (square)</span><input class="num" id="pCutout" type="number" min="0" step="0.05"><em>mm</em></label>
+      <label class="field"><span>Min. center spacing</span><input class="num" id="pSpacing" type="number" min="0" step="0.05"><em>mm</em></label>
+      <label class="field"><span>Grid stops per spacing</span><input class="num" id="pDivisions" type="number" min="1" max="64" step="1"><em></em></label>
+      <label class="field"><span>Plate margin</span><input class="num" id="pMargin" type="number" min="0" step="0.05"><em>mm</em></label>
+      <label class="field"><span>Plate thickness</span><input class="num" id="pThickness" type="number" min="0" step="0.1"><em>mm</em></label>
+      <label class="field choice"><span>Spacing rule</span>
+        <select id="pRule">
+          <option value="square">Square footprint</option>
+          <option value="circle">Center distance</option>
+        </select>
+      </label>
+      <p class="hint" id="stepInfo"></p>
+      <p class="hint" id="ruleInfo"></p>
+    </section>
+
+    <section class="section">
+      <h2>Selection</h2>
+      <p class="muted" id="selNone">Nothing selected. Click a key, press <kbd>Tab</kbd>, or drag a box around several.</p>
+      <div id="selOne" hidden>
+        <label class="field wide"><span>Label</span><input class="txt" id="selLabel" type="text" maxlength="24" spellcheck="false" autocomplete="off" placeholder="e.g. Esc, F1, Play"></label>
+        <div class="xy">
+          <span></span><span class="hdr">u</span><span class="hdr">mm</span>
+          <span>X</span><input class="num" id="selXu" type="number"><input class="num" id="selXmm" type="number" step="any">
+          <span>Y</span><input class="num" id="selYu" type="number"><input class="num" id="selYmm" type="number" step="any">
+        </div>
+      </div>
+      <p class="muted" id="selMany" hidden><b id="selCount"></b> keys selected · <span id="selSize" class="mono"></span></p>
+      <div class="actions" id="selActions" hidden>
+        <button class="btn sm" id="btnDup" title="Duplicate (Mod+D)"><svg class="ic"><use href="#i-copy"/></svg>Duplicate</button>
+        <button class="btn sm danger" id="btnDel" title="Remove (Delete)"><svg class="ic"><use href="#i-trash"/></svg>Remove</button>
+      </div>
+      <p class="hint"><kbd>Tab</kbd> / <kbd>Shift</kbd> <kbd>Tab</kbd> select the next / previous key; <kbd>Alt</kbd> + arrows select the nearest key that way. Each arrow press moves the selection one grid stop. <kbd>Esc</kbd> deselects.</p>
+    </section>
+
+    <section class="section">
+      <h2>Plate</h2>
+      <dl class="kv">
+        <dt>Keys</dt><dd id="sumKeys">0</dd>
+        <dt>Size</dt><dd id="sumSize">—</dd>
+        <dt>Thickness</dt><dd id="sumThick">—</dd>
+        <dt>Edge wall</dt><dd id="sumEdge">—</dd>
+        <dt>Thinnest web</dt><dd id="sumWeb">—</dd>
+        <dt>Volume</dt><dd id="sumVol">—</dd>
+      </dl>
+      <div id="warnings"></div>
+    </section>
+
+    <section class="section">
+      <h2>Labels</h2>
+      <p class="hint" style="margin-top:0">Double-click a key, or select it and press <kbd>Enter</kbd>, to type its label. <kbd>Tab</kbd> moves on to the next key, row by row.</p>
+      <div class="actions">
+        <button class="btn sm" id="btnLabelOrder" title="Label keys one after another, starting at the first unlabeled key">Label in order</button>
+        <button class="btn sm" id="btnNumber" title="Number the selected keys (or all keys) 1, 2, 3… row by row">Number</button>
+        <button class="btn sm" id="btnClearLabels" title="Clear the labels of the selected keys (or all keys)">Clear</button>
+      </div>
+      <p class="hint">Number and Clear apply to the selected keys, or to every key when nothing is selected.</p>
+    </section>
+
+    <section class="section">
+      <h2>Add block</h2>
+      <div class="block-row">
+        <label>Rows <input class="num" id="blkRows" type="number" min="1" max="40" step="1" value="4"></label>
+        <label>Cols <input class="num" id="blkCols" type="number" min="1" max="40" step="1" value="4"></label>
+        <button class="btn sm" id="btnBlock">Add</button>
+      </div>
+      <p class="hint">Adds a grid of keys at the minimum spacing, beside the current layout.</p>
+    </section>
+
+    <section class="section">
+      <h2>Display</h2>
+      <label class="check"><input type="checkbox" id="dispLabels" checked> Key labels</label>
+      <label class="check"><input type="checkbox" id="dispFoot" checked> Spacing footprints</label>
+      <label class="check"><input type="checkbox" id="dispDims" checked> Plate dimensions</label>
+    </section>
+  </aside>
+
+  <div class="stage" id="stage">
+    <canvas id="view" aria-label="Plate layout canvas"></canvas>
+    <input class="label-editor" id="labelEditor" type="text" maxlength="24" spellcheck="false" autocomplete="off" aria-label="Key label" hidden>
+    <div class="empty-hint" id="emptyHint">Pick <b>Add</b> (A) and click to place keys, or use <b>Add block</b> in the sidebar.</div>
+    <div class="zoombar">
+      <button class="btn sm icon" id="zoomOut" title="Zoom out (−)"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button class="btn sm zl" id="zoomLabel" title="Actual size (0)">100%</button>
+      <button class="btn sm icon" id="zoomIn" title="Zoom in (+)"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button class="btn sm icon" id="zoomFit" title="Fit plate in view (F)"><svg class="ic"><use href="#i-fit"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<footer class="statusbar">
+  <span id="stHint"></span>
+  <span class="spacer"></span>
+  <span id="stCursor" class="mono"></span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="drop" id="dropOverlay" hidden>Drop a design file (.json) to open it</div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dlg">
+    <h3 id="helpTitle">Key Plate Designer</h3>
+    <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Positions snap to grid stops, a fraction of the minimum center spacing (1&nbsp;u). The plate is the rectangle around all key centers, grown by the margin on every side.</p>
+    <h4>Mouse</h4>
+    <dl class="shortcuts">
+      <dt>Click / drag a key</dt><dd>Select it / move the selection (Select tool)</dd>
+      <dt>Double-click a key</dt><dd>Type its label</dd>
+      <dt><kbd>Shift</kbd> + click</dt><dd>Add a key to the selection, or take it out</dd>
+      <dt>Drag on empty space</dt><dd>Box-select (Select tool)</dd>
+      <dt>Click / drag</dt><dd>Place keys; dragging places a straight row or column (Add tool)</dd>
+      <dt>Right-click a key</dt><dd>Remove it (any tool)</dd>
+      <dt>Scroll · <kbd>Space</kbd> + drag · middle drag</dt><dd>Pan</dd>
+      <dt><kbd>Mod</kbd> + scroll · pinch</dt><dd>Zoom</dd>
+    </dl>
+    <h4>Keyboard</h4>
+    <dl class="shortcuts">
+      <dt><kbd>V</kbd> <kbd>A</kbd> <kbd>E</kbd></dt><dd>Select, Add, Remove tool</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Label the selected key</dd>
+      <dt><kbd>Tab</kbd> · <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>While labeling: save and go to the next / previous key, row by row</dd>
+      <dt><kbd>Tab</kbd> · <kbd>Shift</kbd> <kbd>Tab</kbd></dt><dd>Select the next / previous key, row by row</dd>
+      <dt><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select the nearest key in that direction; add <kbd>Shift</kbd> to add it to the selection</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move the selection one grid stop per press</dd>
+      <dt><kbd>Delete</kbd> / <kbd>Backspace</kbd></dt><dd>Remove the selected keys</dd>
+      <dt><kbd>Mod</kbd> <kbd>A</kbd> · <kbd>Mod</kbd> <kbd>D</kbd></dt><dd>Select all · duplicate the selection</dd>
+      <dt><kbd>Mod</kbd> <kbd>Z</kbd> · <kbd>Shift</kbd> <kbd>Mod</kbd> <kbd>Z</kbd></dt><dd>Undo · redo</dd>
+      <dt><kbd>Mod</kbd> <kbd>S</kbd> · <kbd>Shift</kbd> <kbd>Mod</kbd> <kbd>S</kbd></dt><dd>Save · save as</dd>
+      <dt><kbd>Mod</kbd> <kbd>O</kbd> · <kbd>Mod</kbd> <kbd>E</kbd></dt><dd>Open a design · export STL</dd>
+      <dt><kbd>F</kbd> · <kbd>+</kbd> <kbd>−</kbd> · <kbd>0</kbd></dt><dd>Fit · zoom · actual size</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Cancel a drag, deselect all</dd>
+    </dl>
+    <h4>Spacing rule</h4>
+    <p><b>Square footprint</b> treats each key as a 1&nbsp;u square (its keycap footprint) and keeps those squares from overlapping, so keys are at least one spacing apart along X or Y. <b>Center distance</b> only requires the straight-line distance between centers to be at least one spacing, which allows tighter diagonal placement; cutouts can then touch or overlap.</p>
+    <h4>Files</h4>
+    <p>Designs are saved as JSON with the parameters, key centers and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in grid stops from the origin (+Y down) and in millimetres. Changing the spacing keeps keys on their grid stops, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
+    <div class="dlg-foot"><button class="btn" id="helpClose">Close</button></div>
+  </div>
+</dialog>
+
+<!-- Geometry: pure functions, no DOM access. -->
+<script>
+var KPGeometry = (function () {
+  'use strict';
+
+  // Rectangle around all key centers, grown by the margin on every side (design coordinates, +Y down).
+  function plateBounds(centers, margin) {
+    if (!centers.length) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const c of centers) {
+      if (c.x < x0) x0 = c.x;
+      if (c.x > x1) x1 = c.x;
+      if (c.y < y0) y0 = c.y;
+      if (c.y > y1) y1 = c.y;
+    }
+    return { x0: x0 - margin, y0: y0 - margin, x1: x1 + margin, y1: y1 + margin };
+  }
+
+  // Splits the plate into a grid of cells along every plate and cutout edge and marks each cell
+  // solid or open. Output coordinates have the plate corner at the origin and +Y up, so the model's
+  // top view matches the design view. Overlapping cutouts and cutouts past the plate edge are handled
+  // naturally: they simply open more cells.
+  function plateCells(centers, cutout, margin) {
+    const b = plateBounds(centers, margin);
+    if (!b) return null;
+    const q = v => Math.round(v * 1e6) / 1e6;
+    const W = q(b.x1 - b.x0), H = q(b.y1 - b.y0);
+    if (!(W > 0 && H > 0)) return null;
+    const h = cutout / 2, holes = [], xs = new Set([0, W]), ys = new Set([0, H]);
+    for (const c of centers) {
+      const x0 = q(Math.max(0, c.x - h - b.x0)), x1 = q(Math.min(W, c.x + h - b.x0));
+      const y0 = q(Math.max(0, b.y1 - c.y - h)), y1 = q(Math.min(H, b.y1 - c.y + h));
+      if (!(x1 > x0 && y1 > y0)) continue;
+      holes.push([x0, y0, x1, y1]);
+      xs.add(x0); xs.add(x1); ys.add(y0); ys.add(y1);
+    }
+    const X = Array.from(xs).sort((a, c) => a - c), Y = Array.from(ys).sort((a, c) => a - c);
+    const xi = new Map(X.map((v, i) => [v, i])), yi = new Map(Y.map((v, i) => [v, i]));
+    const nx = X.length - 1, ny = Y.length - 1;
+    const solid = new Uint8Array(nx * ny).fill(1);
+    for (const [x0, y0, x1, y1] of holes) {
+      const i0 = xi.get(x0), i1 = xi.get(x1), j1 = yi.get(y1);
+      for (let j = yi.get(y0); j < j1; j++) solid.fill(0, j * nx + i0, j * nx + i1);
+    }
+    return { W, H, X, Y, nx, ny, solid, holes: holes.length };
+  }
+
+  function solidArea(centers, cutout, margin) {
+    const g = plateCells(centers, cutout, margin);
+    if (!g) return 0;
+    let a = 0;
+    for (let j = 0; j < g.ny; j++) {
+      const dy = g.Y[j + 1] - g.Y[j];
+      for (let i = 0; i < g.nx; i++) if (g.solid[j * g.nx + i]) a += (g.X[i + 1] - g.X[i]) * dy;
+    }
+    return a;
+  }
+
+  // Closed, manifold triangle mesh of the plate. Each solid cell contributes a top and bottom quad,
+  // plus a wall on every side that borders an open cell or the outside. Because every face is split
+  // on the same cell grid there are no T-junctions. Returns 12 floats per triangle: normal, then three
+  // counter-clockwise vertices (seen from outside).
+  function buildPlateMesh(centers, cutout, margin, thickness) {
+    const g = plateCells(centers, cutout, margin);
+    if (!g) return null;
+    const { X, Y, nx, ny, solid } = g, T = thickness, out = [];
+    const isSolid = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && solid[j * nx + i] === 1;
+    const tri = (n, a, b, c) => out.push(n[0], n[1], n[2], a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    const quad = (n, a, b, c, d) => { tri(n, a, b, c); tri(n, a, c, d); };
+    const UP = [0, 0, 1], DOWN = [0, 0, -1], LEFT = [-1, 0, 0], RIGHT = [1, 0, 0], FRONT = [0, -1, 0], BACK = [0, 1, 0];
+    for (let j = 0; j < ny; j++) {
+      const y0 = Y[j], y1 = Y[j + 1];
+      for (let i = 0; i < nx; i++) {
+        if (!solid[j * nx + i]) continue;
+        const x0 = X[i], x1 = X[i + 1];
+        quad(UP, [x0, y0, T], [x1, y0, T], [x1, y1, T], [x0, y1, T]);
+        quad(DOWN, [x0, y0, 0], [x0, y1, 0], [x1, y1, 0], [x1, y0, 0]);
+        if (!isSolid(i - 1, j)) quad(LEFT, [x0, y0, 0], [x0, y0, T], [x0, y1, T], [x0, y1, 0]);
+        if (!isSolid(i + 1, j)) quad(RIGHT, [x1, y0, 0], [x1, y1, 0], [x1, y1, T], [x1, y0, T]);
+        if (!isSolid(i, j - 1)) quad(FRONT, [x0, y0, 0], [x1, y0, 0], [x1, y0, T], [x0, y0, T]);
+        if (!isSolid(i, j + 1)) quad(BACK, [x0, y1, 0], [x0, y1, T], [x1, y1, T], [x1, y1, 0]);
+      }
+    }
+    return { data: new Float32Array(out), triangles: out.length / 12, width: g.W, height: g.H, thickness: T, holes: g.holes };
+  }
+
+  // Binary STL (little endian). The header must not start with "solid" or some readers assume ASCII.
+  function encodeBinarySTL(data, header) {
+    const n = data.length / 12;
+    const buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf);
+    const text = ('KPD ' + (header || '')).slice(0, 80);
+    for (let i = 0; i < text.length; i++) dv.setUint8(i, text.charCodeAt(i) & 0x7f);
+    dv.setUint32(80, n, true);
+    let o = 84;
+    for (let t = 0; t < n; t++) {
+      const base = t * 12;
+      for (let k = 0; k < 12; k++, o += 4) dv.setFloat32(o, data[base + k], true);
+      dv.setUint16(o, 0, true);
+      o += 2;
+    }
+    return buf;
+  }
+
+  return { plateBounds, plateCells, solidArea, buildPlateMesh, encodeBinarySTL };
+})();
+</script>
+
+<!-- Application -->
+<script>
+(function () {
+  'use strict';
+
+  const FORMAT = 'key-plate-designer';
+  const DEFAULTS = Object.freeze({
+    cutoutSize: 14.1,      // mm, side of each square switch cutout
+    keySpacing: 19.05,     // mm, minimum distance between cutout centers (1 u)
+    gridDivisions: 16,     // grid stops per key spacing
+    plateMargin: 14.9,     // mm, from the outermost cutout centers to the plate edge
+    plateThickness: 2,     // mm
+    spacingRule: 'square', // 'square' (footprints may not overlap) or 'circle' (center distance)
+  });
+  const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
+  const PX_PER_MM = 96 / 25.4;
+  const MIN_SCALE = 0.3, MAX_SCALE = 120;
+  const MAX_LABEL = 24;
+  const MONO = getComputedStyle(document.documentElement).getPropertyValue('--mono').trim() || 'monospace';
+  const FONT = getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || 'sans-serif';
+  const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+  const MOD = isMac ? '⌘' : 'Ctrl';
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('view'), ctx = canvas.getContext('2d'), stage = $('stage');
+  const els = {
+    name: $('designName'), dirty: $('dirtyDot'), undo: $('btnUndo'), redo: $('btnRedo'), snap: $('snapSelect'),
+    exportBtn: $('btnExport'), stepInfo: $('stepInfo'), ruleInfo: $('ruleInfo'),
+    selNone: $('selNone'), selOne: $('selOne'), selMany: $('selMany'), selActions: $('selActions'),
+    selCount: $('selCount'), selSize: $('selSize'), selXu: $('selXu'), selYu: $('selYu'), selXmm: $('selXmm'), selYmm: $('selYmm'),
+    sumKeys: $('sumKeys'), sumSize: $('sumSize'), sumThick: $('sumThick'), sumEdge: $('sumEdge'), sumWeb: $('sumWeb'), sumVol: $('sumVol'),
+    warnings: $('warnings'), emptyHint: $('emptyHint'), zoomLabel: $('zoomLabel'), stHint: $('stHint'), stCursor: $('stCursor'),
+    toast: $('toast'), drop: $('dropOverlay'), fileInput: $('fileInput'), help: $('helpDialog'),
+    selLabel: $('selLabel'), labelEditor: $('labelEditor'),
+  };
+  const PARAM_INPUTS = {
+    cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pDivisions'),
+    plateMargin: $('pMargin'), plateThickness: $('pThickness'), spacingRule: $('pRule'),
+  };
+
+  // ---------------------------------------------------------------- state
+  // Keys are { id, x, y, label }. Positions are integer grid stops; 1 stop = keySpacing / gridDivisions mm. +Y is down.
+  const state = { name: 'untitled-plate', params: { ...DEFAULTS }, keys: [], nextId: 1 };
+  let selection = new Set();
+  let tool = 'select';
+  let snap = 1;                       // snapping step, in grid stops (a divisor of gridDivisions)
+  const view = { scale: 4, ox: 0, oy: 0 }; // CSS px per mm, screen position of the design origin
+  let initialView = null;             // view restored from the autosave, if any
+  const display = { labels: true, footprints: true, dimensions: true };
+  let labelEdit = null;               // { id, original } while the on-canvas label editor is open
+  let focusId = null;                 // key that keyboard selection moves from (last key picked)
+  let fileHandle = null;              // File System Access handle of the open design, when available
+  let savedDesign = '';               // serialized design at the last save/open, for the dirty flag
+  let analysis = { invalid: new Set(), overlaps: 0, minWeb: Infinity, bounds: null, area: 0 };
+  let pointer = null;                 // active drag gesture
+  const hover = { sx: 0, sy: 0, inside: false, keyId: null };
+  let spaceDown = false;
+  let cw = 0, ch = 0, dpr = 1, viewReady = false;
+  const history = { stack: [], index: -1 };
+  let C = {};
+
+  // ---------------------------------------------------------------- helpers
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const stepMm = () => state.params.keySpacing / state.params.gridDivisions;
+  const r4 = v => Math.round(v * 1e4) / 1e4 + 0;
+  function num(v, d = 4) {
+    if (!Number.isFinite(v)) return '';
+    if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0;
+    let s = v.toFixed(d);
+    if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const w2sx = x => x * view.scale + view.ox;
+  const w2sy = y => y * view.scale + view.oy;
+  const s2wx = x => (x - view.ox) / view.scale;
+  const s2wy = y => (y - view.oy) / view.scale;
+
+  function snapSteps(wx, wy) {
+    const s = stepMm() * snap;
+    return [Math.round(wx / s) * snap + 0, Math.round(wy / s) * snap + 0];
+  }
+
+  // Two keys conflict when they are closer than the minimum spacing (D grid stops).
+  function conflictSteps(dx, dy) {
+    const D = state.params.gridDivisions;
+    dx = Math.abs(dx); dy = Math.abs(dy);
+    return state.params.spacingRule === 'circle' ? dx * dx + dy * dy < D * D : dx < D && dy < D;
+  }
+  function canPlace(x, y, ignore) {
+    for (const k of state.keys) {
+      if (ignore && ignore.has(k.id)) continue;
+      if (conflictSteps(k.x - x, k.y - y)) return false;
+    }
+    return true;
+  }
+  function keyAt(wx, wy) {
+    const step = stepMm(), half = state.params.keySpacing / 2;
+    let best = null, bd = Infinity;
+    for (const k of state.keys) {
+      const dx = wx - k.x * step, dy = wy - k.y * step;
+      if (Math.abs(dx) <= half && Math.abs(dy) <= half) {
+        const d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = k; }
+      }
+    }
+    return best;
+  }
+  const centersMm = () => { const s = stepMm(); return state.keys.map(k => ({ x: k.x * s, y: k.y * s })); };
+  const selectedKeys = () => state.keys.filter(k => selection.has(k.id));
+  const keyById = id => state.keys.find(k => k.id === id);
+
+  // Row-by-row, left-to-right order. Keys less than 3/4 of a spacing below the top of a row count as
+  // part of that row, so column-staggered layouts still read across.
+  function readingOrder(keys) {
+    const D = state.params.gridDivisions, byY = keys.slice().sort((a, b) => a.y - b.y || a.x - b.x), out = [];
+    let row = [], top = -Infinity;
+    for (const k of byY) {
+      if (k.y - top >= 0.75 * D) { out.push(...row.sort((a, b) => a.x - b.x)); row = []; top = k.y; }
+      row.push(k);
+    }
+    out.push(...row.sort((a, b) => a.x - b.x));
+    return out;
+  }
+
+  function analyze() {
+    const p = state.params, keys = state.keys, step = stepMm(), c = p.cutoutSize;
+    const invalid = new Set();
+    let overlaps = 0, minWeb = Infinity;
+    for (let i = 0; i < keys.length; i++) {
+      const a = keys[i];
+      for (let j = i + 1; j < keys.length; j++) {
+        const b = keys[j], dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+        if (conflictSteps(dx, dy)) { invalid.add(a.id); invalid.add(b.id); }
+        const gx = dx * step - c, gy = dy * step - c;
+        const web = gx > 0 || gy > 0 ? Math.hypot(Math.max(gx, 0), Math.max(gy, 0)) : 0;
+        if (web < 1e-6) overlaps++;
+        if (web < minWeb) minWeb = web;
+      }
+    }
+    const centers = centersMm();
+    analysis = {
+      invalid, overlaps, minWeb,
+      bounds: KPGeometry.plateBounds(centers, p.plateMargin),
+      area: KPGeometry.solidArea(centers, c, p.plateMargin),
+    };
+  }
+
+  // ---------------------------------------------------------------- history & persistence
+  const snapshotState = () => JSON.stringify({ p: state.params, k: state.keys, n: state.nextId });
+
+  function resetHistory() { history.stack = [snapshotState()]; history.index = 0; }
+
+  // A tagged commit that quickly follows one with the same tag replaces it, so a run of arrow-key
+  // nudges undoes as a single step.
+  let lastCommit = { tag: null, time: 0 };
+  function commit(tag) {
+    const s = snapshotState(), now = Date.now();
+    if (history.stack[history.index] !== s) {
+      const merge = tag && tag === lastCommit.tag && now - lastCommit.time < 1200 &&
+        history.index > 0 && history.index === history.stack.length - 1;
+      if (merge) {
+        history.stack[history.index] = s;
+      } else {
+        history.stack.length = history.index + 1;
+        history.stack.push(s);
+        if (history.stack.length > 400) history.stack.shift();
+        history.index = history.stack.length - 1;
+      }
+    }
+    lastCommit = { tag: tag || null, time: now };
+    changed();
+    scheduleAutosave();
+  }
+
+  function restoreSnapshot(s) {
+    const d = JSON.parse(s), frac = snapFraction();
+    lastCommit = { tag: null, time: 0 };
+    state.params = { ...d.p };
+    state.keys = d.k.map(k => ({ ...k }));
+    state.nextId = d.n;
+    const ids = new Set(state.keys.map(k => k.id));
+    selection = new Set([...selection].filter(id => ids.has(id)));
+    rebuildSnapOptions(frac);
+    syncParamInputs(true);
+    changed();
+    scheduleAutosave();
+  }
+  function undo() { if (history.index > 0) restoreSnapshot(history.stack[--history.index]); }
+  function redo() { if (history.index < history.stack.length - 1) restoreSnapshot(history.stack[++history.index]); }
+
+  function designObject() {
+    const step = stepMm();
+    const keys = state.keys.slice().sort((a, b) => a.y - b.y || a.x - b.x);
+    return {
+      format: FORMAT,
+      version: 1,
+      name: state.name,
+      units: 'mm',
+      params: { ...state.params },
+      keyPositions: 'x, y: grid stops from the origin (1 stop = keySpacing / gridDivisions, +y down); xMm, yMm: the same centers in mm',
+      keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x + 0, y: k.y + 0, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
+    };
+  }
+  // One key per line in the saved file.
+  function serializeDesign() {
+    return JSON.stringify(designObject(), null, 2).replace(
+      /\{\s+(?:("label": "(?:[^"\\]|\\.)*"),\s+)?("x": [^,]+),\s+("y": [^,]+),\s+("xMm": [^,]+),\s+("yMm": [^\s}]+)\s+\}/g,
+      (m, label, x, y, xm, ym) => `{ ${label ? label + ', ' : ''}${x}, ${y}, ${xm}, ${ym} }`) + '\n';
+  }
+  const isDirty = () => serializeDesign() !== savedDesign;
+
+  function parseDesign(text, fallbackName) {
+    let d;
+    try { d = JSON.parse(text); } catch (e) { throw new Error('That file is not valid JSON.'); }
+    if (!d || typeof d !== 'object' || !Array.isArray(d.keys)) throw new Error('That file is not a key plate design.');
+    const params = { ...DEFAULTS }, src = d.params && typeof d.params === 'object' ? d.params : {};
+    for (const k of ['cutoutSize', 'keySpacing', 'plateMargin', 'plateThickness']) {
+      const v = Number(src[k]);
+      if (Number.isFinite(v) && v > 0) params[k] = v;
+    }
+    const div = Math.round(Number(src.gridDivisions));
+    if (div >= 1 && div <= 64) params.gridDivisions = div;
+    if (src.spacingRule === 'square' || src.spacingRule === 'circle') params.spacingRule = src.spacingRule;
+    const step = params.keySpacing / params.gridDivisions, keys = [];
+    for (const k of d.keys) {
+      if (!k || typeof k !== 'object') continue;
+      const x = Number.isFinite(k.x) ? Math.round(k.x) : Number.isFinite(k.xMm) ? Math.round(k.xMm / step) : NaN;
+      const y = Number.isFinite(k.y) ? Math.round(k.y) : Number.isFinite(k.yMm) ? Math.round(k.yMm / step) : NaN;
+      const label = typeof k.label === 'string' ? k.label.trim().slice(0, MAX_LABEL) : '';
+      if (Number.isFinite(x) && Number.isFinite(y)) keys.push({ x, y, label });
+    }
+    const name = typeof d.name === 'string' && d.name.trim() ? d.name.trim() : (fallbackName || 'untitled-plate');
+    return { name, params, keys };
+  }
+
+  function applyDesign(d) {
+    const frac = snapFraction();
+    state.name = d.name;
+    state.params = { ...d.params };
+    state.keys = d.keys.map((k, i) => ({ id: i + 1, x: k.x, y: k.y, label: k.label || '' }));
+    state.nextId = state.keys.length + 1;
+    selection = new Set();
+    els.name.value = state.name;
+    rebuildSnapOptions(frac);
+    syncParamInputs(true);
+  }
+
+  let autosaveTimer = 0;
+  function scheduleAutosave() { clearTimeout(autosaveTimer); autosaveTimer = setTimeout(autosave, 300); }
+  function autosave() {
+    try {
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
+        design: serializeDesign(), saved: savedDesign, view: { ...view },
+        snapFraction: snapFraction(), display: { ...display },
+      }));
+    } catch (e) { /* storage unavailable: nothing to do */ }
+  }
+  function restoreAutosave() {
+    try {
+      const raw = localStorage.getItem(AUTOSAVE_KEY);
+      if (!raw) return null;
+      const a = JSON.parse(raw);
+      applyDesign(parseDesign(a.design));
+      savedDesign = typeof a.saved === 'string' ? a.saved : '';
+      if (a.display) for (const k of Object.keys(display)) display[k] = a.display[k] !== false;
+      const v = a.view;
+      const restoredView = v && [v.scale, v.ox, v.oy].every(Number.isFinite) ? { scale: clamp(v.scale, MIN_SCALE, MAX_SCALE), ox: v.ox, oy: v.oy } : null;
+      return { view: restoredView, snapFraction: Number(a.snapFraction) || 0 };
+    } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- files
+  const safeName = () => (state.name || '').trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ') || 'plate';
+  const JSON_TYPE = { description: 'Key plate design', accept: { 'application/json': ['.json'] } };
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function markSaved() { savedDesign = serializeDesign(); updatePanels(); scheduleAutosave(); }
+
+  async function saveDesign(saveAs) {
+    if (window.showSaveFilePicker) {
+      try {
+        const h = !saveAs && fileHandle ? fileHandle
+          : await window.showSaveFilePicker({ suggestedName: safeName() + '.json', types: [JSON_TYPE] });
+        const base = h.name.replace(/\.json$/i, '');
+        if (base && base !== state.name) { state.name = base; els.name.value = base; }
+        const w = await h.createWritable();
+        await w.write(serializeDesign());
+        await w.close();
+        fileHandle = h;
+        markSaved();
+        toast(`Saved ${h.name}`);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        console.warn('Save picker failed, downloading instead.', e);
+      }
+    }
+    const name = safeName() + '.json';
+    downloadBlob(new Blob([serializeDesign()], { type: 'application/json' }), name);
+    markSaved();
+    toast(`Downloaded ${name}`);
+  }
+
+  function confirmDiscard(action) {
+    return !isDirty() || !state.keys.length || confirm(`The current design has unsaved changes. ${action} anyway?`);
+  }
+
+  async function openDesign() {
+    if (!confirmDiscard('Open another design')) return;
+    if (window.showOpenFilePicker) {
+      try {
+        const [h] = await window.showOpenFilePicker({ types: [JSON_TYPE], multiple: false });
+        const f = await h.getFile();
+        loadText(await f.text(), f.name, h);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        console.warn('Open picker failed, using the file input instead.', e);
+      }
+    }
+    els.fileInput.value = '';
+    els.fileInput.click();
+  }
+
+  function loadText(text, fileName, handle) {
+    try {
+      const d = parseDesign(text, fileName ? fileName.replace(/\.[^.]+$/, '') : null);
+      applyDesign(d);
+      fileHandle = handle || null;
+      savedDesign = serializeDesign();
+      commit();
+      fitView();
+      toast(`Opened ${fileName || d.name} · ${plural(d.keys.length, 'key')}`);
+    } catch (e) {
+      toast(e.message || 'Could not open that file.', 'error');
+    }
+  }
+
+  function newDesign() {
+    if (!confirmDiscard('Start a new design')) return;
+    state.keys = [];
+    state.name = 'untitled-plate';
+    els.name.value = state.name;
+    selection = new Set();
+    fileHandle = null;
+    savedDesign = serializeDesign();
+    commit();
+    fitView();
+  }
+
+  async function exportSTL() {
+    if (!state.keys.length) { toast('Add some keys first.', 'error'); return; }
+    if (analysis.invalid.size && !confirm(`${plural(analysis.invalid.size, 'key')} are closer than the minimum spacing. Export anyway?`)) return;
+    const p = state.params;
+    const mesh = KPGeometry.buildPlateMesh(centersMm(), p.cutoutSize, p.plateMargin, p.plateThickness);
+    if (!mesh || !mesh.triangles) { toast('Nothing to export: the plate has no solid area.', 'error'); return; }
+    const dims = `${fmt(mesh.width, 2)} × ${fmt(mesh.height, 2)} × ${fmt(p.plateThickness, 2)} mm`;
+    const buf = KPGeometry.encodeBinarySTL(mesh.data, `${safeName()}: ${state.keys.length} keys, ${num(mesh.width, 2)}x${num(mesh.height, 2)}x${num(p.plateThickness, 2)} mm`);
+    const blob = new Blob([buf], { type: 'model/stl' }), suggested = safeName() + '.stl';
+    let saved = null;
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: suggested, types: [{ description: 'STL model', accept: { 'model/stl': ['.stl'] } }] });
+        const w = await h.createWritable();
+        await w.write(blob);
+        await w.close();
+        saved = h.name;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        console.warn('Save picker failed, downloading instead.', e);
+      }
+    }
+    if (!saved) { downloadBlob(blob, suggested); saved = suggested; }
+    toast(`Exported ${saved} · ${dims} · ${mesh.triangles.toLocaleString()} triangles`);
+  }
+
+  // ---------------------------------------------------------------- editing
+  function addKey(x, y) {
+    if (!canPlace(x, y)) return false;
+    state.keys.push({ id: state.nextId++, x, y, label: '' });
+    return true;
+  }
+
+  function removeIds(ids) {
+    const before = state.keys.length;
+    state.keys = state.keys.filter(k => !ids.has(k.id));
+    for (const id of ids) selection.delete(id);
+    return before - state.keys.length;
+  }
+
+  function deleteSelection() {
+    if (!selection.size) return;
+    const n = removeIds(new Set(selection));
+    commit();
+    toast(`Removed ${plural(n, 'key')}`);
+  }
+
+  function selectAll() {
+    selection = new Set(state.keys.map(k => k.id));
+    if (tool !== 'select') setTool('select');
+    changed();
+  }
+
+  // Moves the selection by whole grid stops.
+  function nudge(dx, dy) {
+    const sel = selectedKeys();
+    if (!sel.length) { toast('Select a key first: click it or press Tab.'); return; }
+    if (!sel.every(k => canPlace(k.x + dx, k.y + dy, selection))) { toast('Blocked: that would be too close to another key.', 'error'); return; }
+    for (const k of sel) { k.x += dx; k.y += dy; }
+    commit('nudge:' + sel.map(k => k.id).sort((a, b) => a - b).join(','));
+  }
+
+  // ---------------------------------------------------------------- keyboard selection
+  function selectKey(k, extend) {
+    if (!k) return;
+    if (extend) selection.add(k.id); else selection = new Set([k.id]);
+    focusId = k.id;
+    revealKey(k);
+    changed();
+  }
+  // The key keyboard navigation starts from: the last key picked, else the first selected key.
+  function anchorKey() {
+    const k = focusId != null ? keyById(focusId) : null;
+    return k || readingOrder(selectedKeys())[0] || null;
+  }
+  // Tab / Shift+Tab: next or previous key in reading order, wrapping around.
+  function selectNext(dir) {
+    const order = readingOrder(state.keys);
+    if (!order.length) return;
+    const a = anchorKey();
+    const i = a ? order.indexOf(a) + dir : dir > 0 ? 0 : order.length - 1;
+    selectKey(order[(i + order.length) % order.length], false);
+  }
+  // Alt+arrow: the nearest key within ±63° of the arrow's direction, favouring keys straight ahead.
+  function selectToward(dx, dy, extend) {
+    const a = anchorKey();
+    if (!a) { selectNext(1); return; }
+    let best = null, bestScore = Infinity;
+    for (const k of state.keys) {
+      if (k === a) continue;
+      const vx = k.x - a.x, vy = k.y - a.y, along = vx * dx + vy * dy, across = Math.abs(vx * dy - vy * dx);
+      if (along <= 0 || across > 2 * along) continue;
+      const score = along + 2 * across;
+      if (score < bestScore) { bestScore = score; best = k; }
+    }
+    if (best) selectKey(best, extend);
+  }
+
+  // Copies the selection below itself, at the first offset (in whole key spacings) where it fits.
+  function duplicateSelection() {
+    const sel = selectedKeys();
+    if (!sel.length) return;
+    const D = state.params.gridDivisions;
+    const ys = sel.map(k => k.y);
+    let dy = Math.max(...ys) - Math.min(...ys) + D;
+    for (let tries = 0; tries < 400; tries++, dy += D) {
+      if (!sel.every(k => canPlace(k.x, k.y + dy))) continue;
+      const ids = new Set();
+      for (const k of sel) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, label: '' }; state.keys.push(nk); ids.add(nk.id); }
+      selection = ids;
+      if (tool !== 'select') setTool('select');
+      commit();
+      ensureVisible();
+      toast(`Duplicated ${plural(sel.length, 'key')}`);
+      return;
+    }
+  }
+
+  function addBlock(rows, cols) {
+    const D = state.params.gridDivisions;
+    let x0 = 0, y0 = 0;
+    if (state.keys.length) {
+      x0 = Math.max(...state.keys.map(k => k.x)) + 2 * D;
+      y0 = Math.min(...state.keys.map(k => k.y));
+    }
+    const ids = new Set();
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const k = { id: state.nextId++, x: x0 + c * D, y: y0 + r * D, label: '' };
+        state.keys.push(k);
+        ids.add(k.id);
+      }
+    }
+    selection = ids;
+    setTool('select');
+    commit();
+    ensureVisible();
+    toast(`Added a ${rows} × ${cols} block`);
+  }
+
+  // ---------------------------------------------------------------- labels
+  // The label editor floats over the key's cutout. Typing updates the label live; Tab saves and
+  // jumps to the next key in reading order, so a whole layout can be labeled without the mouse.
+  function startLabelEdit(k) {
+    if (!k) return;
+    if (labelEdit) saveLabelEdit();
+    if (tool === 'erase') setTool('select');
+    selection = new Set([k.id]);
+    focusId = k.id;
+    labelEdit = { id: k.id, original: k.label || '' };
+    revealKey(k);
+    const ed = els.labelEditor;
+    ed.value = k.label || '';
+    ed.hidden = false;
+    positionLabelEditor();
+    ed.focus();
+    ed.select();
+    changed();
+  }
+  function saveLabelEdit() {
+    const L = labelEdit, k = L && keyById(L.id);
+    if (!k) return;
+    k.label = els.labelEditor.value.trim().slice(0, MAX_LABEL);
+    if (k.label !== L.original) commit();
+  }
+  function endLabelEdit(keep) {
+    const L = labelEdit;
+    if (!L) return;
+    if (keep) saveLabelEdit();
+    else { const k = keyById(L.id); if (k) k.label = L.original; }
+    labelEdit = null;
+    els.labelEditor.hidden = true;
+    changed();
+  }
+  function positionLabelEditor() {
+    const k = labelEdit && keyById(labelEdit.id);
+    if (!k) return;
+    const step = stepMm(), ed = els.labelEditor;
+    ed.style.left = `${w2sx(k.x * step)}px`;
+    ed.style.top = `${w2sy(k.y * step)}px`;
+    ed.style.width = `${Math.max(110, state.params.cutoutSize * view.scale + 16)}px`;
+  }
+  function revealKey(k) {
+    const step = stepMm(), x = w2sx(k.x * step), y = w2sy(k.y * step), m = 60;
+    if (x < m || y < m || x > cw - m || y > ch - m) {
+      view.ox += cw / 2 - x;
+      view.oy += ch / 2 - y;
+      requestRender();
+    }
+  }
+  const labelTargets = () => readingOrder(selection.size ? selectedKeys() : state.keys);
+  function labelInOrder() {
+    const list = readingOrder(state.keys);
+    if (!list.length) { toast('Add some keys first.', 'error'); return; }
+    startLabelEdit(list.find(k => !k.label) || list[0]);
+  }
+  function numberKeys() {
+    const list = labelTargets();
+    if (!list.length) { toast('Add some keys first.', 'error'); return; }
+    list.forEach((k, i) => { k.label = String(i + 1); });
+    commit();
+    toast(`Numbered ${plural(list.length, 'key')} row by row`);
+  }
+  function clearLabels() {
+    const list = labelTargets().filter(k => k.label);
+    if (!list.length) { toast('No labels to clear.'); return; }
+    for (const k of list) k.label = '';
+    commit();
+    toast(`Cleared ${plural(list.length, 'label')}`);
+  }
+
+  function setSelectedPos(axis, steps) {
+    const sel = selectedKeys();
+    if (sel.length !== 1 || !Number.isFinite(steps)) { updateSelectionPanel(true); return; }
+    const k = sel[0], nx = axis === 'x' ? steps : k.x, ny = axis === 'y' ? steps : k.y;
+    if (nx === k.x && ny === k.y) { updateSelectionPanel(true); return; }
+    if (!canPlace(nx, ny, new Set([k.id]))) {
+      toast('Too close to another key.', 'error');
+      updateSelectionPanel(true);
+      return;
+    }
+    k.x = nx; k.y = ny;
+    commit();
+    updateSelectionPanel(true);
+  }
+
+  // Grid stops are re-expressed in the new division so keys keep their position in u.
+  // Rounding is floor(v + 1/2) in exact integer terms, which keeps square-rule layouts valid.
+  function rescaleDivisions(oldD, newD) {
+    for (const k of state.keys) {
+      k.x = Math.floor((2 * k.x * newD + oldD) / (2 * oldD)) + 0;
+      k.y = Math.floor((2 * k.y * newD + oldD) / (2 * oldD)) + 0;
+    }
+  }
+
+  function onParamChange(key) {
+    const el = PARAM_INPUTS[key], p = state.params;
+    let v;
+    if (key === 'spacingRule') {
+      v = el.value === 'circle' ? 'circle' : 'square';
+    } else {
+      v = parseFloat(el.value);
+      if (key === 'gridDivisions') v = Math.round(v);
+      const ok = Number.isFinite(v) && v > 0 && v <= 2000 && (key !== 'gridDivisions' || v <= 64);
+      if (!ok) {
+        toast(key === 'gridDivisions' ? 'Grid stops must be a whole number from 1 to 64.' : 'Enter a positive number.', 'error');
+        syncParamInputs(true);
+        return;
+      }
+    }
+    if (v === p[key]) { syncParamInputs(true); return; }
+    if (key === 'gridDivisions') {
+      const frac = snapFraction();
+      rescaleDivisions(p.gridDivisions, v);
+      p.gridDivisions = v;
+      rebuildSnapOptions(frac);
+    } else {
+      p[key] = v;
+    }
+    syncParamInputs(true);
+    commit();
+  }
+
+  function resetParams() {
+    const frac = snapFraction();
+    if (state.params.gridDivisions !== DEFAULTS.gridDivisions) rescaleDivisions(state.params.gridDivisions, DEFAULTS.gridDivisions);
+    state.params = { ...DEFAULTS };
+    rebuildSnapOptions(frac);
+    syncParamInputs(true);
+    commit();
+    toast('Parameters reset to defaults');
+  }
+
+  // The current snap in u, or 0 when snapping to every grid stop (which stays the finest snap
+  // when the grid division changes).
+  function snapFraction() { return snap === 1 ? 0 : snap / state.params.gridDivisions; }
+
+  // Snap choices are the divisors of the grid division, e.g. 1/16, 1/8, 1/4, 1/2, 1 u.
+  function rebuildSnapOptions(fraction) {
+    const D = state.params.gridDivisions, divs = [];
+    for (let i = 1; i <= D; i++) if (D % i === 0) divs.push(i);
+    const target = (fraction || 1 / D) * D;
+    snap = divs.reduce((best, d) => (Math.abs(d - target) < Math.abs(best - target) ? d : best), 1);
+    els.snap.innerHTML = divs.map(d => {
+      const g = gcd(d, D), a = d / g, b = D / g;
+      return `<option value="${d}">${b === 1 ? a : a + '/' + b} u</option>`;
+    }).join('');
+    els.snap.value = String(snap);
+  }
+
+  function setTool(t) {
+    tool = t;
+    for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === t));
+    hover.keyId = null;
+    refreshHover();
+    updateHint();
+    updateCursor();
+    requestRender();
+  }
+
+  // ---------------------------------------------------------------- view
+  function fitView() {
+    if (!cw || !ch) return;
+    const u = state.params.keySpacing;
+    const b = analysis.bounds || { x0: -4 * u, y0: -2.5 * u, x1: 4 * u, y1: 2.5 * u };
+    const pad = 64, w = b.x1 - b.x0, h = b.y1 - b.y0;
+    const s = clamp(Math.min((cw - 2 * pad) / w, (ch - 2 * pad) / h), MIN_SCALE, 30);
+    view.scale = s;
+    view.ox = cw / 2 - (b.x0 + w / 2) * s;
+    view.oy = ch / 2 - (b.y0 + h / 2) * s;
+    requestRender();
+  }
+  function ensureVisible() {
+    const b = analysis.bounds;
+    if (!b) return;
+    if (w2sx(b.x0) < 0 || w2sy(b.y0) < 0 || w2sx(b.x1) > cw || w2sy(b.y1) > ch) fitView();
+  }
+  function zoomAt(sx, sy, factor) {
+    const s = clamp(view.scale * factor, MIN_SCALE, MAX_SCALE), wx = s2wx(sx), wy = s2wy(sy);
+    view.scale = s;
+    view.ox = sx - wx * s;
+    view.oy = sy - wy * s;
+    refreshHover();
+    requestRender();
+  }
+
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (cw && ch) { view.ox += (r.width - cw) / 2; view.oy += (r.height - ch) / 2; }
+    cw = r.width; ch = r.height; dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(cw * dpr));
+    canvas.height = Math.max(1, Math.round(ch * dpr));
+    if (!viewReady) { viewReady = true; if (!initialView) fitView(); }
+    requestRender();
+  }
+
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue('--c-' + n).trim();
+    C = {
+      canvas: g('canvas'), plate: g('plate'), plateEdge: g('plate-edge'), shadow: g('shadow'),
+      gridMinor: g('grid-minor'), gridMid: g('grid-mid'), gridMajor: g('grid-major'),
+      hole: g('hole'), holeEdge: g('hole-edge'), footprint: g('footprint'),
+      accent: g('accent'), accentFill: g('accent-fill'), danger: g('danger'), dangerFill: g('danger-fill'),
+      ok: g('ok'), okFill: g('ok-fill'), dim: g('dim'), labelBg: g('label-bg'), origin: g('origin'),
+      keyLabel: g('key-label'),
+    };
+  }
+
+  // ---------------------------------------------------------------- rendering
+  let renderQueued = false;
+  function requestRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => { renderQueued = false; render(); });
+  }
+
+  function drawGrid() {
+    const step = stepMm(), D = state.params.gridDivisions, s = view.scale;
+    const x0 = s2wx(0), x1 = s2wx(cw), y0 = s2wy(0), y1 = s2wy(ch);
+    const mid = D % 4 === 0 && D > 4 ? D / 4 : 0;
+    let major = D;
+    while (major * step * s < 12) major *= 2;
+    const levels = [{ n: 1, c: C.gridMinor }];
+    if (mid) levels.push({ n: mid, c: C.gridMid });
+    levels.push({ n: major, c: C.gridMajor });
+    const shown = levels.filter(l => l.n === major || (l.n < major && l.n * step * s >= 6));
+    ctx.lineWidth = 1;
+    shown.forEach((l, idx) => {
+      const coarser = shown[idx + 1] ? shown[idx + 1].n : 0, g = l.n * step;
+      ctx.beginPath();
+      for (let i = Math.ceil(x0 / g); i * g <= x1; i++) {
+        if (coarser && (i * l.n) % coarser === 0) continue;
+        const x = Math.round(w2sx(i * g)) + 0.5;
+        ctx.moveTo(x, 0); ctx.lineTo(x, ch);
+      }
+      for (let j = Math.ceil(y0 / g); j * g <= y1; j++) {
+        if (coarser && (j * l.n) % coarser === 0) continue;
+        const y = Math.round(w2sy(j * g)) + 0.5;
+        ctx.moveTo(0, y); ctx.lineTo(cw, y);
+      }
+      ctx.strokeStyle = l.c;
+      ctx.stroke();
+    });
+  }
+
+  function drawLabel(text, x, y, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    const w = ctx.measureText(text).width;
+    ctx.fillStyle = C.labelBg;
+    ctx.fillRect(-w / 2 - 5, -8, w + 10, 16);
+    ctx.fillStyle = C.dim;
+    ctx.fillText(text, 0, 0.5);
+    ctx.restore();
+  }
+
+  function drawDimensions(b) {
+    const x0 = w2sx(b.x0), x1 = w2sx(b.x1), y0 = w2sy(b.y0), y1 = w2sy(b.y1), off = 24;
+    ctx.save();
+    ctx.strokeStyle = C.dim; ctx.lineWidth = 1;
+    ctx.font = `11px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (x1 - x0 > 48) {
+      const y = Math.round(y0 - off) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0 - 5); ctx.lineTo(x0, y - 6);
+      ctx.moveTo(x1, y0 - 5); ctx.lineTo(x1, y - 6);
+      ctx.moveTo(x0, y); ctx.lineTo(x1, y);
+      ctx.moveTo(x0 - 4, y + 4); ctx.lineTo(x0 + 4, y - 4);
+      ctx.moveTo(x1 - 4, y + 4); ctx.lineTo(x1 + 4, y - 4);
+      ctx.stroke();
+      drawLabel(`${fmt(b.x1 - b.x0, 2)} mm`, (x0 + x1) / 2, y, 0);
+    }
+    if (y1 - y0 > 48) {
+      const x = Math.round(x0 - off) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x0 - 5, y0); ctx.lineTo(x - 6, y0);
+      ctx.moveTo(x0 - 5, y1); ctx.lineTo(x - 6, y1);
+      ctx.moveTo(x, y0); ctx.lineTo(x, y1);
+      ctx.moveTo(x - 4, y0 + 4); ctx.lineTo(x + 4, y0 - 4);
+      ctx.moveTo(x - 4, y1 + 4); ctx.lineTo(x + 4, y1 - 4);
+      ctx.stroke();
+      drawLabel(`${fmt(b.y1 - b.y0, 2)} mm`, x, (y0 + y1) / 2, -Math.PI / 2);
+    }
+    ctx.restore();
+  }
+
+  function ghostPos() {
+    if (tool !== 'add' || !hover.inside || spaceDown) return null;
+    if (pointer && pointer.mode !== 'paint') return null;
+    let [gx, gy] = snapSteps(s2wx(hover.sx), s2wy(hover.sy));
+    if (pointer && pointer.axis === 'x') gy = pointer.sy;
+    if (pointer && pointer.axis === 'y') gx = pointer.sx;
+    return [gx, gy];
+  }
+
+  function render() {
+    if (!cw || !ch) return;
+    const p = state.params, step = stepMm(), s = view.scale;
+    const half = (p.cutoutSize / 2) * s, fp = (p.keySpacing / 2) * s, circle = p.spacingRule === 'circle';
+    const b = analysis.bounds;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.canvas;
+    ctx.fillRect(0, 0, cw, ch);
+
+    let plate = null;
+    if (b) {
+      plate = { x: w2sx(b.x0), y: w2sy(b.y0), w: (b.x1 - b.x0) * s, h: (b.y1 - b.y0) * s };
+      ctx.save();
+      ctx.shadowColor = C.shadow; ctx.shadowBlur = 22; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = C.plate;
+      ctx.fillRect(plate.x, plate.y, plate.w, plate.h);
+      ctx.restore();
+    }
+    drawGrid();
+    if (plate) {
+      ctx.strokeStyle = C.plateEdge; ctx.lineWidth = 1;
+      ctx.strokeRect(plate.x, plate.y, plate.w, plate.h);
+    }
+    {
+      const ox = w2sx(0), oy = w2sy(0);
+      ctx.strokeStyle = C.origin; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox - 7, oy); ctx.lineTo(ox + 7, oy);
+      ctx.moveTo(ox, oy - 7); ctx.lineTo(ox, oy + 7);
+      ctx.stroke();
+    }
+
+    const pts = state.keys.map(k => ({ k, x: w2sx(k.x * step), y: w2sy(k.y * step) }));
+    const footPath = (x, y, grow = 0) => {
+      if (circle) { ctx.moveTo(x + fp + grow, y); ctx.arc(x, y, fp + grow, 0, Math.PI * 2); }
+      else ctx.rect(x - fp - grow, y - fp - grow, (fp + grow) * 2, (fp + grow) * 2);
+    };
+    const holePath = (x, y, grow = 0) => ctx.rect(x - half - grow, y - half - grow, (half + grow) * 2, (half + grow) * 2);
+    const group = (test, path, paint) => {
+      ctx.beginPath();
+      let any = false;
+      for (const q of pts) if (test(q.k)) { path(q.x, q.y); any = true; }
+      if (any) paint();
+    };
+    const movingBad = pointer && pointer.mode === 'move' && !pointer.valid;
+    const isBad = k => analysis.invalid.has(k.id) || (movingBad && selection.has(k.id));
+
+    // Footprint fills for invalid and selected keys sit under the cutouts.
+    group(isBad, footPath, () => { ctx.fillStyle = C.dangerFill; ctx.fill(); });
+    group(k => selection.has(k.id) && !isBad(k), footPath, () => { ctx.fillStyle = C.accentFill; ctx.fill(); });
+
+    if (display.footprints && pts.length && fp > 3) {
+      ctx.beginPath();
+      for (const q of pts) footPath(q.x, q.y);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = C.footprint; ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    if (pts.length) {
+      ctx.beginPath();
+      for (const q of pts) holePath(q.x, q.y);
+      ctx.fillStyle = C.hole; ctx.fill();
+      ctx.strokeStyle = C.holeEdge; ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    // Labels sit inside the cutouts, shrunk to fit the cutout width.
+    if (display.labels && half >= 8) {
+      ctx.save();
+      ctx.fillStyle = C.keyLabel; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const maxW = half * 1.76, base = Math.min(half * 0.6, 18);
+      for (const q of pts) {
+        const t = q.k.label;
+        if (!t || (labelEdit && labelEdit.id === q.k.id)) continue;
+        let size = base;
+        ctx.font = `600 ${size}px ${FONT}`;
+        const w = ctx.measureText(t).width;
+        if (w > maxW) { size *= maxW / w; ctx.font = `600 ${size}px ${FONT}`; }
+        if (size >= 6) ctx.fillText(t, q.x, q.y + 0.5);
+      }
+      ctx.restore();
+    }
+
+    ctx.lineWidth = 2;
+    group(k => selection.has(k.id), (x, y) => holePath(x, y, 2), () => { ctx.strokeStyle = movingBad ? C.danger : C.accent; ctx.stroke(); });
+    group(k => analysis.invalid.has(k.id) && !selection.has(k.id), (x, y) => holePath(x, y, 2), () => { ctx.strokeStyle = C.danger; ctx.stroke(); });
+
+    if (hover.keyId != null && !pointer && hover.inside) {
+      const q = pts.find(q => q.k.id === hover.keyId);
+      if (q) {
+        ctx.beginPath(); footPath(q.x, q.y);
+        if (tool === 'erase') { ctx.fillStyle = C.dangerFill; ctx.fill(); }
+        ctx.strokeStyle = tool === 'erase' ? C.danger : C.accent; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+    }
+
+    const g = ghostPos();
+    if (g) {
+      const [gx, gy] = g, ok = canPlace(gx, gy), x = w2sx(gx * step), y = w2sy(gy * step);
+      if (ok) {
+        const m = p.plateMargin, wx = gx * step, wy = gy * step;
+        const nb = b ? { x0: Math.min(b.x0, wx - m), y0: Math.min(b.y0, wy - m), x1: Math.max(b.x1, wx + m), y1: Math.max(b.y1, wy + m) }
+          : { x0: wx - m, y0: wy - m, x1: wx + m, y1: wy + m };
+        if (!b || nb.x0 < b.x0 || nb.y0 < b.y0 || nb.x1 > b.x1 || nb.y1 > b.y1) {
+          ctx.setLineDash([6, 4]); ctx.strokeStyle = C.ok; ctx.lineWidth = 1;
+          ctx.strokeRect(w2sx(nb.x0), w2sy(nb.y0), (nb.x1 - nb.x0) * s, (nb.y1 - nb.y0) * s);
+          ctx.setLineDash([]);
+        }
+      }
+      ctx.beginPath(); footPath(x, y);
+      ctx.fillStyle = ok ? C.okFill : C.dangerFill; ctx.fill();
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = ok ? C.ok : C.danger; ctx.lineWidth = 1; ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); holePath(x, y); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4);
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    if (pointer && pointer.mode === 'marquee' && pointer.moved) {
+      const x = w2sx(Math.min(pointer.wx0, pointer.wx1)), y = w2sy(Math.min(pointer.wy0, pointer.wy1));
+      const w = Math.abs(pointer.wx1 - pointer.wx0) * s, h = Math.abs(pointer.wy1 - pointer.wy0) * s;
+      ctx.fillStyle = C.accentFill; ctx.fillRect(x, y, w, h);
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = C.accent; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+      ctx.setLineDash([]);
+    }
+
+    if (display.dimensions && b) drawDimensions(b);
+    positionLabelEditor();
+
+    const z =`${Math.round((view.scale / PX_PER_MM) * 100)}%`;
+    if (els.zoomLabel.textContent !== z) els.zoomLabel.textContent = z;
+  }
+
+  // ---------------------------------------------------------------- panels
+  function setVal(el, v, force) { if (force || document.activeElement !== el) el.value = v; }
+
+  function syncParamInputs(force) {
+    for (const [k, el] of Object.entries(PARAM_INPUTS)) setVal(el, k === 'spacingRule' ? state.params[k] : num(state.params[k], 4), force);
+  }
+
+  function updateSelectionPanel(force) {
+    const sel = selectedKeys(), D = state.params.gridDivisions, step = stepMm();
+    els.selNone.hidden = sel.length > 0;
+    els.selOne.hidden = sel.length !== 1;
+    els.selMany.hidden = sel.length < 2;
+    els.selActions.hidden = sel.length === 0;
+    if (sel.length === 1) {
+      const k = sel[0];
+      els.selXu.step = els.selYu.step = String(1 / D);
+      setVal(els.selLabel, k.label || '', force);
+      setVal(els.selXu, num(k.x / D, 4), force);
+      setVal(els.selYu, num(k.y / D, 4), force);
+      setVal(els.selXmm, num(k.x * step, 4), force);
+      setVal(els.selYmm, num(k.y * step, 4), force);
+    } else if (sel.length > 1) {
+      const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
+      els.selCount.textContent = sel.length;
+      els.selSize.textContent = `${fmt((Math.max(...xs) - Math.min(...xs)) / D, 4)} × ${fmt((Math.max(...ys) - Math.min(...ys)) / D, 4)} u apart`;
+    }
+  }
+
+  function updatePanels() {
+    const p = state.params, n = state.keys.length, b = analysis.bounds, dirty = isDirty();
+    els.dirty.hidden = !dirty;
+    document.title = `${dirty ? '• ' : ''}${state.name || 'untitled'} — Key Plate Designer`;
+    els.undo.disabled = history.index <= 0;
+    els.redo.disabled = history.index >= history.stack.length - 1;
+    els.exportBtn.disabled = n === 0;
+    els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid stop = ${fmt(stepMm(), 4)} mm`;
+    els.ruleInfo.textContent = p.spacingRule === 'circle'
+      ? 'Keys need at least the spacing between centers, measured diagonally too.'
+      : 'Keys need at least the spacing along X or Y, so 1 u keycap footprints never overlap.';
+    updateSelectionPanel(false);
+
+    const edge = p.plateMargin - p.cutoutSize / 2;
+    els.sumKeys.textContent = n;
+    els.sumSize.textContent = b ? `${fmt(b.x1 - b.x0, 2)} × ${fmt(b.y1 - b.y0, 2)} mm` : '—';
+    els.sumThick.textContent = `${fmt(p.plateThickness, 2)} mm`;
+    els.sumEdge.textContent = `${fmt(edge, 2)} mm`;
+    els.sumWeb.textContent = n > 1 ? `${fmt(analysis.minWeb, 2)} mm` : '—';
+    els.sumVol.textContent = b ? `${fmt((analysis.area * p.plateThickness) / 1000, 2)} cm³` : '—';
+
+    const notes = [];
+    if (analysis.invalid.size) notes.push(['err', `${plural(analysis.invalid.size, 'key')} closer than the minimum spacing (shown in red).`]);
+    if (analysis.overlaps) notes.push(['err', `${plural(analysis.overlaps, 'pair')} of cutouts touch or overlap and will merge into one opening.`]);
+    else if (n > 1 && analysis.minWeb < 1) notes.push(['warn', `The thinnest web between cutouts is ${fmt(analysis.minWeb, 2)} mm.`]);
+    if (edge <= 0) notes.push(['err', 'The margin is not larger than half the cutout, so the outer cutouts break through the plate edge.']);
+    else if (edge < 1) notes.push(['warn', `The plate edge is only ${fmt(edge, 2)} mm wide beside the outer cutouts.`]);
+    els.warnings.innerHTML = notes.map(([k, t]) => `<div class="note ${k}">${esc(t)}</div>`).join('');
+
+    els.emptyHint.hidden = n > 0;
+  }
+
+  const HINTS = {
+    select: 'Click or Tab to select · arrows move 1 grid stop · double-click or Enter to label · drag empty space to box-select',
+    add: 'Click to place a key · drag to place a row or column · double-click a key to label it',
+    erase: 'Click or drag across keys to remove them',
+  };
+  function updateHint() { els.stHint.textContent = `${HINTS[tool]} · scroll to pan, ${MOD}+scroll or pinch to zoom`; }
+
+  function updateCursorStatus() {
+    if (!hover.inside) { els.stCursor.textContent = ''; return; }
+    const [gx, gy] = snapSteps(s2wx(hover.sx), s2wy(hover.sy)), D = state.params.gridDivisions, step = stepMm();
+    els.stCursor.textContent = `X ${fmt(gx * step, 3)} mm (${fmt(gx / D, 4)} u)   Y ${fmt(gy * step, 3)} mm (${fmt(gy / D, 4)} u)`;
+  }
+
+  function updateCursor() {
+    let c = 'default';
+    if (pointer && (pointer.mode === 'pan' || pointer.mode === 'move')) c = 'grabbing';
+    else if (spaceDown) c = 'grab';
+    else if (tool === 'add') c = 'crosshair';
+    else if (tool === 'erase') c = hover.keyId != null ? 'pointer' : 'crosshair';
+    else if (hover.keyId != null) c = 'grab';
+    canvas.style.cursor = c;
+  }
+
+  function changed() { analyze(); updatePanels(); requestRender(); }
+
+  let toastTimer = 0;
+  function toast(msg, kind) {
+    const t = els.toast, cls = 'toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    t.className = cls + ' show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = cls; }, kind === 'error' ? 3400 : 2600);
+  }
+
+  // ---------------------------------------------------------------- pointer input
+  function localXY(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+  function refreshHover() {
+    if (!hover.inside || pointer) return;
+    const k = tool !== 'add' ? keyAt(s2wx(hover.sx), s2wy(hover.sy)) : null;
+    hover.keyId = k ? k.id : null;
+    updateCursor();
+    updateCursorStatus();
+    requestRender();
+  }
+
+  function applyOffset(orig, dx, dy) {
+    for (const k of state.keys) {
+      const o = orig.get(k.id);
+      if (o) { k.x = o.x + dx; k.y = o.y + dy; }
+    }
+  }
+  function movedPlacementValid(orig) {
+    for (const k of state.keys) {
+      if (!orig.has(k.id)) continue;
+      for (const o of state.keys) if (!orig.has(o.id) && conflictSteps(k.x - o.x, k.y - o.y)) return false;
+    }
+    return true;
+  }
+
+  function marqueeSelect() {
+    const P = pointer, step = stepMm(), h = state.params.cutoutSize / 2;
+    const x0 = Math.min(P.wx0, P.wx1), x1 = Math.max(P.wx0, P.wx1), y0 = Math.min(P.wy0, P.wy1), y1 = Math.max(P.wy0, P.wy1);
+    const sel = new Set(P.base);
+    for (const k of state.keys) {
+      const cx = k.x * step, cy = k.y * step;
+      if (cx + h >= x0 && cx - h <= x1 && cy + h >= y0 && cy - h <= y1) sel.add(k.id);
+    }
+    selection = sel;
+  }
+
+  // While painting, the first movement picks an axis and keys are laid along it from the start point,
+  // trying every snap position in between so fast drags leave no gaps.
+  function paintTo(gx, gy) {
+    const P = pointer, D = state.params.gridDivisions;
+    if (!P.axis) {
+      const dx = gx - P.sx, dy = gy - P.sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < Math.max(snap, Math.ceil(D / 2))) return;
+      P.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    if (P.axis === 'x') {
+      const dir = Math.sign(gx - P.lx);
+      for (let x = P.lx; x !== gx;) { x += dir * snap; if (addKey(x, P.sy)) P.added++; }
+      P.lx = gx;
+    } else {
+      const dir = Math.sign(gy - P.ly);
+      for (let y = P.ly; y !== gy;) { y += dir * snap; if (addKey(P.sx, y)) P.added++; }
+      P.ly = gy;
+    }
+  }
+
+  function eraseAt(wx, wy) {
+    const k = keyAt(wx, wy);
+    if (k && removeIds(new Set([k.id]))) { pointer.removed++; hover.keyId = null; return true; }
+    return false;
+  }
+
+  function onPointerDown(e) {
+    if (pointer) return;
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    const [sx, sy] = localXY(e), wx = s2wx(sx), wy = s2wy(sy);
+    hover.sx = sx; hover.sy = sy; hover.inside = true;
+    if (e.button === 1 || (e.button === 0 && spaceDown)) {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      pointer = { mode: 'pan', sx, sy, ox: view.ox, oy: view.oy };
+      updateCursor();
+      return;
+    }
+    if (e.button === 2) {
+      const k = keyAt(wx, wy);
+      if (k) { removeIds(new Set([k.id])); hover.keyId = null; commit(); }
+      return;
+    }
+    if (e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    const additive = e.shiftKey || e.metaKey || e.ctrlKey;
+    if (tool === 'select') {
+      const k = keyAt(wx, wy);
+      if (k) {
+        let deferred = null;
+        focusId = k.id;
+        if (additive) { if (selection.has(k.id)) deferred = 'remove'; else selection.add(k.id); }
+        else if (!selection.has(k.id)) selection = new Set([k.id]);
+        else deferred = 'only';
+        const orig = new Map();
+        for (const kk of state.keys) if (selection.has(kk.id)) orig.set(kk.id, { x: kk.x, y: kk.y });
+        pointer = { mode: 'move', anchorId: k.id, sx, sy, wx, wy, orig, moved: false, valid: true, lastDx: 0, lastDy: 0, deferred };
+      } else {
+        pointer = { mode: 'marquee', sx, sy, wx0: wx, wy0: wy, wx1: wx, wy1: wy, base: additive ? new Set(selection) : new Set(), moved: false };
+        if (!additive) selection = new Set();
+      }
+      changed();
+    } else if (tool === 'add') {
+      const [gx, gy] = snapSteps(wx, wy);
+      pointer = { mode: 'paint', sx: gx, sy: gy, lx: gx, ly: gy, axis: null, added: 0 };
+      if (addKey(gx, gy)) pointer.added++;
+      else if (!keyAt(wx, wy)) toast('Too close to another key.', 'error');
+      changed();
+    } else if (tool === 'erase') {
+      pointer = { mode: 'erase', removed: 0 };
+      if (eraseAt(wx, wy)) changed();
+    }
+    updateCursor();
+  }
+
+  function onPointerMove(e) {
+    const [sx, sy] = localXY(e), wx = s2wx(sx), wy = s2wy(sy);
+    hover.sx = sx; hover.sy = sy; hover.inside = true;
+    if (!pointer) { refreshHover(); return; }
+    const P = pointer;
+    switch (P.mode) {
+      case 'pan':
+        view.ox = P.ox + (sx - P.sx);
+        view.oy = P.oy + (sy - P.sy);
+        requestRender();
+        break;
+      case 'move': {
+        if (!P.moved && Math.hypot(sx - P.sx, sy - P.sy) < 3) break;
+        P.moved = true;
+        const a = P.orig.get(P.anchorId), step = stepMm();
+        const [nx, ny] = snapSteps(a.x * step + (wx - P.wx), a.y * step + (wy - P.wy));
+        const dx = nx - a.x, dy = ny - a.y;
+        applyOffset(P.orig, dx, dy);
+        P.valid = movedPlacementValid(P.orig);
+        if (P.valid) { P.lastDx = dx; P.lastDy = dy; }
+        changed();
+        break;
+      }
+      case 'marquee':
+        if (!P.moved && Math.hypot(sx - P.sx, sy - P.sy) < 3) break;
+        P.moved = true;
+        P.wx1 = wx; P.wy1 = wy;
+        marqueeSelect();
+        changed();
+        break;
+      case 'paint': {
+        const before = state.keys.length;
+        paintTo(...snapSteps(wx, wy));
+        if (state.keys.length !== before) changed(); else requestRender();
+        break;
+      }
+      case 'erase':
+        if (eraseAt(wx, wy)) changed();
+        break;
+    }
+    updateCursorStatus();
+  }
+
+  function finishPointer(e, cancelled) {
+    const P = pointer;
+    if (!P) return;
+    pointer = null;
+    if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    switch (P.mode) {
+      case 'move':
+        if (cancelled) { applyOffset(P.orig, 0, 0); changed(); break; }
+        if (!P.moved) {
+          if (P.deferred === 'only') selection = new Set([P.anchorId]);
+          else if (P.deferred === 'remove') selection.delete(P.anchorId);
+          changed();
+        } else {
+          if (!P.valid) { applyOffset(P.orig, P.lastDx, P.lastDy); toast('Too close to another key, so the keys stayed at the last spot that fits.', 'error'); }
+          if (P.lastDx || P.lastDy) commit(); else changed();
+        }
+        break;
+      case 'marquee': changed(); break;
+      case 'paint': if (P.added) commit(); else changed(); break;
+      case 'erase': if (P.removed) commit(); break;
+    }
+    refreshHover();
+    updateCursor();
+  }
+
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', e => finishPointer(e, false));
+  canvas.addEventListener('pointercancel', e => finishPointer(e, true));
+  canvas.addEventListener('pointerleave', () => {
+    if (pointer) return;
+    hover.inside = false; hover.keyId = null;
+    updateCursorStatus();
+    requestRender();
+  });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('dblclick', e => {
+    if (tool === 'erase' || e.button !== 0) return;
+    const [sx, sy] = localXY(e), k = keyAt(s2wx(sx), s2wy(sy));
+    if (k) startLabelEdit(k);
+  });
+
+  els.labelEditor.addEventListener('input', () => {
+    const k = labelEdit && keyById(labelEdit.id);
+    if (k) { k.label = els.labelEditor.value.slice(0, MAX_LABEL); updatePanels(); }
+  });
+  els.labelEditor.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); endLabelEdit(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endLabelEdit(false); }
+    else if (e.key === 'Tab' && labelEdit) {
+      e.preventDefault(); e.stopPropagation();
+      const order = readingOrder(state.keys), i = order.findIndex(k => k.id === labelEdit.id);
+      const next = order[i + (e.shiftKey ? -1 : 1)];
+      if (next) startLabelEdit(next);
+      else { endLabelEdit(true); toast(e.shiftKey ? 'First key reached' : 'Last key reached'); }
+    }
+  });
+  els.labelEditor.addEventListener('blur', () => endLabelEdit(true));
+
+  let inGesture = false, gestureScale = 1;
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const [sx, sy] = localXY(e);
+    let dx = e.deltaX, dy = e.deltaY;
+    if (e.deltaMode === 1) { dx *= 16; dy *= 16; } else if (e.deltaMode === 2) { dx *= ch; dy *= ch; }
+    if (e.ctrlKey || e.metaKey) {
+      if (!inGesture) zoomAt(sx, sy, Math.exp(-clamp(dy, -40, 40) * 0.01));
+      return;
+    }
+    if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+    view.ox -= dx; view.oy -= dy;
+    hover.sx = sx; hover.sy = sy;
+    refreshHover();
+    requestRender();
+  }, { passive: false });
+  // Safari reports trackpad pinches as gesture events.
+  canvas.addEventListener('gesturestart', e => { e.preventDefault(); inGesture = true; gestureScale = 1; });
+  canvas.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    const [sx, sy] = localXY(e);
+    zoomAt(sx, sy, e.scale / gestureScale);
+    gestureScale = e.scale;
+  });
+  canvas.addEventListener('gestureend', e => { e.preventDefault(); inGesture = false; });
+
+  // ---------------------------------------------------------------- keyboard
+  window.addEventListener('keydown', e => {
+    const t = e.target;
+    const typing = t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    const mod = e.metaKey || e.ctrlKey, key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (els.help.open) return;
+    if (mod && key === 's') { e.preventDefault(); saveDesign(e.shiftKey); return; }
+    if (mod && key === 'o') { e.preventDefault(); openDesign(); return; }
+    if (mod && key === 'e') { e.preventDefault(); exportSTL(); return; }
+    if (typing) {
+      if (e.key === 'Enter' || e.key === 'Escape') t.blur();
+      return;
+    }
+    if (pointer) {
+      if (e.key === 'Escape') finishPointer(null, true);
+      return;
+    }
+    if (mod) {
+      if (key === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+      else if (key === 'y') { e.preventDefault(); redo(); }
+      else if (key === 'a') { e.preventDefault(); selectAll(); }
+      else if (key === 'd') { e.preventDefault(); duplicateSelection(); }
+      return;
+    }
+    if ((key === 'Enter' || key === 'Tab') && t && t.tagName === 'BUTTON') return;
+    // Arrows: move the selection exactly one grid stop per press. Alt+arrows: select the neighbouring key instead.
+    const arrow = (dx, dy) => { e.preventDefault(); if (e.altKey) selectToward(dx, dy, e.shiftKey); else nudge(dx, dy); };
+    switch (key) {
+      case 'Tab':
+        e.preventDefault();
+        selectNext(e.shiftKey ? -1 : 1);
+        break;
+      case 'Enter':
+        if (selection.size) { e.preventDefault(); startLabelEdit(readingOrder(selectedKeys())[0]); }
+        break;
+      case 'v': setTool('select'); break;
+      case 'a': setTool('add'); break;
+      case 'e': setTool('erase'); break;
+      case 'f': fitView(); break;
+      case '+': case '=': zoomAt(cw / 2, ch / 2, 1.25); break;
+      case '-': case '_': zoomAt(cw / 2, ch / 2, 0.8); break;
+      case '0': zoomAt(cw / 2, ch / 2, PX_PER_MM / view.scale); break;
+      case '?': els.help.showModal(); break;
+      case 'Delete': case 'Backspace': e.preventDefault(); deleteSelection(); break;
+      case 'ArrowLeft': arrow(-1, 0); break;
+      case 'ArrowRight': arrow(1, 0); break;
+      case 'ArrowUp': arrow(0, -1); break;
+      case 'ArrowDown': arrow(0, 1); break;
+      case 'Escape':
+        if (selection.size) { selection = new Set(); changed(); } else if (tool !== 'select') setTool('select');
+        break;
+      case ' ':
+        e.preventDefault();
+        if (!spaceDown) { spaceDown = true; updateCursor(); requestRender(); }
+        break;
+    }
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === ' ' && spaceDown) { spaceDown = false; updateCursor(); requestRender(); }
+  });
+  window.addEventListener('blur', () => { spaceDown = false; updateCursor(); });
+
+  // ---------------------------------------------------------------- controls
+  const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
+  on('btnNew', 'click', newDesign);
+  on('btnOpen', 'click', openDesign);
+  on('btnSave', 'click', () => saveDesign(false));
+  on('btnSaveAs', 'click', () => saveDesign(true));
+  on('btnUndo', 'click', undo);
+  on('btnRedo', 'click', redo);
+  on('btnExport', 'click', exportSTL);
+  on('btnHelp', 'click', () => els.help.showModal());
+  on('helpClose', 'click', () => els.help.close());
+  els.help.addEventListener('click', e => { if (e.target === els.help) els.help.close(); });
+  on('zoomIn', 'click', () => zoomAt(cw / 2, ch / 2, 1.25));
+  on('zoomOut', 'click', () => zoomAt(cw / 2, ch / 2, 0.8));
+  on('zoomLabel', 'click', () => zoomAt(cw / 2, ch / 2, PX_PER_MM / view.scale));
+  on('zoomFit', 'click', fitView);
+  on('btnResetParams', 'click', resetParams);
+  on('btnLabelOrder', 'click', labelInOrder);
+  on('btnNumber', 'click', numberKeys);
+  on('btnClearLabels', 'click', clearLabels);
+  on('btnDup', 'click', duplicateSelection);
+  on('btnDel', 'click', deleteSelection);
+  on('btnBlock', 'click', () => {
+    const rows = clamp(Math.round(Number($('blkRows').value)) || 1, 1, 40);
+    const cols = clamp(Math.round(Number($('blkCols').value)) || 1, 1, 40);
+    $('blkRows').value = rows; $('blkCols').value = cols;
+    addBlock(rows, cols);
+  });
+  for (const b of document.querySelectorAll('[data-tool]')) b.addEventListener('click', () => setTool(b.dataset.tool));
+  // Mouse clicks should not leave buttons focused, so Space stays free for panning.
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });
+
+  els.snap.addEventListener('change', () => { snap = Number(els.snap.value) || 1; els.snap.blur(); scheduleAutosave(); refreshHover(); });
+  for (const key of Object.keys(PARAM_INPUTS)) PARAM_INPUTS[key].addEventListener('change', () => onParamChange(key));
+
+  const D_ = () => state.params.gridDivisions;
+  els.selXu.addEventListener('change', () => setSelectedPos('x', Math.round(parseFloat(els.selXu.value) * D_())));
+  els.selYu.addEventListener('change', () => setSelectedPos('y', Math.round(parseFloat(els.selYu.value) * D_())));
+  els.selXmm.addEventListener('change', () => setSelectedPos('x', Math.round(parseFloat(els.selXmm.value) / stepMm())));
+  els.selYmm.addEventListener('change', () => setSelectedPos('y', Math.round(parseFloat(els.selYmm.value) / stepMm())));
+
+  const soleSelected = () => { const s = selectedKeys(); return s.length === 1 ? s[0] : null; };
+  els.selLabel.addEventListener('input', () => {
+    const k = soleSelected();
+    if (k) { k.label = els.selLabel.value.slice(0, MAX_LABEL); updatePanels(); requestRender(); }
+  });
+  els.selLabel.addEventListener('change', () => {
+    const k = soleSelected();
+    if (k) { k.label = els.selLabel.value.trim().slice(0, MAX_LABEL); commit(); updateSelectionPanel(true); }
+  });
+
+  els.name.addEventListener('input', () => { state.name = els.name.value; updatePanels(); scheduleAutosave(); });
+  els.name.addEventListener('blur', () => {
+    if (!els.name.value.trim()) { els.name.value = 'untitled-plate'; state.name = els.name.value; updatePanels(); scheduleAutosave(); }
+  });
+
+  $('dispLabels').addEventListener('change', e => { display.labels = e.target.checked; requestRender(); scheduleAutosave(); });
+  $('dispFoot').addEventListener('change', e => { display.footprints = e.target.checked; requestRender(); scheduleAutosave(); });
+  $('dispDims').addEventListener('change', e => { display.dimensions = e.target.checked; requestRender(); scheduleAutosave(); });
+
+  els.fileInput.addEventListener('change', async () => {
+    const f = els.fileInput.files && els.fileInput.files[0];
+    if (f) loadText(await f.text(), f.name, null);
+  });
+
+  let dragDepth = 0;
+  const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  window.addEventListener('dragenter', e => { if (hasFiles(e)) { e.preventDefault(); dragDepth++; els.drop.hidden = false; } });
+  window.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('dragleave', e => { if (hasFiles(e) && --dragDepth <= 0) { dragDepth = 0; els.drop.hidden = true; } });
+  window.addEventListener('drop', async e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0; els.drop.hidden = true;
+    const f = e.dataTransfer.files[0];
+    if (f && confirmDiscard('Open the dropped design')) loadText(await f.text(), f.name, null);
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); requestRender(); });
+  new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
+  window.addEventListener('pagehide', autosave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) autosave(); });
+
+  // ---------------------------------------------------------------- start
+  readColors();
+  for (const el of document.querySelectorAll('[title]')) el.title = el.title.replace(/Mod\+/g, isMac ? '⌘' : 'Ctrl+');
+  for (const el of document.querySelectorAll('kbd')) {
+    if (el.textContent === 'Mod') el.textContent = MOD;
+    else if (el.textContent === 'Alt' && isMac) el.textContent = '⌥';
+  }
+
+  const restored = restoreAutosave();
+  initialView = restored && restored.view;
+  if (initialView) Object.assign(view, initialView);
+  if (!restored) savedDesign = serializeDesign();
+  els.name.value = state.name;
+  rebuildSnapOptions(restored && restored.snapFraction ? restored.snapFraction : 1 / state.params.gridDivisions);
+  syncParamInputs(true);
+  $('dispLabels').checked = display.labels;
+  $('dispFoot').checked = display.footprints;
+  $('dispDims').checked = display.dimensions;
+  resetHistory();
+  setTool('select');
+  changed();
+  resize();
+})();
+</script>
+</body>
+</html>
