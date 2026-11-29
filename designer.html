@@ -260,9 +260,9 @@ kbd {
 .dlg-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
 
 /* Narrower windows: the brand, then the PCB export, then the tools keep only their icons, so the toolbar stays on one row. */
-@media (max-width: 1633px) { .brand span { display: none; } }
-@media (max-width: 1503px) { #btnExportPcb span { display: none; } }
-@media (max-width: 1463px) { .seg button span { display: none; } }
+@media (max-width: 1589px) { .brand span { display: none; } }
+@media (max-width: 1469px) { #btnExportPcb span { display: none; } }
+@media (max-width: 1429px) { .seg button span { display: none; } }
 
 @media (max-width: 820px) {
   .main { flex-direction: column-reverse; }
@@ -687,6 +687,16 @@ var KPGeometry = (function () {
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
   const slotMm = (v, fallback) => (Number.isFinite(v) && v >= 0.1 && v <= 100 ? Math.round(v * 1000) / 1000 : fallback);
   const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 32) / 32, 0.25, 3) : 1);
+  // A key size in u (a whole number of 32nds) as a mixed fraction: 1¹⁄₃₂, 2¹⁄₄, ¹⁄₄, 3.
+  const fracU = v => {
+    let n = Math.round(v * 32), d = 32;
+    const whole = Math.floor(n / 32);
+    n -= whole * 32;
+    if (!n) return String(whole);
+    while (n % 2 === 0) { n /= 2; d /= 2; }
+    const digits = (x, set) => [...String(x)].map(c => set[c]).join('');
+    return (whole || '') + digits(n, '⁰¹²³⁴⁵⁶⁷⁸⁹') + '⁄' + digits(d, '₀₁₂₃₄₅₆₇₈₉');
+  };
   const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1776,7 +1786,7 @@ var KPGeometry = (function () {
       setVal(els.selYmm, num(k.y * step, 4), force);
       const mmPerU = state.params.keySpacing;
       els.selDims.textContent = slot ? `Slot ${fmt(k.w, 3)} × ${fmt(k.h, 3)} mm`
-        : `Size ${fmt(k.w, 5)} × ${fmt(k.h, 5)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
+        : `Size ${fracU(k.w)} × ${fracU(k.h)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
       const nk = selectedKeys().length;
@@ -2304,7 +2314,7 @@ var KPGeometry = (function () {
   }
 
   for (const el of [els.newW, els.newH]) {
-    el.innerHTML = '<option value="" disabled hidden>–</option>' + SIZE_CHOICES.map(v => `<option value="${v}">${v}</option>`).join('');
+    el.innerHTML = '<option value="" disabled hidden>–</option>' + SIZE_CHOICES.map(v => `<option value="${v}">${fracU(v)}</option>`).join('');
   }
   PARAM_INPUTS.gridDivisions.innerHTML = GRID_CHOICES.slice().reverse().map(d => `<option value="${d}">${gridLabel(d)}</option>`).join('');
   const restored = restoreAutosave();
