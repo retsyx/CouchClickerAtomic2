@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Key Plate Designer</title>
+<title>Key Layout Designer</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -437,7 +437,7 @@ kbd {
 
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dlg">
-    <h3 id="helpTitle">Key Plate Designer</h3>
+    <h3 id="helpTitle">Key Layout Designer</h3>
     <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key has a footprint (its keycap) that other keys' footprints may not overlap. A 1&nbsp;u key's footprint is a square one minimum center spacing wide, so 1&nbsp;u keys are at least that far apart along X or Y.</p>
     <p><b>Key</b> in the toolbar sets the size of new keys, from 0.25 to 3&nbsp;u in steps of 0.125, separately along X and Y. Each key keeps the size it was placed with. With keys selected, <b>Key</b> shows their size (blank when they differ) and changing it resizes them about their centers, unless they would then overlap another key. Placing a key clears the selection. The switch cutout is always at the key's center.</p>
     <p><b>Slots</b> are cutouts that are not keys, such as a ScreenKey ribbon cable slot. Pick the Slot tool (S) and click to place one; its center snaps to the grid like a key's. Each slot has its own size in mm, 8 × 1.5&nbsp;mm unless set otherwise under Slots, which works like <b>Key</b>: with slots selected it shows and changes their size. A slot only has to stay clear of other cutouts, so it can sit inside a key's footprint. Slots do not change the plate size.</p>
@@ -1724,7 +1724,7 @@ var KPGeometry = (function () {
   function updatePanels() {
     const p = state.params, n = state.keys.length, ns = state.slots.length, b = analysis.bounds, dirty = isDirty();
     els.dirty.hidden = !dirty;
-    document.title = `${dirty ? '• ' : ''}${state.name || 'untitled'} — Key Plate Designer`;
+    document.title = `${dirty ? '• ' : ''}${state.name || 'untitled'} — Key Layout Designer`;
     els.undo.disabled = history.index <= 0;
     els.redo.disabled = history.index >= history.stack.length - 1;
     els.exportBtn.disabled = n === 0;
