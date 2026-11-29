@@ -150,7 +150,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .seg button:hover { color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .14), 0 0 0 1px var(--border); }
-.snap { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.grid-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
 
 select, .num, .txt {
   height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--input);
@@ -171,10 +171,8 @@ select:focus, .num:focus, .txt:focus { outline: none; border-color: var(--accent
   margin: 0 0 10px; font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
 }
 .field { display: grid; grid-template-columns: 1fr 80px 26px; align-items: center; gap: 8px; margin: 7px 0; }
-.field.choice { grid-template-columns: auto 1fr; gap: 12px; }
 .field .num { width: 100%; }
 .field em { font-style: normal; color: var(--muted); font-size: 12px; }
-.field select { width: 100%; }
 .field.wide { grid-template-columns: 44px 1fr; margin: 0 0 10px; }
 .hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; }
@@ -309,7 +307,7 @@ kbd {
     <button data-tool="add" aria-pressed="false" title="Add keys (A)"><svg class="ic"><use href="#i-add"/></svg><span>Add</span></button>
     <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
   </div>
-  <label class="snap" title="Placement snapping, in units of the key spacing (u)"><span class="label-wide">Snap</span><select id="snapSelect"></select></label>
+  <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select></label>
   <div class="spacer"></div>
   <button class="btn primary" id="btnExport" title="Export the plate as an STL file (Mod+E)"><svg class="ic"><use href="#i-cube"/></svg>Export STL</button>
   <button class="btn icon" id="btnHelp" title="Help &amp; shortcuts (?)"><svg class="ic"><use href="#i-help"/></svg></button>
@@ -321,17 +319,10 @@ kbd {
       <h2>Parameters <button class="linkbtn" id="btnResetParams" title="Restore the default parameters">Reset to defaults</button></h2>
       <label class="field"><span>Cutout size (square)</span><input class="num" id="pCutout" type="number" min="0" step="0.05"><em>mm</em></label>
       <label class="field"><span>Min. center spacing</span><input class="num" id="pSpacing" type="number" min="0" step="0.05"><em>mm</em></label>
-      <label class="field"><span>Grid stops per spacing</span><input class="num" id="pDivisions" type="number" min="1" max="64" step="1"><em></em></label>
       <label class="field"><span>Plate margin</span><input class="num" id="pMargin" type="number" min="0" step="0.05"><em>mm</em></label>
       <label class="field"><span>Plate thickness</span><input class="num" id="pThickness" type="number" min="0" step="0.1"><em>mm</em></label>
-      <label class="field choice"><span>Spacing rule</span>
-        <select id="pRule">
-          <option value="square">Square footprint</option>
-          <option value="circle">Center distance</option>
-        </select>
-      </label>
       <p class="hint" id="stepInfo"></p>
-      <p class="hint" id="ruleInfo"></p>
+      <p class="hint">Keys need at least the spacing along X or Y, so 1&nbsp;u keycap footprints never overlap.</p>
     </section>
 
     <section class="section">
@@ -421,7 +412,8 @@ kbd {
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dlg">
     <h3 id="helpTitle">Key Plate Designer</h3>
-    <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Positions snap to grid stops, a fraction of the minimum center spacing (1&nbsp;u). The plate is the rectangle around all key centers, grown by the margin on every side.</p>
+    <p>Lay out switch cutouts on a grid and export the plate as an STL for 3D printing. Each key's 1&nbsp;u square footprint (its keycap) may not overlap another's, so keys are at least the minimum center spacing (1&nbsp;u) apart along X or Y. The plate is the rectangle around all key centers, grown by the margin on every side.</p>
+    <p>The grid is a power-of-two fraction of 1&nbsp;u. New keys go on grid stops and moves go in whole grid steps. Changing the grid never moves keys already placed; a key that is off the grid keeps its offset as it moves.</p>
     <h4>Mouse</h4>
     <dl class="shortcuts">
       <dt>Click / drag a key</dt><dd>Select it / move the selection (Select tool)</dd>
@@ -449,10 +441,8 @@ kbd {
       <dt><kbd>F</kbd> · <kbd>+</kbd> <kbd>−</kbd> · <kbd>0</kbd></dt><dd>Fit · zoom · actual size</dd>
       <dt><kbd>Esc</kbd></dt><dd>Cancel a drag, deselect all</dd>
     </dl>
-    <h4>Spacing rule</h4>
-    <p><b>Square footprint</b> treats each key as a 1&nbsp;u square (its keycap footprint) and keeps those squares from overlapping, so keys are at least one spacing apart along X or Y. <b>Center distance</b> only requires the straight-line distance between centers to be at least one spacing, which allows tighter diagonal placement; cutouts can then touch or overlap.</p>
     <h4>Files</h4>
-    <p>Designs are saved as JSON with the parameters, key centers and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in grid stops from the origin (+Y down) and in millimetres. Changing the spacing keeps keys on their grid stops, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
+    <p>Designs are saved as JSON with the parameters, key centers and key labels. Labels are for reference only and are not part of the STL. Key positions are stored in u from the origin (+Y down) and in millimetres. Changing the spacing keeps keys at the same positions in u, so the layout scales. The STL is a binary file in millimetres, with the plate lying on the XY plane, Z up and a corner at the origin. The design also autosaves in this browser.</p>
     <div class="dlg-foot"><button class="btn" id="helpClose">Close</button></div>
   </div>
 </dialog>
@@ -573,11 +563,14 @@ var KPGeometry = (function () {
   const DEFAULTS = Object.freeze({
     cutoutSize: 14.1,      // mm, side of each square switch cutout
     keySpacing: 19.05,     // mm, minimum distance between cutout centers (1 u)
-    gridDivisions: 16,     // grid stops per key spacing
+    gridDivisions: 16,     // grid stops per key spacing, one of GRID_CHOICES
     plateMargin: 14.9,     // mm, from the outermost cutout centers to the plate edge
     plateThickness: 2,     // mm
-    spacingRule: 'square', // 'square' (footprints may not overlap) or 'circle' (center distance)
   });
+  // Key positions are integers in 1/FINE of the key spacing. Every grid choice divides FINE, so
+  // changing the grid never moves a key.
+  const FINE = 64;
+  const GRID_CHOICES = [1, 2, 4, 8, 16, 32, 64];
   const AUTOSAVE_KEY = 'key-plate-designer:autosave:v1';
   const PX_PER_MM = 96 / 25.4;
   const MIN_SCALE = 0.3, MAX_SCALE = 120;
@@ -590,8 +583,8 @@ var KPGeometry = (function () {
   const $ = id => document.getElementById(id);
   const canvas = $('view'), ctx = canvas.getContext('2d'), stage = $('stage');
   const els = {
-    name: $('designName'), dirty: $('dirtyDot'), undo: $('btnUndo'), redo: $('btnRedo'), snap: $('snapSelect'),
-    exportBtn: $('btnExport'), stepInfo: $('stepInfo'), ruleInfo: $('ruleInfo'),
+    name: $('designName'), dirty: $('dirtyDot'), undo: $('btnUndo'), redo: $('btnRedo'),
+    exportBtn: $('btnExport'), stepInfo: $('stepInfo'),
     selNone: $('selNone'), selOne: $('selOne'), selMany: $('selMany'), selActions: $('selActions'),
     selCount: $('selCount'), selSize: $('selSize'), selXu: $('selXu'), selYu: $('selYu'), selXmm: $('selXmm'), selYmm: $('selYmm'),
     sumKeys: $('sumKeys'), sumSize: $('sumSize'), sumThick: $('sumThick'), sumEdge: $('sumEdge'), sumWeb: $('sumWeb'), sumVol: $('sumVol'),
@@ -600,16 +593,15 @@ var KPGeometry = (function () {
     selLabel: $('selLabel'), labelEditor: $('labelEditor'),
   };
   const PARAM_INPUTS = {
-    cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pDivisions'),
-    plateMargin: $('pMargin'), plateThickness: $('pThickness'), spacingRule: $('pRule'),
+    cutoutSize: $('pCutout'), keySpacing: $('pSpacing'), gridDivisions: $('pGrid'),
+    plateMargin: $('pMargin'), plateThickness: $('pThickness'),
   };
 
   // ---------------------------------------------------------------- state
-  // Keys are { id, x, y, label }. Positions are integer grid stops; 1 stop = keySpacing / gridDivisions mm. +Y is down.
+  // Keys are { id, x, y, label }. Positions are integers in 1/FINE of the key spacing; +Y is down.
   const state = { name: 'untitled-plate', params: { ...DEFAULTS }, keys: [], nextId: 1 };
   let selection = new Set();
   let tool = 'select';
-  let snap = 1;                       // snapping step, in grid stops (a divisor of gridDivisions)
   const view = { scale: 4, ox: 0, oy: 0 }; // CSS px per mm, screen position of the design origin
   let initialView = null;             // view restored from the autosave, if any
   const display = { labels: true, footprints: true, dimensions: true };
@@ -627,7 +619,9 @@ var KPGeometry = (function () {
 
   // ---------------------------------------------------------------- helpers
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const stepMm = () => state.params.keySpacing / state.params.gridDivisions;
+  const unitMm = () => state.params.keySpacing / FINE;            // mm per position unit
+  const gridStep = () => FINE / state.params.gridDivisions;       // position units per grid stop
+  const gridMm = () => state.params.keySpacing / state.params.gridDivisions;
   const r4 = v => Math.round(v * 1e4) / 1e4 + 0;
   function num(v, d = 4) {
     if (!Number.isFinite(v)) return '';
@@ -637,25 +631,23 @@ var KPGeometry = (function () {
     return s;
   }
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
-  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
+  const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const w2sx = x => x * view.scale + view.ox;
   const w2sy = y => y * view.scale + view.oy;
   const s2wx = x => (x - view.ox) / view.scale;
   const s2wy = y => (y - view.oy) / view.scale;
 
-  function snapSteps(wx, wy) {
-    const s = stepMm() * snap;
-    return [Math.round(wx / s) * snap + 0, Math.round(wy / s) * snap + 0];
+  // The grid stop nearest a design point (mm), in position units.
+  function gridPos(wx, wy) {
+    const g = gridStep(), s = gridMm();
+    return [Math.round(wx / s) * g + 0, Math.round(wy / s) * g + 0];
   }
 
-  // Two keys conflict when they are closer than the minimum spacing (D grid stops).
-  function conflictSteps(dx, dy) {
-    const D = state.params.gridDivisions;
-    dx = Math.abs(dx); dy = Math.abs(dy);
-    return state.params.spacingRule === 'circle' ? dx * dx + dy * dy < D * D : dx < D && dy < D;
-  }
+  // Two keys conflict when their 1 u square footprints overlap, i.e. they are closer than the
+  // minimum spacing along both X and Y.
+  const conflictSteps = (dx, dy) => Math.abs(dx) < FINE && Math.abs(dy) < FINE;
   function canPlace(x, y, ignore) {
     for (const k of state.keys) {
       if (ignore && ignore.has(k.id)) continue;
@@ -664,7 +656,7 @@ var KPGeometry = (function () {
     return true;
   }
   function keyAt(wx, wy) {
-    const step = stepMm(), half = state.params.keySpacing / 2;
+    const step = unitMm(), half = state.params.keySpacing / 2;
     let best = null, bd = Infinity;
     for (const k of state.keys) {
       const dx = wx - k.x * step, dy = wy - k.y * step;
@@ -675,17 +667,17 @@ var KPGeometry = (function () {
     }
     return best;
   }
-  const centersMm = () => { const s = stepMm(); return state.keys.map(k => ({ x: k.x * s, y: k.y * s })); };
+  const centersMm = () => { const s = unitMm(); return state.keys.map(k => ({ x: k.x * s, y: k.y * s })); };
   const selectedKeys = () => state.keys.filter(k => selection.has(k.id));
   const keyById = id => state.keys.find(k => k.id === id);
 
   // Row-by-row, left-to-right order. Keys less than 3/4 of a spacing below the top of a row count as
   // part of that row, so column-staggered layouts still read across.
   function readingOrder(keys) {
-    const D = state.params.gridDivisions, byY = keys.slice().sort((a, b) => a.y - b.y || a.x - b.x), out = [];
+    const byY = keys.slice().sort((a, b) => a.y - b.y || a.x - b.x), out = [];
     let row = [], top = -Infinity;
     for (const k of byY) {
-      if (k.y - top >= 0.75 * D) { out.push(...row.sort((a, b) => a.x - b.x)); row = []; top = k.y; }
+      if (k.y - top >= 0.75 * FINE) { out.push(...row.sort((a, b) => a.x - b.x)); row = []; top = k.y; }
       row.push(k);
     }
     out.push(...row.sort((a, b) => a.x - b.x));
@@ -693,7 +685,7 @@ var KPGeometry = (function () {
   }
 
   function analyze() {
-    const p = state.params, keys = state.keys, step = stepMm(), c = p.cutoutSize;
+    const p = state.params, keys = state.keys, step = unitMm(), c = p.cutoutSize;
     const invalid = new Set();
     let overlaps = 0, minWeb = Infinity;
     for (let i = 0; i < keys.length; i++) {
@@ -743,14 +735,13 @@ var KPGeometry = (function () {
   }
 
   function restoreSnapshot(s) {
-    const d = JSON.parse(s), frac = snapFraction();
+    const d = JSON.parse(s);
     lastCommit = { tag: null, time: 0 };
     state.params = { ...d.p };
     state.keys = d.k.map(k => ({ ...k }));
     state.nextId = d.n;
     const ids = new Set(state.keys.map(k => k.id));
     selection = new Set([...selection].filter(id => ids.has(id)));
-    rebuildSnapOptions(frac);
     syncParamInputs(true);
     changed();
     scheduleAutosave();
@@ -759,16 +750,16 @@ var KPGeometry = (function () {
   function redo() { if (history.index < history.stack.length - 1) restoreSnapshot(history.stack[++history.index]); }
 
   function designObject() {
-    const step = stepMm();
+    const step = unitMm();
     const keys = state.keys.slice().sort((a, b) => a.y - b.y || a.x - b.x);
     return {
       format: FORMAT,
-      version: 1,
+      version: 2,
       name: state.name,
       units: 'mm',
       params: { ...state.params },
-      keyPositions: 'x, y: grid stops from the origin (1 stop = keySpacing / gridDivisions, +y down); xMm, yMm: the same centers in mm',
-      keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x + 0, y: k.y + 0, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
+      keyPositions: 'x, y: centers in u (multiples of keySpacing) from the origin, +y down; xMm, yMm: the same centers in mm',
+      keys: keys.map(k => ({ ...(k.label ? { label: k.label } : {}), x: k.x / FINE + 0, y: k.y / FINE + 0, xMm: r4(k.x * step), yMm: r4(k.y * step) })),
     };
   }
   // One key per line in the saved file.
@@ -788,14 +779,16 @@ var KPGeometry = (function () {
       const v = Number(src[k]);
       if (Number.isFinite(v) && v > 0) params[k] = v;
     }
+    // Version 1 stored any whole number of grid stops per spacing, and positions in those stops.
     const div = Math.round(Number(src.gridDivisions));
-    if (div >= 1 && div <= 64) params.gridDivisions = div;
-    if (src.spacingRule === 'square' || src.spacingRule === 'circle') params.spacingRule = src.spacingRule;
-    const step = params.keySpacing / params.gridDivisions, keys = [];
+    if (div >= 1) params.gridDivisions = GRID_CHOICES.filter(g => g <= div).pop();
+    const perU = d.version === 1 ? (div >= 1 ? div : DEFAULTS.gridDivisions) : 1;
+    const toFine = v => Math.round((v * FINE) / perU) + 0;
+    const step = params.keySpacing / FINE, keys = [];
     for (const k of d.keys) {
       if (!k || typeof k !== 'object') continue;
-      const x = Number.isFinite(k.x) ? Math.round(k.x) : Number.isFinite(k.xMm) ? Math.round(k.xMm / step) : NaN;
-      const y = Number.isFinite(k.y) ? Math.round(k.y) : Number.isFinite(k.yMm) ? Math.round(k.yMm / step) : NaN;
+      const x = Number.isFinite(k.x) ? toFine(k.x) : Number.isFinite(k.xMm) ? Math.round(k.xMm / step) : NaN;
+      const y = Number.isFinite(k.y) ? toFine(k.y) : Number.isFinite(k.yMm) ? Math.round(k.yMm / step) : NaN;
       const label = typeof k.label === 'string' ? k.label.trim().slice(0, MAX_LABEL) : '';
       if (Number.isFinite(x) && Number.isFinite(y)) keys.push({ x, y, label });
     }
@@ -804,14 +797,12 @@ var KPGeometry = (function () {
   }
 
   function applyDesign(d) {
-    const frac = snapFraction();
     state.name = d.name;
     state.params = { ...d.params };
     state.keys = d.keys.map((k, i) => ({ id: i + 1, x: k.x, y: k.y, label: k.label || '' }));
     state.nextId = state.keys.length + 1;
     selection = new Set();
     els.name.value = state.name;
-    rebuildSnapOptions(frac);
     syncParamInputs(true);
   }
 
@@ -820,8 +811,7 @@ var KPGeometry = (function () {
   function autosave() {
     try {
       localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
-        design: serializeDesign(), saved: savedDesign, view: { ...view },
-        snapFraction: snapFraction(), display: { ...display },
+        design: serializeDesign(), saved: savedDesign, view: { ...view }, display: { ...display },
       }));
     } catch (e) { /* storage unavailable: nothing to do */ }
   }
@@ -831,11 +821,12 @@ var KPGeometry = (function () {
       if (!raw) return null;
       const a = JSON.parse(raw);
       applyDesign(parseDesign(a.design));
-      savedDesign = typeof a.saved === 'string' ? a.saved : '';
+      // Re-serialize a clean design, so an autosave written in an older format stays clean.
+      savedDesign = a.saved === a.design ? serializeDesign() : typeof a.saved === 'string' ? a.saved : '';
       if (a.display) for (const k of Object.keys(display)) display[k] = a.display[k] !== false;
       const v = a.view;
       const restoredView = v && [v.scale, v.ox, v.oy].every(Number.isFinite) ? { scale: clamp(v.scale, MIN_SCALE, MAX_SCALE), ox: v.ox, oy: v.oy } : null;
-      return { view: restoredView, snapFraction: Number(a.snapFraction) || 0 };
+      return { view: restoredView };
     } catch (e) { return null; }
   }
 
@@ -977,10 +968,11 @@ var KPGeometry = (function () {
     changed();
   }
 
-  // Moves the selection by whole grid stops.
+  // Moves the selection by whole grid stops; keys off the current grid keep their offset.
   function nudge(dx, dy) {
     const sel = selectedKeys();
     if (!sel.length) { toast('Select a key first: click it or press Tab.'); return; }
+    dx *= gridStep(); dy *= gridStep();
     if (!sel.every(k => canPlace(k.x + dx, k.y + dy, selection))) { toast('Blocked: that would be too close to another key.', 'error'); return; }
     for (const k of sel) { k.x += dx; k.y += dy; }
     commit('nudge:' + sel.map(k => k.id).sort((a, b) => a - b).join(','));
@@ -1026,10 +1018,9 @@ var KPGeometry = (function () {
   function duplicateSelection() {
     const sel = selectedKeys();
     if (!sel.length) return;
-    const D = state.params.gridDivisions;
     const ys = sel.map(k => k.y);
-    let dy = Math.max(...ys) - Math.min(...ys) + D;
-    for (let tries = 0; tries < 400; tries++, dy += D) {
+    let dy = Math.max(...ys) - Math.min(...ys) + FINE;
+    for (let tries = 0; tries < 400; tries++, dy += FINE) {
       if (!sel.every(k => canPlace(k.x, k.y + dy))) continue;
       const ids = new Set();
       for (const k of sel) { const nk = { id: state.nextId++, x: k.x, y: k.y + dy, label: '' }; state.keys.push(nk); ids.add(nk.id); }
@@ -1042,17 +1033,18 @@ var KPGeometry = (function () {
     }
   }
 
+  // The block starts on a grid stop at least 2 u right of the layout, level with its top row.
   function addBlock(rows, cols) {
-    const D = state.params.gridDivisions;
+    const g = gridStep();
     let x0 = 0, y0 = 0;
     if (state.keys.length) {
-      x0 = Math.max(...state.keys.map(k => k.x)) + 2 * D;
-      y0 = Math.min(...state.keys.map(k => k.y));
+      x0 = Math.ceil((Math.max(...state.keys.map(k => k.x)) + 2 * FINE) / g) * g + 0;
+      y0 = Math.round(Math.min(...state.keys.map(k => k.y)) / g) * g + 0;
     }
     const ids = new Set();
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const k = { id: state.nextId++, x: x0 + c * D, y: y0 + r * D, label: '' };
+        const k = { id: state.nextId++, x: x0 + c * FINE, y: y0 + r * FINE, label: '' };
         state.keys.push(k);
         ids.add(k.id);
       }
@@ -1101,13 +1093,13 @@ var KPGeometry = (function () {
   function positionLabelEditor() {
     const k = labelEdit && keyById(labelEdit.id);
     if (!k) return;
-    const step = stepMm(), ed = els.labelEditor;
+    const step = unitMm(), ed = els.labelEditor;
     ed.style.left = `${w2sx(k.x * step)}px`;
     ed.style.top = `${w2sy(k.y * step)}px`;
     ed.style.width = `${Math.max(110, state.params.cutoutSize * view.scale + 16)}px`;
   }
   function revealKey(k) {
-    const step = stepMm(), x = w2sx(k.x * step), y = w2sy(k.y * step), m = 60;
+    const step = unitMm(), x = w2sx(k.x * step), y = w2sy(k.y * step), m = 60;
     if (x < m || y < m || x > cw - m || y > ch - m) {
       view.ox += cw / 2 - x;
       view.oy += ch / 2 - y;
@@ -1135,10 +1127,14 @@ var KPGeometry = (function () {
     toast(`Cleared ${plural(list.length, 'label')}`);
   }
 
-  function setSelectedPos(axis, steps) {
+  // A typed position (in u) goes to the nearest grid stop, unless it is where the key already is.
+  function setSelectedPos(axis, u) {
     const sel = selectedKeys();
-    if (sel.length !== 1 || !Number.isFinite(steps)) { updateSelectionPanel(true); return; }
-    const k = sel[0], nx = axis === 'x' ? steps : k.x, ny = axis === 'y' ? steps : k.y;
+    if (sel.length !== 1 || !Number.isFinite(u)) { updateSelectionPanel(true); return; }
+    const k = sel[0], cur = axis === 'x' ? k.x : k.y;
+    if (Math.abs(u * FINE - cur) < 1e-6) { updateSelectionPanel(true); return; }
+    const v = Math.round(u * state.params.gridDivisions) * gridStep() + 0;
+    const nx = axis === 'x' ? v : k.x, ny = axis === 'y' ? v : k.y;
     if (nx === k.x && ny === k.y) { updateSelectionPanel(true); return; }
     if (!canPlace(nx, ny, new Set([k.id]))) {
       toast('Too close to another key.', 'error');
@@ -1150,68 +1146,25 @@ var KPGeometry = (function () {
     updateSelectionPanel(true);
   }
 
-  // Grid stops are re-expressed in the new division so keys keep their position in u.
-  // Rounding is floor(v + 1/2) in exact integer terms, which keeps square-rule layouts valid.
-  function rescaleDivisions(oldD, newD) {
-    for (const k of state.keys) {
-      k.x = Math.floor((2 * k.x * newD + oldD) / (2 * oldD)) + 0;
-      k.y = Math.floor((2 * k.y * newD + oldD) / (2 * oldD)) + 0;
-    }
-  }
-
+  // Changing the grid only changes where keys can go from now on; placed keys stay put.
   function onParamChange(key) {
     const el = PARAM_INPUTS[key], p = state.params;
-    let v;
-    if (key === 'spacingRule') {
-      v = el.value === 'circle' ? 'circle' : 'square';
-    } else {
-      v = parseFloat(el.value);
-      if (key === 'gridDivisions') v = Math.round(v);
-      const ok = Number.isFinite(v) && v > 0 && v <= 2000 && (key !== 'gridDivisions' || v <= 64);
-      if (!ok) {
-        toast(key === 'gridDivisions' ? 'Grid stops must be a whole number from 1 to 64.' : 'Enter a positive number.', 'error');
-        syncParamInputs(true);
-        return;
-      }
-    }
+    const v = parseFloat(el.value);
+    const ok = key === 'gridDivisions' ? GRID_CHOICES.includes(v) : Number.isFinite(v) && v > 0 && v <= 2000;
+    if (key === 'gridDivisions') el.blur();
+    if (!ok) { toast('Enter a positive number.', 'error'); syncParamInputs(true); return; }
     if (v === p[key]) { syncParamInputs(true); return; }
-    if (key === 'gridDivisions') {
-      const frac = snapFraction();
-      rescaleDivisions(p.gridDivisions, v);
-      p.gridDivisions = v;
-      rebuildSnapOptions(frac);
-    } else {
-      p[key] = v;
-    }
+    p[key] = v;
     syncParamInputs(true);
     commit();
+    refreshHover();
   }
 
   function resetParams() {
-    const frac = snapFraction();
-    if (state.params.gridDivisions !== DEFAULTS.gridDivisions) rescaleDivisions(state.params.gridDivisions, DEFAULTS.gridDivisions);
     state.params = { ...DEFAULTS };
-    rebuildSnapOptions(frac);
     syncParamInputs(true);
     commit();
     toast('Parameters reset to defaults');
-  }
-
-  // The current snap in u, or 0 when snapping to every grid stop (which stays the finest snap
-  // when the grid division changes).
-  function snapFraction() { return snap === 1 ? 0 : snap / state.params.gridDivisions; }
-
-  // Snap choices are the divisors of the grid division, e.g. 1/16, 1/8, 1/4, 1/2, 1 u.
-  function rebuildSnapOptions(fraction) {
-    const D = state.params.gridDivisions, divs = [];
-    for (let i = 1; i <= D; i++) if (D % i === 0) divs.push(i);
-    const target = (fraction || 1 / D) * D;
-    snap = divs.reduce((best, d) => (Math.abs(d - target) < Math.abs(best - target) ? d : best), 1);
-    els.snap.innerHTML = divs.map(d => {
-      const g = gcd(d, D), a = d / g, b = D / g;
-      return `<option value="${d}">${b === 1 ? a : a + '/' + b} u</option>`;
-    }).join('');
-    els.snap.value = String(snap);
   }
 
   function setTool(t) {
@@ -1282,7 +1235,7 @@ var KPGeometry = (function () {
   }
 
   function drawGrid() {
-    const step = stepMm(), D = state.params.gridDivisions, s = view.scale;
+    const step = gridMm(), D = state.params.gridDivisions, s = view.scale;
     const x0 = s2wx(0), x1 = s2wx(cw), y0 = s2wy(0), y1 = s2wy(ch);
     const mid = D % 4 === 0 && D > 4 ? D / 4 : 0;
     let major = D;
@@ -1355,7 +1308,7 @@ var KPGeometry = (function () {
   function ghostPos() {
     if (tool !== 'add' || !hover.inside || spaceDown) return null;
     if (pointer && pointer.mode !== 'paint') return null;
-    let [gx, gy] = snapSteps(s2wx(hover.sx), s2wy(hover.sy));
+    let [gx, gy] = gridPos(s2wx(hover.sx), s2wy(hover.sy));
     if (pointer && pointer.axis === 'x') gy = pointer.sy;
     if (pointer && pointer.axis === 'y') gx = pointer.sx;
     return [gx, gy];
@@ -1363,8 +1316,8 @@ var KPGeometry = (function () {
 
   function render() {
     if (!cw || !ch) return;
-    const p = state.params, step = stepMm(), s = view.scale;
-    const half = (p.cutoutSize / 2) * s, fp = (p.keySpacing / 2) * s, circle = p.spacingRule === 'circle';
+    const p = state.params, step = unitMm(), s = view.scale;
+    const half = (p.cutoutSize / 2) * s, fp = (p.keySpacing / 2) * s;
     const b = analysis.bounds;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = C.canvas;
@@ -1394,10 +1347,7 @@ var KPGeometry = (function () {
     }
 
     const pts = state.keys.map(k => ({ k, x: w2sx(k.x * step), y: w2sy(k.y * step) }));
-    const footPath = (x, y, grow = 0) => {
-      if (circle) { ctx.moveTo(x + fp + grow, y); ctx.arc(x, y, fp + grow, 0, Math.PI * 2); }
-      else ctx.rect(x - fp - grow, y - fp - grow, (fp + grow) * 2, (fp + grow) * 2);
-    };
+    const footPath = (x, y, grow = 0) => ctx.rect(x - fp - grow, y - fp - grow, (fp + grow) * 2, (fp + grow) * 2);
     const holePath = (x, y, grow = 0) => ctx.rect(x - half - grow, y - half - grow, (half + grow) * 2, (half + grow) * 2);
     const group = (test, path, paint) => {
       ctx.beginPath();
@@ -1499,18 +1449,18 @@ var KPGeometry = (function () {
   function setVal(el, v, force) { if (force || document.activeElement !== el) el.value = v; }
 
   function syncParamInputs(force) {
-    for (const [k, el] of Object.entries(PARAM_INPUTS)) setVal(el, k === 'spacingRule' ? state.params[k] : num(state.params[k], 4), force);
+    for (const [k, el] of Object.entries(PARAM_INPUTS)) setVal(el, num(state.params[k], 4), force);
   }
 
   function updateSelectionPanel(force) {
-    const sel = selectedKeys(), D = state.params.gridDivisions, step = stepMm();
+    const sel = selectedKeys(), D = FINE, step = unitMm();
     els.selNone.hidden = sel.length > 0;
     els.selOne.hidden = sel.length !== 1;
     els.selMany.hidden = sel.length < 2;
     els.selActions.hidden = sel.length === 0;
     if (sel.length === 1) {
       const k = sel[0];
-      els.selXu.step = els.selYu.step = String(1 / D);
+      els.selXu.step = els.selYu.step = String(1 / state.params.gridDivisions);
       setVal(els.selLabel, k.label || '', force);
       setVal(els.selXu, num(k.x / D, 4), force);
       setVal(els.selYu, num(k.y / D, 4), force);
@@ -1530,10 +1480,7 @@ var KPGeometry = (function () {
     els.undo.disabled = history.index <= 0;
     els.redo.disabled = history.index >= history.stack.length - 1;
     els.exportBtn.disabled = n === 0;
-    els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid stop = ${fmt(stepMm(), 4)} mm`;
-    els.ruleInfo.textContent = p.spacingRule === 'circle'
-      ? 'Keys need at least the spacing between centers, measured diagonally too.'
-      : 'Keys need at least the spacing along X or Y, so 1 u keycap footprints never overlap.';
+    els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} = ${fmt(gridMm(), 4)} mm`;
     updateSelectionPanel(false);
 
     const edge = p.plateMargin - p.cutoutSize / 2;
@@ -1564,7 +1511,7 @@ var KPGeometry = (function () {
 
   function updateCursorStatus() {
     if (!hover.inside) { els.stCursor.textContent = ''; return; }
-    const [gx, gy] = snapSteps(s2wx(hover.sx), s2wy(hover.sy)), D = state.params.gridDivisions, step = stepMm();
+    const [gx, gy] = gridPos(s2wx(hover.sx), s2wy(hover.sy)), D = FINE, step = unitMm();
     els.stCursor.textContent = `X ${fmt(gx * step, 3)} mm (${fmt(gx / D, 4)} u)   Y ${fmt(gy * step, 3)} mm (${fmt(gy / D, 4)} u)`;
   }
 
@@ -1616,7 +1563,7 @@ var KPGeometry = (function () {
   }
 
   function marqueeSelect() {
-    const P = pointer, step = stepMm(), h = state.params.cutoutSize / 2;
+    const P = pointer, step = unitMm(), h = state.params.cutoutSize / 2;
     const x0 = Math.min(P.wx0, P.wx1), x1 = Math.max(P.wx0, P.wx1), y0 = Math.min(P.wy0, P.wy1), y1 = Math.max(P.wy0, P.wy1);
     const sel = new Set(P.base);
     for (const k of state.keys) {
@@ -1627,21 +1574,21 @@ var KPGeometry = (function () {
   }
 
   // While painting, the first movement picks an axis and keys are laid along it from the start point,
-  // trying every snap position in between so fast drags leave no gaps.
+  // trying every grid stop in between so fast drags leave no gaps.
   function paintTo(gx, gy) {
-    const P = pointer, D = state.params.gridDivisions;
+    const P = pointer, g = gridStep();
     if (!P.axis) {
       const dx = gx - P.sx, dy = gy - P.sy;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < Math.max(snap, Math.ceil(D / 2))) return;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < Math.max(g, FINE / 2)) return;
       P.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
     }
     if (P.axis === 'x') {
       const dir = Math.sign(gx - P.lx);
-      for (let x = P.lx; x !== gx;) { x += dir * snap; if (addKey(x, P.sy)) P.added++; }
+      for (let x = P.lx; x !== gx;) { x += dir * g; if (addKey(x, P.sy)) P.added++; }
       P.lx = gx;
     } else {
       const dir = Math.sign(gy - P.ly);
-      for (let y = P.ly; y !== gy;) { y += dir * snap; if (addKey(P.sx, y)) P.added++; }
+      for (let y = P.ly; y !== gy;) { y += dir * g; if (addKey(P.sx, y)) P.added++; }
       P.ly = gy;
     }
   }
@@ -1689,7 +1636,7 @@ var KPGeometry = (function () {
       }
       changed();
     } else if (tool === 'add') {
-      const [gx, gy] = snapSteps(wx, wy);
+      const [gx, gy] = gridPos(wx, wy);
       pointer = { mode: 'paint', sx: gx, sy: gy, lx: gx, ly: gy, axis: null, added: 0 };
       if (addKey(gx, gy)) pointer.added++;
       else if (!keyAt(wx, wy)) toast('Too close to another key.', 'error');
@@ -1715,9 +1662,8 @@ var KPGeometry = (function () {
       case 'move': {
         if (!P.moved && Math.hypot(sx - P.sx, sy - P.sy) < 3) break;
         P.moved = true;
-        const a = P.orig.get(P.anchorId), step = stepMm();
-        const [nx, ny] = snapSteps(a.x * step + (wx - P.wx), a.y * step + (wy - P.wy));
-        const dx = nx - a.x, dy = ny - a.y;
+        // Whole grid steps from where the drag started, so keys off the grid keep their offset.
+        const [dx, dy] = gridPos(wx - P.wx, wy - P.wy);
         applyOffset(P.orig, dx, dy);
         P.valid = movedPlacementValid(P.orig);
         if (P.valid) { P.lastDx = dx; P.lastDy = dy; }
@@ -1733,7 +1679,7 @@ var KPGeometry = (function () {
         break;
       case 'paint': {
         const before = state.keys.length;
-        paintTo(...snapSteps(wx, wy));
+        paintTo(...gridPos(wx, wy));
         if (state.keys.length !== before) changed(); else requestRender();
         break;
       }
@@ -1923,14 +1869,13 @@ var KPGeometry = (function () {
   // Mouse clicks should not leave buttons focused, so Space stays free for panning.
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });
 
-  els.snap.addEventListener('change', () => { snap = Number(els.snap.value) || 1; els.snap.blur(); scheduleAutosave(); refreshHover(); });
   for (const key of Object.keys(PARAM_INPUTS)) PARAM_INPUTS[key].addEventListener('change', () => onParamChange(key));
 
-  const D_ = () => state.params.gridDivisions;
-  els.selXu.addEventListener('change', () => setSelectedPos('x', Math.round(parseFloat(els.selXu.value) * D_())));
-  els.selYu.addEventListener('change', () => setSelectedPos('y', Math.round(parseFloat(els.selYu.value) * D_())));
-  els.selXmm.addEventListener('change', () => setSelectedPos('x', Math.round(parseFloat(els.selXmm.value) / stepMm())));
-  els.selYmm.addEventListener('change', () => setSelectedPos('y', Math.round(parseFloat(els.selYmm.value) / stepMm())));
+  const mmToU = el => parseFloat(el.value) / state.params.keySpacing;
+  els.selXu.addEventListener('change', () => setSelectedPos('x', parseFloat(els.selXu.value)));
+  els.selYu.addEventListener('change', () => setSelectedPos('y', parseFloat(els.selYu.value)));
+  els.selXmm.addEventListener('change', () => setSelectedPos('x', mmToU(els.selXmm)));
+  els.selYmm.addEventListener('change', () => setSelectedPos('y', mmToU(els.selYmm)));
 
   const soleSelected = () => { const s = selectedKeys(); return s.length === 1 ? s[0] : null; };
   els.selLabel.addEventListener('input', () => {
@@ -1983,12 +1928,12 @@ var KPGeometry = (function () {
     else if (el.textContent === 'Alt' && isMac) el.textContent = '⌥';
   }
 
+  PARAM_INPUTS.gridDivisions.innerHTML = GRID_CHOICES.slice().reverse().map(d => `<option value="${d}">${gridLabel(d)}</option>`).join('');
   const restored = restoreAutosave();
   initialView = restored && restored.view;
   if (initialView) Object.assign(view, initialView);
   if (!restored) savedDesign = serializeDesign();
   els.name.value = state.name;
-  rebuildSnapOptions(restored && restored.snapFraction ? restored.snapFraction : 1 / state.params.gridDivisions);
   syncParamInputs(true);
   $('dispLabels').checked = display.labels;
   $('dispFoot').checked = display.footprints;
