@@ -154,6 +154,8 @@ button, input, select { font: inherit; color: inherit; }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .14), 0 0 0 1px var(--border); }
 .grid-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
 .grid-pick.on-sel { color: var(--accent); }
+.grid-pick select { font-size: 15px; } /* larger, so the fractions are legible */
+.frac { font-size: 1.25em; line-height: 1; }
 
 select, .num, .txt {
   height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--input);
@@ -321,7 +323,7 @@ kbd {
     <button data-tool="slot" aria-pressed="false" title="Add slots: cutouts that are not keys (S)"><svg class="ic"><use href="#i-slot"/></svg><span>Slot</span></button>
     <button data-tool="erase" aria-pressed="false" title="Remove keys (E)"><svg class="ic"><use href="#i-erase"/></svg><span>Remove</span></button>
   </div>
-  <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select></label>
+  <label class="grid-pick" title="Grid for placing and moving keys, in units of the key spacing (u). Changing it never moves keys already placed."><span class="label-wide">Grid</span><select id="pGrid"></select><span>u</span></label>
   <div class="grid-pick" id="sizePick"><span class="label-wide">Key</span><select id="newW" aria-label="Key width (u)"></select><span>×</span><select id="newH" aria-label="Key height (u)"></select><span>u</span></div>
   <div class="spacer"></div>
   <button class="btn" id="btnExportPcb" title="Export for PCB layout: switch centers, key sizes and slots in mm, as JSON (Shift+Mod+E)"><svg class="ic"><use href="#i-chip"/></svg><span>PCB</span></button>
@@ -687,6 +689,9 @@ var KPGeometry = (function () {
   const fmt = (v, d = 3) => Number.isFinite(v) ? num(v, d).replace(/^-/, '−') : '—';
   const slotMm = (v, fallback) => (Number.isFinite(v) && v >= 0.1 && v <= 100 ? Math.round(v * 1000) / 1000 : fallback);
   const sizeOf = v => (Number.isFinite(v) ? clamp(Math.round(v * 32) / 32, 0.25, 3) : 1);
+  // Fractions are written with superscript and subscript digits (³¹⁄₃₂), since <option> text can't be styled.
+  const FRAC_RE = /[⁰¹²³⁴⁵⁶⁷⁸⁹]+⁄[₀₁₂₃₄₅₆₇₈₉]+/g;
+  const frac = (n, d) => [...String(n)].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('') + '⁄' + [...String(d)].map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join('');
   // A key size in u (a whole number of 32nds) as a mixed fraction: 1¹⁄₃₂, 2¹⁄₄, ¹⁄₄, 3.
   const fracU = v => {
     let n = Math.round(v * 32), d = 32;
@@ -694,12 +699,17 @@ var KPGeometry = (function () {
     n -= whole * 32;
     if (!n) return String(whole);
     while (n % 2 === 0) { n /= 2; d /= 2; }
-    const digits = (x, set) => [...String(x)].map(c => set[c]).join('');
-    return (whole || '') + digits(n, '⁰¹²³⁴⁵⁶⁷⁸⁹') + '⁄' + digits(d, '₀₁₂₃₄₅₆₇₈₉');
+    return (whole || '') + frac(n, d);
   };
-  const gridLabel = d => (d === 1 ? '1 u' : `1/${d} u`);
+  const gridLabel = d => (d === 1 ? '1' : frac(1, d)); // in u
   const plural =(n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Panel text with its fractions enlarged: at hint size their small digits are hard to read.
+  function setFracText(el, text) {
+    if (el.dataset.text === text) return;
+    el.dataset.text = text;
+    el.innerHTML = esc(text).replace(FRAC_RE, m => `<span class="frac">${m}</span>`);
+  }
   const w2sx = x => x * view.scale + view.ox;
   const w2sy = y => y * view.scale + view.oy;
   const s2wx = x => (x - view.ox) / view.scale;
@@ -1785,8 +1795,8 @@ var KPGeometry = (function () {
       setVal(els.selXmm, num(k.x * step, 4), force);
       setVal(els.selYmm, num(k.y * step, 4), force);
       const mmPerU = state.params.keySpacing;
-      els.selDims.textContent = slot ? `Slot ${fmt(k.w, 3)} × ${fmt(k.h, 3)} mm`
-        : `Size ${fracU(k.w)} × ${fracU(k.h)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`;
+      setFracText(els.selDims, slot ? `Slot ${fmt(k.w, 3)} × ${fmt(k.h, 3)} mm`
+        : `Size ${fracU(k.w)} × ${fracU(k.h)} u · ${fmt(k.w * mmPerU, 3)} × ${fmt(k.h * mmPerU, 3)} mm`);
     } else if (sel.length > 1) {
       const xs = sel.map(k => k.x), ys = sel.map(k => k.y);
       const nk = selectedKeys().length;
@@ -1803,7 +1813,7 @@ var KPGeometry = (function () {
     els.undo.disabled = history.index <= 0;
     els.redo.disabled = history.index >= history.stack.length - 1;
     els.exportBtn.disabled = els.exportPcb.disabled = n === 0;
-    els.stepInfo.textContent = `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} = ${fmt(gridMm(), 4)} mm`;
+    setFracText(els.stepInfo, `1 u = ${fmt(p.keySpacing, 4)} mm · grid = ${gridLabel(p.gridDivisions)} u = ${fmt(gridMm(), 4)} mm`);
     updateSelectionPanel(false);
     syncSizeInputs();
     syncSlotInputs(false);
