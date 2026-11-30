@@ -1010,6 +1010,13 @@ var KPGeometry = (function () {
         console.warn('Save picker failed, downloading instead.', e);
       }
     }
+    // No save dialog (Safari, Firefox): the file is downloaded under the design name, so Save as… asks for it.
+    if (saveAs) {
+      const typed = prompt('Save the design as:', state.name);
+      const base = typed === null ? '' : typed.trim().replace(/\.json$/i, '').trim();
+      if (!base) return;
+      if (base !== state.name) { state.name = base; els.name.value = base; }
+    }
     const name = safeName() + '.json';
     downloadBlob(new Blob([serializeDesign()], { type: 'application/json' }), name);
     markSaved();
