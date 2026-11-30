@@ -512,8 +512,9 @@ var KPGeometry = (function () {
   // solid or open. Output coordinates have the plate corner at the origin and +Y up, so the model's
   // top view matches the design view. Overlapping cutouts and cutouts past the plate edge are handled
   // naturally: they simply open more cells. extra: more rectangular holes { x, y, w, h } (center and
-  // size) that do not size the plate.
-  function plateCells(centers, cutout, margin, extra) {
+  // size) that do not size the plate. keep: boxes [x0, y0, x1, y1] in output coordinates that stay
+  // solid whatever the holes.
+  function plateCells(centers, cutout, margin, extra, keep) {
     const b = plateBounds(centers, margin);
     if (!b) return null;
     const q = v => Math.round(v * 1e6) / 1e6;
@@ -529,6 +530,8 @@ var KPGeometry = (function () {
       holes.push([x0, y0, x1, y1]);
       xs.add(x0); xs.add(x1); ys.add(y0); ys.add(y1);
     }
+    const kept = (keep || []).map(k => k.map(q));
+    for (const [x0, y0, x1, y1] of kept) { xs.add(x0); xs.add(x1); ys.add(y0); ys.add(y1); }
     const X = Array.from(xs).sort((a, c) => a - c), Y = Array.from(ys).sort((a, c) => a - c);
     const xi = new Map(X.map((v, i) => [v, i])), yi = new Map(Y.map((v, i) => [v, i]));
     const nx = X.length - 1, ny = Y.length - 1;
@@ -536,6 +539,10 @@ var KPGeometry = (function () {
     for (const [x0, y0, x1, y1] of holes) {
       const i0 = xi.get(x0), i1 = xi.get(x1), j1 = yi.get(y1);
       for (let j = yi.get(y0); j < j1; j++) solid.fill(0, j * nx + i0, j * nx + i1);
+    }
+    for (const [x0, y0, x1, y1] of kept) {
+      const i0 = xi.get(x0), i1 = xi.get(x1), j1 = yi.get(y1);
+      for (let j = yi.get(y0); j < j1; j++) solid.fill(1, j * nx + i0, j * nx + i1);
     }
     return { W, H, X, Y, nx, ny, solid, holes: holes.length };
   }
@@ -554,10 +561,18 @@ var KPGeometry = (function () {
   // Closed, manifold triangle mesh of the plate. Each solid cell contributes a top and bottom quad,
   // plus a wall on every side that borders an open cell or the outside. Because every face is split
   // on the same cell grid there are no T-junctions. Returns 12 floats per triangle: normal, then three
-  // counter-clockwise vertices (seen from outside).
+  // counter-clockwise vertices (seen from outside). Where two holes meet only at a corner, four walls
+  // would share one vertical edge and the mesh would not be manifold, so a PINCH-wide square of plate
+  // is kept at that corner: the holes stay apart and the plate stays one piece.
   function buildPlateMesh(centers, cutout, margin, thickness, extra) {
-    const g = plateCells(centers, cutout, margin, extra);
+    let g = plateCells(centers, cutout, margin, extra);
     if (!g) return null;
+    const keep = [];
+    for (let pass = 0, found = true; found && pass < 4; pass++) {
+      found = false;
+      for (const [x, y] of pinchPoints(g)) { keep.push([x - PINCH / 2, y - PINCH / 2, x + PINCH / 2, y + PINCH / 2]); found = true; }
+      if (found) g = plateCells(centers, cutout, margin, extra, keep);
+    }
     const { X, Y, nx, ny, solid } = g, T = thickness, out = [];
     const isSolid = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && solid[j * nx + i] === 1;
     const tri = (n, a, b, c) => out.push(n[0], n[1], n[2], a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
@@ -647,6 +662,19 @@ var KPGeometry = (function () {
     }
     put(0, 'ENDSEC', 0, 'EOF');
     return lines.join('\r\n') + '\r\n';
+  }
+
+  // Grid corners where two solid cells and two open cells meet diagonally.
+  const PINCH = 0.01; // mm
+  function pinchPoints(g) {
+    const { X, Y, nx, ny, solid } = g, out = [];
+    for (let j = 1; j < ny; j++) {
+      for (let i = 1; i < nx; i++) {
+        const a = solid[(j - 1) * nx + i - 1], b = solid[(j - 1) * nx + i], c = solid[j * nx + i - 1], d = solid[j * nx + i];
+        if (a === d && b === c && a !== b) out.push([X[i], Y[j]]);
+      }
+    }
+    return out;
   }
 
   // Binary STL (little endian). The header must not start with "solid" or some readers assume ASCII.
