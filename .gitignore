@@ -6,6 +6,7 @@ lib/
 pyvenv.cfg
 \#auto_saved_files\#
 fp-info-cache
+*_pro.lck
 *_pcb.lck
 *_sch.lck
 **/board-backups
