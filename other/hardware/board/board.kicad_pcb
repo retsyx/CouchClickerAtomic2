@@ -398,6 +398,17 @@
 			(uuid "82e1a4de-fd70-4b0c-892f-ff4695237261")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "F.Cu")
@@ -1052,6 +1063,17 @@
 			(uuid "6a3e6f55-92fa-4e66-a596-2ea4ccf2dbb5")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
 		(layer "F.Cu")
@@ -1533,6 +1555,17 @@
 			(uuid "f8a57ef6-ccba-434a-b141-ebf60f802b88")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -2098,6 +2131,17 @@
 			(uuid "9c8c4a0b-42f3-44dc-900b-754fdcfc8d7f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -4454,6 +4498,17 @@
 			(uuid "ab81bae4-381f-4765-abb8-3df25d52113f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:SW_Kailh_Choc_V2"
 		(layer "F.Cu")
@@ -4727,6 +4782,17 @@
 			(uuid "e709a6e4-4c5a-4293-8bb6-6b674d18a982")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:SW_Kailh_Choc_V2"
 		(layer "F.Cu")
@@ -5000,6 +5066,17 @@
 			(uuid "4d642825-53d9-4056-8808-a5b40bca4048")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -6322,6 +6399,17 @@
 			(uuid "7c1c1bf4-8cc3-475f-8e09-46d567e12ae0")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -6887,6 +6975,17 @@
 			(uuid "32841e34-53e5-4cc1-ba1b-3e80ad8096cc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7417,6 +7516,17 @@
 			(uuid "d54391ce-c8cc-423b-8bfc-fee19bdedce8")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -8152,6 +8262,17 @@
 			(uuid "ec430bec-3e88-46a6-a2cb-bd36c6b964cd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_DFN_QFN:DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm"
 		(layer "F.Cu")
@@ -8791,6 +8912,17 @@
 			(uuid "76ab877a-7fa6-4fee-a8c8-b551917b5b4d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -10847,6 +10979,17 @@
 			(uuid "2ea6b425-e280-45a2-bbe6-e039e6dd23fe")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:SW_Kailh_Choc_V2"
 		(layer "F.Cu")
@@ -11120,6 +11263,17 @@
 			(uuid "ba6755f0-2f44-4a01-aa14-cc29dd4cb7e6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_SO:MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm"
 		(layer "F.Cu")
@@ -11947,6 +12101,17 @@
 			(uuid "ded90b9a-d1b3-4deb-b3b1-4530918a8518")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -12366,6 +12531,17 @@
 			(uuid "9624e3e9-8314-4ff4-a867-f75ac5fe715e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/SW_Kailh_Choc_V2.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -15004,6 +15180,17 @@
 			(uuid "79f65d90-f4af-47ea-a899-8885640b0f2a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/GCT_FFC2B28-12-G.step"
+			(offset
+				(xyz 0 11.3 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -15832,6 +16019,17 @@
 			(uuid "1670bffb-1843-4c4a-83bb-3c66734b44af")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/GCT_FFC2B28-12-G.step"
+			(offset
+				(xyz 0 11.3 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -17306,6 +17504,17 @@
 			(uuid "aa1a0c84-5f1a-471f-afd8-849a0c44db4a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/GCT_FFC2B28-12-G.step"
+			(offset
+				(xyz 0 11.3 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -19426,6 +19635,17 @@
 			(uuid "c9698394-10e1-4211-b7be-7af5c90dff41")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/GCT_FFC2B28-12-G.step"
+			(offset
+				(xyz 0 11.3 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")

@@ -475,4 +475,15 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/Board.3dshapes/GCT_FFC2B28-12-G.step"
+		(offset
+			(xyz 0 11.3 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
