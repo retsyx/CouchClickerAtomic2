@@ -5049,7 +5049,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "ROW2")
+			(net "COL1")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "a97f0fd8-6e5b-4597-a790-a5547291e92d")
@@ -6958,7 +6958,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "ROW2")
+			(net "COL2")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "f339be94-5f80-4614-b418-b83f21c42072")
@@ -12514,7 +12514,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "ROW2")
+			(net "COL3")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "e265d557-16b9-4eb2-b67a-9d638f141038")
@@ -15088,6 +15088,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "57c4f8fe-26fd-4421-84a6-be0478497ba9")
 		)
 		(pad "2" smd rect
@@ -15095,6 +15097,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "RST")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "3e260b38-ccdd-4e5c-afb7-155e30c2d9da")
 		)
 		(pad "3" smd rect
@@ -15102,6 +15106,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "MOSI")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "d0d6eab9-ac7b-47e2-a30d-68d7d2140f6c")
 		)
 		(pad "4" smd rect
@@ -15109,6 +15115,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "1af7fe62-98e7-44ef-bd36-c85351c3f2ca")
 		)
 		(pad "5" smd rect
@@ -15116,6 +15124,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS3")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "75135925-a681-4576-81da-9e8399addd29")
 		)
 		(pad "6" smd rect
@@ -15123,6 +15133,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "DC")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "27d4e994-ae9a-4604-b0be-6f0f0d959c73")
 		)
 		(pad "7" smd rect
@@ -15130,6 +15142,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VSCREEN")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
 			(uuid "84192640-4e3a-4f2a-8f37-4d785b9795cf")
 		)
 		(pad "8" smd rect
@@ -15137,6 +15151,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VBAT")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
 			(uuid "21651dc4-ba73-439f-a1e3-ffef69468929")
 		)
 		(pad "9" smd rect
@@ -15144,6 +15160,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J4-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "655bef61-d778-41d1-8cc6-7bf78807c94e")
 		)
 		(pad "10" smd rect
@@ -15151,6 +15169,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J4-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "67eff07b-e665-4b97-a32c-10881a079140")
 		)
 		(pad "11" smd rect
@@ -15158,6 +15178,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SK_LEDK3")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
 			(uuid "d8007cbb-c2b3-431a-b9b1-96ea088ac7da")
 		)
 		(pad "12" smd rect
@@ -15165,6 +15187,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
 			(uuid "9de001d3-8eb7-4dbf-804f-23796980149f")
 		)
 		(pad "MP" smd rect
@@ -15927,6 +15951,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "0770ad55-568d-4b67-af07-949b3db1de70")
 		)
 		(pad "2" smd rect
@@ -15934,6 +15960,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "RST")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "28d7babe-e56b-4503-be43-d452175f917e")
 		)
 		(pad "3" smd rect
@@ -15941,6 +15969,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "MOSI")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "2bfd480b-f164-4534-9af3-d36aca18d6c2")
 		)
 		(pad "4" smd rect
@@ -15948,6 +15978,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "12c08362-dbf5-42ae-816f-cc65fc798c71")
 		)
 		(pad "5" smd rect
@@ -15955,6 +15987,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS1")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "1c1635ee-284f-4d33-8f7b-b043c6ea7004")
 		)
 		(pad "6" smd rect
@@ -15962,6 +15996,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "DC")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "7ef3f50d-3089-42c7-b799-c6338a844182")
 		)
 		(pad "7" smd rect
@@ -15969,6 +16005,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VSCREEN")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
 			(uuid "bf17f3b9-2912-44b1-832c-52ffe7299341")
 		)
 		(pad "8" smd rect
@@ -15976,6 +16014,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VBAT")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
 			(uuid "94563564-fc3d-43aa-b690-4a5c38edfd21")
 		)
 		(pad "9" smd rect
@@ -15983,6 +16023,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J3-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "37ef8d26-5515-4a17-bd9e-482e43e31971")
 		)
 		(pad "10" smd rect
@@ -15990,6 +16032,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J3-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "873d890a-691f-4e96-be44-e4db1d752719")
 		)
 		(pad "11" smd rect
@@ -15997,6 +16041,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SK_LEDK1")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
 			(uuid "488fea26-b804-4827-8f0d-ab5facd0180b")
 		)
 		(pad "12" smd rect
@@ -16004,6 +16050,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
 			(uuid "c19fc36d-56d3-4884-823a-f432677b8630")
 		)
 		(pad "MP" smd rect
@@ -17412,6 +17460,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "46863c97-d02b-4d74-8671-76d868d1fb39")
 		)
 		(pad "2" smd rect
@@ -17419,6 +17469,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "RST")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "8fd302f9-3762-4d35-a95b-dbd8e4d7b356")
 		)
 		(pad "3" smd rect
@@ -17426,6 +17478,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "MOSI")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "41d1b588-20b3-4cd7-94cb-2a23230e2d2b")
 		)
 		(pad "4" smd rect
@@ -17433,6 +17487,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "bdc7c36f-4b43-4eb2-9e5a-39c731c32c46")
 		)
 		(pad "5" smd rect
@@ -17440,6 +17496,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS2")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "848b5ef9-fb62-4e02-aaf5-771d7992c809")
 		)
 		(pad "6" smd rect
@@ -17447,6 +17505,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "DC")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "33a173ff-d7fb-4036-a7b2-6d9cc1890b54")
 		)
 		(pad "7" smd rect
@@ -17454,6 +17514,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VSCREEN")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
 			(uuid "416cb0ea-2967-471c-beaa-cb984a6e43bf")
 		)
 		(pad "8" smd rect
@@ -17461,6 +17523,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VBAT")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
 			(uuid "9d73129d-b90d-48f1-9ab5-85ea0212dba0")
 		)
 		(pad "9" smd rect
@@ -17468,6 +17532,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J2-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "ad98587c-fe9d-411a-b469-a08ba7f0ff2f")
 		)
 		(pad "10" smd rect
@@ -17475,6 +17541,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J2-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "0d0b9e91-1b08-4b19-bd9e-5039e6dc5634")
 		)
 		(pad "11" smd rect
@@ -17482,6 +17550,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SK_LEDK2")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
 			(uuid "9fd9f91d-dfca-46dd-986a-063d8f63e72a")
 		)
 		(pad "12" smd rect
@@ -17489,6 +17559,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
 			(uuid "795a3b8f-66f8-453b-a48b-bc575fba82b3")
 		)
 		(pad "MP" smd rect
@@ -19543,6 +19615,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "8a7f9077-531b-4531-90cc-21a013249b7f")
 		)
 		(pad "2" smd rect
@@ -19550,6 +19624,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "RST")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "58ab3658-aa34-4bd1-85c6-c8efd9850cb5")
 		)
 		(pad "3" smd rect
@@ -19557,6 +19633,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "MOSI")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "5e4df229-b3f4-4d36-98e6-7196ca480997")
 		)
 		(pad "4" smd rect
@@ -19564,6 +19642,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "8480d818-eb3d-4789-a391-3a417cd8799a")
 		)
 		(pad "5" smd rect
@@ -19571,6 +19651,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS0")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "7a0790fa-8132-4a09-8f19-bee91608b413")
 		)
 		(pad "6" smd rect
@@ -19578,6 +19660,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "DC")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "1a8358b7-32b5-403c-97fc-0f50b0b69c4f")
 		)
 		(pad "7" smd rect
@@ -19585,6 +19669,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VSCREEN")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
 			(uuid "e42a7a57-97a5-4c47-b78a-1391f74c8840")
 		)
 		(pad "8" smd rect
@@ -19592,6 +19678,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "VBAT")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
 			(uuid "f89e6a49-9a1e-44ec-b14b-8156f200f263")
 		)
 		(pad "9" smd rect
@@ -19599,6 +19687,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J1-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "d7aec5f1-3e70-404a-9e98-0bfcb5db5fc6")
 		)
 		(pad "10" smd rect
@@ -19606,6 +19696,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(J1-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "3268e7d3-2da9-4a84-b352-8804fe683742")
 		)
 		(pad "11" smd rect
@@ -19613,6 +19705,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SK_LEDK0")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
 			(uuid "e5581a36-e4c0-44ce-b906-53a4a27df605")
 		)
 		(pad "12" smd rect
@@ -19620,6 +19714,8 @@
 			(size 0.3 0.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
 			(uuid "e6f15c94-2f9d-47da-8416-34bde0254ff5")
 		)
 		(pad "MP" smd rect
