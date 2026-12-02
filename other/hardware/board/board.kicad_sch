@@ -5944,7 +5944,7 @@
 			)
 		)
 	)
-	(global_label "CS3"
+	(global_label "CS0"
 		(shape input)
 		(at 210.82 116.84 180)
 		(fields_autoplaced yes)
@@ -6061,6 +6061,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "CSA"
+		(shape input)
+		(at 210.82 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2a495047-e863-4bff-94a5-3cfb5ef97596")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.2667 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -6520,6 +6544,54 @@
 			)
 		)
 	)
+	(global_label "ACC_INT1"
+		(shape input)
+		(at 210.82 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "88abc645-a8a5-469f-beb4-995dce92f5c4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 199.1262 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "MISO"
+		(shape input)
+		(at 251.46 93.98 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "90ad6b68-6e66-4f2a-9793-673f616a2a3e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 259.0414 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "VBUS"
 		(shape input)
 		(at 246.38 29.21 90)
@@ -6664,7 +6736,7 @@
 			)
 		)
 	)
-	(global_label "CS0"
+	(global_label "CS3"
 		(shape input)
 		(at 210.82 124.46 180)
 		(fields_autoplaced yes)
@@ -6808,7 +6880,7 @@
 			)
 		)
 	)
-	(global_label "CS1"
+	(global_label "CS2"
 		(shape input)
 		(at 210.82 121.92 180)
 		(fields_autoplaced yes)
@@ -6904,7 +6976,7 @@
 			)
 		)
 	)
-	(global_label "CS2"
+	(global_label "CS1"
 		(shape input)
 		(at 210.82 119.38 180)
 		(fields_autoplaced yes)
@@ -6986,7 +7058,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 210.82 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -7766,7 +7838,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm"
+		(property "Footprint" "LED_SMD:LED_01005_0402Metric"
 			(at 58.42 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -8037,7 +8109,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 143.51 159.258 90)
 			(hide yes)
 			(show_name no)
@@ -8275,7 +8347,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 67.31 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -9072,7 +9144,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 60.198 148.59 90)
 			(hide yes)
 			(show_name no)
@@ -10032,7 +10104,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 143.51 156.718 90)
 			(hide yes)
 			(show_name no)
@@ -10190,7 +10262,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 267.97 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10341,7 +10413,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "4.7uF"
 			(at 248.92 36.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10352,7 +10424,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 246.38 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -11627,7 +11699,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 219.71 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -11810,7 +11882,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm"
+		(property "Footprint" "Inductor_SMD:L_01005_0402Metric"
 			(at 236.22 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -12646,7 +12718,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 143.51 170.688 90)
 			(hide yes)
 			(show_name no)
@@ -12725,7 +12797,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 157.48 165.608 90)
 			(hide yes)
 			(show_name no)
@@ -12806,7 +12878,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 267.97 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -12885,7 +12957,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
 			(at 27.178 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -13323,7 +13395,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
 			(at 264.16 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -13506,7 +13578,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_01005_0402Metric"
 			(at 49.53 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -13630,6 +13702,52 @@
 				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
 					(reference "SW16")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 133.35 85.09)
+		(size 24.13 21.59)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9b8e24a4-c78c-499f-9260-1705e0789eb1")
+		(property "Sheetname" "board 2"
+			(at 133.35 84.3784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "board2.kicad_sch"
+			(at 133.35 107.2646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
+					(page "2")
 				)
 			)
 		)
