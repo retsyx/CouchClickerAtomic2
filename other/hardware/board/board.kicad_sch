@@ -8198,8 +8198,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
-		(at 171.45 41.91 0)
-		(mirror y)
+		(at 171.45 44.45 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9999,8 +9998,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
-		(at 135.89 41.91 0)
-		(mirror y)
+		(at 135.89 44.45 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10793,8 +10791,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
-		(at 171.45 85.09 0)
-		(mirror y)
+		(at 171.45 87.63 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13195,8 +13192,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
-		(at 135.89 83.82 0)
-		(mirror y)
+		(at 135.89 86.36 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
