@@ -9748,7 +9748,7 @@
 				)
 			)
 		)
-		(property "Value" "SW_Off"
+		(property "Value" "SW_Power"
 			(at 68.58 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
