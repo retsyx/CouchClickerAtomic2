@@ -6587,7 +6587,7 @@
 	)
 	(global_label "ROW0"
 		(shape input)
-		(at 219.71 120.65 180)
+		(at 219.71 153.67 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6597,7 +6597,7 @@
 		)
 		(uuid "3de34945-3c5e-46e3-acb7-b17d67d565ad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 211.4634 120.65 0)
+			(at 211.4634 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6779,17 +6779,17 @@
 	)
 	(global_label "ROW3"
 		(shape input)
-		(at 219.71 128.27 180)
+		(at 260.35 146.05 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "57d8425f-3a7b-4e7d-9559-cdfe990c6345")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 211.4634 128.27 0)
+			(at 268.5966 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6797,7 +6797,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -7235,17 +7235,17 @@
 	)
 	(global_label "ROW2"
 		(shape input)
-		(at 219.71 125.73 180)
+		(at 260.35 85.09 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "9942dea4-3b5b-4065-8567-b46e65c71434")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 211.4634 125.73 0)
+			(at 268.5966 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7253,7 +7253,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -7499,17 +7499,17 @@
 	)
 	(global_label "COL0"
 		(shape input)
-		(at 219.71 90.17 180)
+		(at 260.35 87.63 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "c2a8ff39-d8bd-4e76-bc74-cdab615e44bb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 211.8867 90.17 0)
+			(at 268.1733 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7517,7 +7517,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -7667,17 +7667,17 @@
 	)
 	(global_label "ROW1"
 		(shape input)
-		(at 219.71 123.19 180)
+		(at 260.35 115.57 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "e448b7d2-b8fa-40c7-8652-d8a2edc4308c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 211.4634 123.19 0)
+			(at 268.5966 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7685,7 +7685,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -8067,7 +8067,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 111.76 82.55 90)
+		(at 73.66 100.33 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8077,7 +8077,7 @@
 		(dnp no)
 		(uuid "0d60b68d-ed6c-49f2-88d2-c0c4710a1c05")
 		(property "Reference" "D12"
-			(at 102.87 82.55 0)
+			(at 64.77 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8087,7 +8087,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 107.95 82.55 0)
+			(at 69.85 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8097,7 +8097,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 116.205 82.55 0)
+			(at 78.105 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8108,7 +8108,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 111.76 82.55 0)
+			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8119,7 +8119,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 111.76 82.55 0)
+			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8130,7 +8130,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 111.76 82.55 0)
+			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8141,7 +8141,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 111.76 82.55 0)
+			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8355,7 +8355,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 106.68 60.96 0)
+		(at 81.28 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8366,7 +8366,7 @@
 		(fields_autoplaced yes)
 		(uuid "1ad4ec32-456a-45b8-a216-6efdabfa92d4")
 		(property "Reference" "SW8"
-			(at 106.68 53.34 0)
+			(at 81.28 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8376,7 +8376,7 @@
 			)
 		)
 		(property "Value" "SW_Right"
-			(at 106.68 55.88 0)
+			(at 81.28 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8386,7 +8386,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 106.68 55.88 0)
+			(at 81.28 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8397,7 +8397,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 55.88 0)
+			(at 81.28 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8408,7 +8408,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 106.68 60.96 0)
+			(at 81.28 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8889,7 +8889,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 73.66 64.77 90)
+		(at 111.76 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8899,7 +8899,7 @@
 		(dnp no)
 		(uuid "29f19a1f-7696-484e-a0f4-791b34616928")
 		(property "Reference" "D5"
-			(at 64.77 64.77 0)
+			(at 102.87 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8909,7 +8909,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 69.85 64.77 0)
+			(at 107.95 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8919,7 +8919,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 78.105 64.77 0)
+			(at 116.205 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8930,7 +8930,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 73.66 64.77 0)
+			(at 111.76 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8941,7 +8941,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 73.66 64.77 0)
+			(at 111.76 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8952,7 +8952,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 73.66 64.77 0)
+			(at 111.76 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8963,7 +8963,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 73.66 64.77 0)
+			(at 111.76 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9387,7 +9387,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 86.36 64.77 90)
+		(at 99.06 82.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9397,7 +9397,7 @@
 		(dnp no)
 		(uuid "3ba8f017-4d2c-4fd7-b15b-b09d435180ab")
 		(property "Reference" "D6"
-			(at 77.47 64.77 0)
+			(at 90.17 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9407,7 +9407,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 82.55 64.77 0)
+			(at 95.25 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9417,7 +9417,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 90.805 64.77 0)
+			(at 103.505 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9428,7 +9428,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 86.36 64.77 0)
+			(at 99.06 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9439,7 +9439,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 86.36 64.77 0)
+			(at 99.06 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9450,7 +9450,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 86.36 64.77 0)
+			(at 99.06 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9461,7 +9461,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 86.36 64.77 0)
+			(at 99.06 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9567,7 +9567,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 93.98 78.74 0)
+		(at 93.98 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9578,7 +9578,7 @@
 		(fields_autoplaced yes)
 		(uuid "3ee25b10-f388-44d6-bd4d-73b237ea2fbd")
 		(property "Reference" "SW11"
-			(at 93.98 71.12 0)
+			(at 93.98 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9588,7 +9588,7 @@
 			)
 		)
 		(property "Value" "SW_Mute"
-			(at 93.98 73.66 0)
+			(at 93.98 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9598,7 +9598,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 93.98 73.66 0)
+			(at 93.98 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9609,7 +9609,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 73.66 0)
+			(at 93.98 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9620,7 +9620,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 93.98 78.74 0)
+			(at 93.98 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10156,7 +10156,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 111.76 46.99 90)
+		(at 86.36 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10166,7 +10166,7 @@
 		(dnp no)
 		(uuid "487bc4eb-06e2-4f28-9492-2a8cd0c71ce5")
 		(property "Reference" "D4"
-			(at 102.87 46.99 0)
+			(at 77.47 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10176,7 +10176,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 107.95 46.99 0)
+			(at 82.55 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10186,7 +10186,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 116.205 46.99 0)
+			(at 90.805 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10197,7 +10197,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 111.76 46.99 0)
+			(at 86.36 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10208,7 +10208,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 111.76 46.99 0)
+			(at 86.36 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10219,7 +10219,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 111.76 46.99 0)
+			(at 86.36 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10230,7 +10230,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 111.76 46.99 0)
+			(at 86.36 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10660,7 +10660,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 111.76 100.33 90)
+		(at 86.36 100.33 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10670,7 +10670,7 @@
 		(dnp no)
 		(uuid "5f00bfb5-c08a-44ec-9a1e-e178da02254d")
 		(property "Reference" "D16"
-			(at 102.87 100.33 0)
+			(at 77.47 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10680,7 +10680,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 107.95 100.33 0)
+			(at 82.55 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10690,7 +10690,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 116.205 100.33 0)
+			(at 90.805 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10701,7 +10701,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 111.76 100.33 0)
+			(at 86.36 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10712,7 +10712,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 111.76 100.33 0)
+			(at 86.36 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10723,7 +10723,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 111.76 100.33 0)
+			(at 86.36 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10734,7 +10734,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 111.76 100.33 0)
+			(at 86.36 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10870,7 +10870,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 81.28 60.96 0)
+		(at 93.98 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10881,7 +10881,7 @@
 		(fields_autoplaced yes)
 		(uuid "6a5f034e-18b0-4ba1-b2a9-ef57ec6dbdf3")
 		(property "Reference" "SW6"
-			(at 81.28 53.34 0)
+			(at 93.98 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10891,7 +10891,7 @@
 			)
 		)
 		(property "Value" "SW_Left"
-			(at 81.28 55.88 0)
+			(at 93.98 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10901,7 +10901,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 81.28 55.88 0)
+			(at 93.98 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10912,7 +10912,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 55.88 0)
+			(at 93.98 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10923,7 +10923,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 81.28 60.96 0)
+			(at 93.98 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10950,7 +10950,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 111.76 64.77 90)
+		(at 86.36 82.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10960,7 +10960,7 @@
 		(dnp no)
 		(uuid "6ac2de6a-128d-4aa0-853e-d7762c00dca1")
 		(property "Reference" "D8"
-			(at 102.87 64.77 0)
+			(at 77.47 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10970,7 +10970,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 107.95 64.77 0)
+			(at 82.55 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10980,7 +10980,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 116.205 64.77 0)
+			(at 90.805 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10991,7 +10991,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 111.76 64.77 0)
+			(at 86.36 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11002,7 +11002,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 111.76 64.77 0)
+			(at 86.36 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11013,7 +11013,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 111.76 64.77 0)
+			(at 86.36 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11024,7 +11024,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 111.76 64.77 0)
+			(at 86.36 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11175,7 +11175,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 93.98 60.96 0)
+		(at 106.68 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11186,7 +11186,7 @@
 		(fields_autoplaced yes)
 		(uuid "6ce6a902-e3f7-435c-af07-4e3551fcc165")
 		(property "Reference" "SW7"
-			(at 93.98 53.34 0)
+			(at 106.68 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11196,7 +11196,7 @@
 			)
 		)
 		(property "Value" "SW_Up"
-			(at 93.98 55.88 0)
+			(at 106.68 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11206,7 +11206,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 93.98 55.88 0)
+			(at 106.68 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11217,7 +11217,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 55.88 0)
+			(at 106.68 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11228,7 +11228,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 93.98 60.96 0)
+			(at 106.68 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11413,7 +11413,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 106.68 43.18 0)
+		(at 81.28 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11424,7 +11424,7 @@
 		(fields_autoplaced yes)
 		(uuid "76b7d25d-4301-409f-a643-96121ddd3bf4")
 		(property "Reference" "SW4"
-			(at 106.68 35.56 0)
+			(at 81.28 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11434,7 +11434,7 @@
 			)
 		)
 		(property "Value" "SW_F3"
-			(at 106.68 38.1 0)
+			(at 81.28 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11444,7 +11444,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 106.68 38.1 0)
+			(at 81.28 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11455,7 +11455,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 38.1 0)
+			(at 81.28 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11466,7 +11466,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 106.68 43.18 0)
+			(at 81.28 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11887,7 +11887,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 106.68 78.74 0)
+		(at 68.58 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11898,7 +11898,7 @@
 		(fields_autoplaced yes)
 		(uuid "7d4af3d0-7c56-4909-b744-40b016e9c0ce")
 		(property "Reference" "SW12"
-			(at 106.68 71.12 0)
+			(at 68.58 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11908,7 +11908,7 @@
 			)
 		)
 		(property "Value" "SW_Vol-"
-			(at 106.68 73.66 0)
+			(at 68.58 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11918,7 +11918,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 106.68 73.66 0)
+			(at 68.58 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11929,7 +11929,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 73.66 0)
+			(at 68.58 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11940,7 +11940,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 106.68 78.74 0)
+			(at 68.58 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12386,7 +12386,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 68.58 78.74 0)
+		(at 106.68 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12397,7 +12397,7 @@
 		(fields_autoplaced yes)
 		(uuid "859388ca-7cfc-4353-9ba4-4b6c11ff3836")
 		(property "Reference" "SW9"
-			(at 68.58 71.12 0)
+			(at 106.68 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12407,7 +12407,7 @@
 			)
 		)
 		(property "Value" "SW_Home"
-			(at 68.58 73.66 0)
+			(at 106.68 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12417,7 +12417,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 68.58 73.66 0)
+			(at 106.68 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12428,7 +12428,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 73.66 0)
+			(at 106.68 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12439,7 +12439,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 68.58 78.74 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12622,7 +12622,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 86.36 82.55 90)
+		(at 111.76 46.99 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12632,7 +12632,7 @@
 		(dnp no)
 		(uuid "897f9f6e-f45c-4f9b-803b-1fa578b5c2c6")
 		(property "Reference" "D10"
-			(at 77.47 82.55 0)
+			(at 102.87 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12642,7 +12642,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 82.55 82.55 0)
+			(at 107.95 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12652,7 +12652,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 90.805 82.55 0)
+			(at 116.205 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12663,7 +12663,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 86.36 82.55 0)
+			(at 111.76 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12674,7 +12674,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 86.36 82.55 0)
+			(at 111.76 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12685,7 +12685,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 86.36 82.55 0)
+			(at 111.76 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12696,7 +12696,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 86.36 82.55 0)
+			(at 111.76 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12723,7 +12723,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 99.06 100.33 90)
+		(at 73.66 82.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12733,7 +12733,7 @@
 		(dnp no)
 		(uuid "8f70fbd5-93e2-428b-a31d-a9ead9230e9d")
 		(property "Reference" "D15"
-			(at 90.17 100.33 0)
+			(at 64.77 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12743,7 +12743,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 95.25 100.33 0)
+			(at 69.85 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12753,7 +12753,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 103.505 100.33 0)
+			(at 78.105 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12764,7 +12764,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 99.06 100.33 0)
+			(at 73.66 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12775,7 +12775,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 99.06 100.33 0)
+			(at 73.66 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12786,7 +12786,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 99.06 100.33 0)
+			(at 73.66 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12797,7 +12797,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 99.06 100.33 0)
+			(at 73.66 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12901,7 +12901,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 99.06 64.77 90)
+		(at 111.76 82.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12911,7 +12911,7 @@
 		(dnp no)
 		(uuid "9402c58a-77ae-477c-a69b-a642db8904f5")
 		(property "Reference" "D7"
-			(at 90.17 64.77 0)
+			(at 102.87 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12921,7 +12921,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 95.25 64.77 0)
+			(at 107.95 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12931,7 +12931,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 103.505 64.77 0)
+			(at 116.205 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12942,7 +12942,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 99.06 64.77 0)
+			(at 111.76 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12953,7 +12953,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 99.06 64.77 0)
+			(at 111.76 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12964,7 +12964,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 99.06 64.77 0)
+			(at 111.76 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12975,7 +12975,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 99.06 64.77 0)
+			(at 111.76 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13271,7 +13271,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 68.58 60.96 0)
+		(at 106.68 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13282,7 +13282,7 @@
 		(fields_autoplaced yes)
 		(uuid "a37d62aa-d4fd-496c-b7f2-b7c11dff4d1d")
 		(property "Reference" "SW5"
-			(at 68.58 53.34 0)
+			(at 106.68 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13292,7 +13292,7 @@
 			)
 		)
 		(property "Value" "SW_Select"
-			(at 68.58 55.88 0)
+			(at 106.68 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13302,7 +13302,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 68.58 55.88 0)
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13313,7 +13313,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 55.88 0)
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13324,7 +13324,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 68.58 60.96 0)
+			(at 106.68 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13429,7 +13429,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 93.98 96.52 0)
+		(at 68.58 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13440,7 +13440,7 @@
 		(fields_autoplaced yes)
 		(uuid "a7cef660-877e-4e7e-aeaf-856c23d5a029")
 		(property "Reference" "SW15"
-			(at 93.98 88.9 0)
+			(at 68.58 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13449,8 +13449,8 @@
 				)
 			)
 		)
-		(property "Value" "SW_F2"
-			(at 93.98 91.44 0)
+		(property "Value" "SW_Down"
+			(at 68.58 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13460,7 +13460,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 93.98 91.44 0)
+			(at 68.58 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13471,7 +13471,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 91.44 0)
+			(at 68.58 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13482,7 +13482,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 93.98 96.52 0)
+			(at 68.58 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13930,7 +13930,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 86.36 100.33 90)
+		(at 99.06 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13940,7 +13940,7 @@
 		(dnp no)
 		(uuid "b78cf466-f023-4589-9169-3d222f468dfc")
 		(property "Reference" "D14"
-			(at 77.47 100.33 0)
+			(at 90.17 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13950,7 +13950,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 82.55 100.33 0)
+			(at 95.25 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13960,7 +13960,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 90.805 100.33 0)
+			(at 103.505 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13971,7 +13971,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 86.36 100.33 0)
+			(at 99.06 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13982,7 +13982,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 86.36 100.33 0)
+			(at 99.06 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13993,7 +13993,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 86.36 100.33 0)
+			(at 99.06 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14004,7 +14004,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 86.36 100.33 0)
+			(at 99.06 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14266,7 +14266,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 81.28 78.74 0)
+		(at 106.68 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14277,7 +14277,7 @@
 		(fields_autoplaced yes)
 		(uuid "c5ce7755-d6b4-403e-b545-d813a9a5bf3b")
 		(property "Reference" "SW10"
-			(at 81.28 71.12 0)
+			(at 106.68 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14287,7 +14287,7 @@
 			)
 		)
 		(property "Value" "SW_Back"
-			(at 81.28 73.66 0)
+			(at 106.68 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14297,7 +14297,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 81.28 73.66 0)
+			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14308,7 +14308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 73.66 0)
+			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14319,7 +14319,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 81.28 78.74 0)
+			(at 106.68 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14346,7 +14346,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 73.66 100.33 90)
+		(at 73.66 64.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14356,7 +14356,7 @@
 		(dnp no)
 		(uuid "c6183ef7-5595-4c24-b2e1-5d316225064a")
 		(property "Reference" "D13"
-			(at 64.77 100.33 0)
+			(at 64.77 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14366,7 +14366,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 69.85 100.33 0)
+			(at 69.85 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14376,7 +14376,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 78.105 100.33 0)
+			(at 78.105 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14387,7 +14387,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 73.66 100.33 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14398,7 +14398,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 73.66 100.33 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14409,7 +14409,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 73.66 100.33 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14420,7 +14420,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 73.66 100.33 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14605,7 +14605,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 68.58 96.52 0)
+		(at 68.58 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14616,7 +14616,7 @@
 		(fields_autoplaced yes)
 		(uuid "cd1a22aa-9a5a-4ea4-95ad-d0f480fa7137")
 		(property "Reference" "SW13"
-			(at 68.58 88.9 0)
+			(at 68.58 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14625,8 +14625,8 @@
 				)
 			)
 		)
-		(property "Value" "SW_Off"
-			(at 68.58 91.44 0)
+		(property "Value" "SW_*"
+			(at 68.58 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14636,7 +14636,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 68.58 91.44 0)
+			(at 68.58 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14647,7 +14647,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 91.44 0)
+			(at 68.58 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14658,7 +14658,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 68.58 96.52 0)
+			(at 68.58 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14766,7 +14766,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 81.28 96.52 0)
+		(at 93.98 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14776,7 +14776,7 @@
 		(dnp no)
 		(uuid "cff1fd5e-0795-47e7-9aa6-6c0ef641d050")
 		(property "Reference" "SW14"
-			(at 81.28 88.9 0)
+			(at 93.98 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14785,8 +14785,8 @@
 				)
 			)
 		)
-		(property "Value" "SW_F1"
-			(at 81.28 91.44 0)
+		(property "Value" "SW_F4"
+			(at 93.98 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14796,7 +14796,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 81.28 91.44 0)
+			(at 93.98 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14807,7 +14807,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 91.44 0)
+			(at 93.98 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14818,7 +14818,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 81.28 96.52 0)
+			(at 93.98 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15243,7 +15243,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 99.06 82.55 90)
+		(at 99.06 100.33 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15253,7 +15253,7 @@
 		(dnp no)
 		(uuid "d8c8e998-b6e9-488a-b29f-327d92632789")
 		(property "Reference" "D11"
-			(at 90.17 82.55 0)
+			(at 90.17 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15263,7 +15263,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 95.25 82.55 0)
+			(at 95.25 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15273,7 +15273,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 103.505 82.55 0)
+			(at 103.505 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15284,7 +15284,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 99.06 82.55 0)
+			(at 99.06 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15295,7 +15295,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 99.06 82.55 0)
+			(at 99.06 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15306,7 +15306,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 99.06 82.55 0)
+			(at 99.06 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15317,7 +15317,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 99.06 82.55 0)
+			(at 99.06 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15580,7 +15580,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148W")
-		(at 73.66 82.55 90)
+		(at 111.76 100.33 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15590,7 +15590,7 @@
 		(dnp no)
 		(uuid "dfd9502b-922f-448f-b2d4-7a77238eb703")
 		(property "Reference" "D9"
-			(at 64.77 82.55 0)
+			(at 102.87 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15600,7 +15600,7 @@
 			)
 		)
 		(property "Value" "1N4148W"
-			(at 69.85 82.55 0)
+			(at 107.95 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15610,7 +15610,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 78.105 82.55 0)
+			(at 116.205 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15621,7 +15621,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
-			(at 73.66 82.55 0)
+			(at 111.76 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15632,7 +15632,7 @@
 			)
 		)
 		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
-			(at 73.66 82.55 0)
+			(at 111.76 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15643,7 +15643,7 @@
 			)
 		)
 		(property "Sim.Device" "D"
-			(at 73.66 82.55 0)
+			(at 111.76 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15654,7 +15654,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 73.66 82.55 0)
+			(at 111.76 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16262,7 +16262,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 106.68 96.52 0)
+		(at 81.28 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16273,7 +16273,7 @@
 		(fields_autoplaced yes)
 		(uuid "febcde07-5228-411e-bf53-2fbb495106e7")
 		(property "Reference" "SW16"
-			(at 106.68 88.9 0)
+			(at 81.28 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16282,8 +16282,8 @@
 				)
 			)
 		)
-		(property "Value" "SW_F3"
-			(at 106.68 91.44 0)
+		(property "Value" "SW_Vol+"
+			(at 81.28 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16293,7 +16293,7 @@
 			)
 		)
 		(property "Footprint" "Board:SW_Kailh_Choc_V2"
-			(at 106.68 91.44 0)
+			(at 81.28 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16304,7 +16304,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 91.44 0)
+			(at 81.28 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16315,7 +16315,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 106.68 96.52 0)
+			(at 81.28 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
