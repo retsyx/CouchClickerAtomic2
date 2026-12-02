@@ -1217,7 +1217,7 @@ var KPGeometry = (function () {
       units: 'mm',
       frame: "Origin at the plate's top-left corner, seen from the keycap side; +x right, +y down (as in KiCad). x, y are centers; a key's is its switch center. In the STL export, x is the same and y = plate.height - y.",
       plate: { width: r4(b.x1 - b.x0), height: r4(b.y1 - b.y0), thickness: p.plateThickness, margin: p.plateMargin },
-      switch: { type: 'Cherry MX compatible', pitch: p.keySpacing, plateCutout: p.cutoutSize },
+      switch: { pitch: p.keySpacing, plateCutout: p.cutoutSize },
       matrix: { rows: rows.length, cols: Math.max(0, ...rows.map(r => r.length)) },
       keyFields: 'ref: suggested reference, row by row; label: as in the design; wU, hU: keycap size in u (1 u = switch.pitch); rotation: degrees; stabilizer: needed for keys 2 u or larger, along their long side; row, col: a suggested key matrix, by layout row and then left to right',
       keys,
