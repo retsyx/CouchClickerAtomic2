@@ -1,0 +1,259 @@
+(footprint "SW_Kailh_Choc_V2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kailh Choc V2 (PG1353, e.g. CPG135301D03 Blue) low-profile switch, PCB mount. Pins south of centre, LED window north. Holes per Kailh drawing KHA-PG1353-004EN.")
+	(tags "switch keyboard low_profile choc kailh PG1353")
+	(property "Reference" "REF**"
+		(at 0 -9 0)
+		(layer "F.SilkS")
+		(uuid "7db3ed3a-9433-4f25-a91f-92df1816f843")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Kailh_Choc_V2"
+		(at 0 9 0)
+		(layer "F.Fab")
+		(uuid "fd641672-5b96-4167-b0c9-4a706249b8ff")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.kailhswitch.com/"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f664dbb7-3025-48cf-b10c-495f75c22860")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Kailh Choc V2 (PG1353) low-profile key switch, PCB mount"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fa4d1c9e-f194-4307-986d-9a78cbf8a7c7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -7.5 -7.5)
+		(end 7.5 -7.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "10376c31-e643-443a-b731-6193ca870303")
+	)
+	(fp_line
+		(start 7.5 -7.5)
+		(end 7.5 7.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "36f22eba-56f9-400a-ba5b-101673194b87")
+	)
+	(fp_line
+		(start 7.5 7.5)
+		(end -7.5 7.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "75f83ddb-d9a1-49c0-b660-74d212b86a63")
+	)
+	(fp_line
+		(start -7.5 7.5)
+		(end -7.5 -7.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2f0294a6-57fa-418b-a372-592fca13e15a")
+	)
+	(fp_line
+		(start -6.975 -6.975)
+		(end 6.975 -6.975)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0e390398-710b-45a5-9917-ef9a85d1a92a")
+	)
+	(fp_line
+		(start 6.975 -6.975)
+		(end 6.975 6.975)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c45f6dd6-6778-48de-8443-0c648c19588f")
+	)
+	(fp_line
+		(start 6.975 6.975)
+		(end -6.975 6.975)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "51645d1c-96f3-445b-8a31-b4db3e014393")
+	)
+	(fp_line
+		(start -6.975 6.975)
+		(end -6.975 -6.975)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2cca200e-1018-40bf-82b1-b45d9333d406")
+	)
+	(fp_line
+		(start -7.6 -7.6)
+		(end 7.6 -7.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "02973832-dd8b-4b52-8c9f-67c5ad9c56fd")
+	)
+	(fp_line
+		(start 7.6 -7.6)
+		(end 7.6 7.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96a060b4-7239-4d10-9489-62a4992ed7ec")
+	)
+	(fp_line
+		(start 7.6 7.6)
+		(end -7.6 7.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "72ec5ab0-78cb-4dc7-b3dd-dc2cd45a3b11")
+	)
+	(fp_line
+		(start -7.6 7.6)
+		(end -7.6 -7.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "096c483b-ef29-4f11-9612-451d2318eb4f")
+	)
+	(fp_line
+		(start -7.75 -7.75)
+		(end 7.75 -7.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7ea46ac4-2022-486f-9279-e76ad71e363f")
+	)
+	(fp_line
+		(start 7.75 -7.75)
+		(end 7.75 7.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b89a5f45-2603-464f-a02d-0001ca1c8f65")
+	)
+	(fp_line
+		(start 7.75 7.75)
+		(end -7.75 7.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ae938d16-9a46-4b27-ac25-fb40b02e9ba6")
+	)
+	(fp_line
+		(start -7.75 7.75)
+		(end -7.75 -7.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "299f657f-8bb3-458e-a3aa-fb20669fc3c0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d07634c5-463e-4556-98a2-058f9cd678ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 5 5)
+		(drill 5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "cd4e9d37-87c5-4bd5-87eb-8191c372aa8f")
+	)
+	(pad "1" thru_hole circle
+		(at 0 5.9)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f254d329-5295-4f8a-b7df-91d3eb9b4693")
+	)
+	(pad "2" thru_hole circle
+		(at -5 3.8)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2246b0fc-ed1e-417a-bb18-be0f0f2786b6")
+	)
+	(pad "" thru_hole oval
+		(at 5 -5.15)
+		(size 2.6 2.1)
+		(drill oval 2 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "725f7ecc-45e6-4232-abf3-eed348893a5d")
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(embedded_fonts no)
+)
