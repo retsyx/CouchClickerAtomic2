@@ -21278,17 +21278,6 @@
 		(layer "Edge.Cuts")
 		(uuid "b64ea6e2-d1e6-49ac-a80a-8fad4351a9f5")
 	)
-	(gr_text "SW1"
-		(at 76 28.7 0)
-		(layer "F.SilkS")
-		(uuid "5d0d47ee-7f89-4837-8c80-fa923b8746dc")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "Couch Clicker Atomic 2\nv1"
 		(at 109.11875 57.688823 0)
 		(layer "F.SilkS")
