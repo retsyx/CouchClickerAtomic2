@@ -5381,6 +5381,12 @@
 		(uuid "29eba177-530b-4e1a-8f70-2b923e41fcc2")
 	)
 	(junction
+		(at 156.21 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "357d988e-90c8-474f-b745-9932601734af")
+	)
+	(junction
 		(at 76.2 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5573,6 +5579,12 @@
 		(uuid "da700f9a-d751-46b8-8a0b-5b2385772f71")
 	)
 	(junction
+		(at 156.21 165.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da878b0d-3d97-400c-ab59-de8e753d260d")
+	)
+	(junction
 		(at 86.36 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5613,8 +5625,40 @@
 		(uuid "096da254-30bf-44cc-84b0-5528fd8af873")
 	)
 	(no_connect
+		(at 219.71 143.51)
+		(uuid "1e11bb3c-03d4-4e96-a652-ae5bc1aab63d")
+	)
+	(no_connect
+		(at 260.35 148.59)
+		(uuid "2776dcc9-b0a8-41d4-8f39-9deb083cc854")
+	)
+	(no_connect
+		(at 219.71 151.13)
+		(uuid "2b2b1da5-6e41-453c-84e0-8159ae0e6157")
+	)
+	(no_connect
+		(at 260.35 128.27)
+		(uuid "2caf30a7-587b-47e8-a10c-c4dcd6ba754a")
+	)
+	(no_connect
+		(at 260.35 138.43)
+		(uuid "2fdbb0ba-8e4a-4697-99a2-8960239832f4")
+	)
+	(no_connect
+		(at 219.71 123.19)
+		(uuid "3c834281-c05a-4249-b091-024a8968a1a8")
+	)
+	(no_connect
+		(at 260.35 107.95)
+		(uuid "42e163f8-418b-4a36-8e84-f191be47035a")
+	)
+	(no_connect
 		(at 191.77 119.38)
 		(uuid "442475bd-2ec5-4acd-af2e-bef2b88d27d0")
+	)
+	(no_connect
+		(at 219.71 146.05)
+		(uuid "4ec9a431-c2bd-4b14-9845-9bed2cf86355")
 	)
 	(no_connect
 		(at 140.97 36.83)
@@ -5625,8 +5669,28 @@
 		(uuid "5600a69c-9adf-4e5c-811f-e3fba3d24c64")
 	)
 	(no_connect
+		(at 219.71 148.59)
+		(uuid "5a9ce5e3-7175-4da3-8683-2d825553014a")
+	)
+	(no_connect
 		(at 176.53 36.83)
 		(uuid "5ca5f08f-599b-4abf-a0dc-a119c32529a6")
+	)
+	(no_connect
+		(at 219.71 120.65)
+		(uuid "5e2c3939-d27c-48af-a262-dc9f30fce2b7")
+	)
+	(no_connect
+		(at 219.71 140.97)
+		(uuid "633e0a80-0030-40f8-856c-6e5251176cd1")
+	)
+	(no_connect
+		(at 219.71 105.41)
+		(uuid "66036073-f593-4af9-9270-6b30273ee598")
+	)
+	(no_connect
+		(at 260.35 123.19)
+		(uuid "664d7c44-b1d1-4052-b0bb-4aa70e9112fd")
 	)
 	(no_connect
 		(at 139.7 180.34)
@@ -5637,24 +5701,76 @@
 		(uuid "76f0df9b-7d97-4421-99ee-008a6a1ef5d8")
 	)
 	(no_connect
+		(at 260.35 95.25)
+		(uuid "812593db-56e1-4429-8282-39f529449a38")
+	)
+	(no_connect
+		(at 260.35 143.51)
+		(uuid "864e8e29-1d30-4626-aed6-282c4ae354a8")
+	)
+	(no_connect
 		(at 140.97 34.29)
 		(uuid "96a18693-ca72-47c0-b27a-68857fa9e410")
+	)
+	(no_connect
+		(at 260.35 130.81)
+		(uuid "9e814a2e-defa-4bfb-a08e-944fd55706fd")
 	)
 	(no_connect
 		(at 139.7 177.8)
 		(uuid "a0f34e94-9f21-47c7-bc40-8f2996435b0f")
 	)
 	(no_connect
+		(at 260.35 140.97)
+		(uuid "b5b0f877-f901-4f8c-9376-3d04de76ad7f")
+	)
+	(no_connect
+		(at 219.71 82.55)
+		(uuid "be61d764-c157-4b3b-ac40-69f1e7f83eca")
+	)
+	(no_connect
+		(at 219.71 153.67)
+		(uuid "c5192902-7ae2-4244-b00b-c267a23140cb")
+	)
+	(no_connect
 		(at 140.97 76.2)
 		(uuid "ce4e47ac-0d3a-4361-acf3-0214d9e1fa26")
+	)
+	(no_connect
+		(at 260.35 100.33)
+		(uuid "d8676393-0bf1-4e9e-9f41-eef10320fda7")
+	)
+	(no_connect
+		(at 219.71 87.63)
+		(uuid "dab6ad95-3640-4abf-b50e-2aaf5ce23d4a")
 	)
 	(no_connect
 		(at 176.53 77.47)
 		(uuid "e8554875-7601-4449-98e7-16cc471339fe")
 	)
 	(no_connect
+		(at 219.71 80.01)
+		(uuid "ebde4c63-6b6f-499c-832b-b12a1fecb439")
+	)
+	(no_connect
 		(at 140.97 78.74)
 		(uuid "f2d7370e-aec2-4962-9d10-9d30e4cbb55e")
+	)
+	(no_connect
+		(at 219.71 102.87)
+		(uuid "f6b5ed8a-374b-4c5c-ad5b-454d0f330d35")
+	)
+	(no_connect
+		(at 219.71 85.09)
+		(uuid "f6dc5e42-e268-42a1-b70a-51a56d0d821c")
+	)
+	(no_connect
+		(at 260.35 133.35)
+		(uuid "fa11b96e-4f90-43df-8299-9d101eb724ce")
+	)
+	(no_connect
+		(at 219.71 138.43)
+		(uuid "feecc685-99ab-414f-96c8-3f84481f1b8d")
 	)
 	(wire
 		(pts
@@ -5708,6 +5824,16 @@
 	)
 	(wire
 		(pts
+			(xy 158.75 147.32) (xy 162.56 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06ecd4e2-7ef7-481d-bcf9-306ed7192b09")
+	)
+	(wire
+		(pts
 			(xy 45.72 147.32) (xy 49.53 147.32)
 		)
 		(stroke
@@ -5725,6 +5851,16 @@
 			(type default)
 		)
 		(uuid "0c2821e3-b90e-46c9-a5ec-dd17175c7eb1")
+	)
+	(wire
+		(pts
+			(xy 156.21 165.1) (xy 156.21 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d4d7130-df40-47c7-81ea-495e0daf93bc")
 	)
 	(wire
 		(pts
@@ -6048,6 +6184,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 167.64) (xy 156.21 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61479df8-227a-405f-8a56-481d66df243e")
+	)
+	(wire
+		(pts
 			(xy 281.94 81.28) (xy 279.4 81.28)
 		)
 		(stroke
@@ -6155,6 +6301,16 @@
 			(type default)
 		)
 		(uuid "874b2085-89b6-41dc-a43c-d035f77ad6ad")
+	)
+	(wire
+		(pts
+			(xy 139.7 147.32) (xy 151.13 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8813b70f-cd49-48c3-8d93-5f810f4f8088")
 	)
 	(wire
 		(pts
@@ -6635,6 +6791,36 @@
 			(type default)
 		)
 		(uuid "ff318321-7c3b-48d5-b5e1-bf553799a361")
+	)
+	(label "USB_D-"
+		(at 156.21 163.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d30cc5c-ffe1-45b4-8dc6-f238105196d3")
+	)
+	(label "USB_D+"
+		(at 156.21 168.91 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a02471f-5824-4679-87ec-9a2d6390814d")
+	)
+	(label "VBUS_IN"
+		(at 140.97 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7d9f90f-0d58-46d7-aa1b-19c685f937df")
 	)
 	(global_label "ROW1"
 		(shape input)
@@ -14465,6 +14651,96 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 154.94 147.32 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aee905bd-5976-441d-8dcd-1c4287c22076")
+		(property "Reference" "F1"
+			(at 154.94 142.24 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "750mA"
+			(at 154.94 144.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 154.94 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+			(at 154.94 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 154.94 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Bourns MF-NSMF075/13X-2"
+			(at 154.94 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb85d8c3-4afe-4d24-b1dc-bcd422178bca")
+		)
+		(pin "2"
+			(uuid "bf969fdf-e678-4d62-8cf9-36a0236d514f")
+		)
+		(instances
+			(project "board"
+				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:L_Small")
 		(at 245.11 64.77 0)
 		(unit 1)
@@ -17191,178 +17467,6 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 139.7 147.32) (xy 151.13 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8813b70f-cd49-48c3-8d93-5f810f4f8088")
-	)
-	(wire
-		(pts
-			(xy 158.75 147.32) (xy 162.56 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06ecd4e2-7ef7-481d-bcf9-306ed7192b09")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 154.94 147.32 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aee905bd-5976-441d-8dcd-1c4287c22076")
-		(property "Reference" "F1"
-			(at 154.94 142.24 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "750mA"
-			(at 154.94 144.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 154.94 147.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
-			(at 154.94 147.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 154.94 147.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Bourns MF-NSMF075/13X-2"
-			(at 154.94 147.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eb85d8c3-4afe-4d24-b1dc-bcd422178bca")
-		)
-		(pin "2"
-			(uuid "bf969fdf-e678-4d62-8cf9-36a0236d514f")
-		)
-		(instances
-			(project "board"
-				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VBUS_IN"
-		(at 140.97 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e7d9f90f-0d58-46d7-aa1b-19c685f937df")
-	)
-	(wire
-		(pts
-			(xy 156.21 165.1) (xy 156.21 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d4d7130-df40-47c7-81ea-495e0daf93bc")
-	)
-	(junction
-		(at 156.21 165.1)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "da878b0d-3d97-400c-ab59-de8e753d260d")
-	)
-	(label "USB_D-"
-		(at 156.21 163.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1d30cc5c-ffe1-45b4-8dc6-f238105196d3")
-	)
-	(wire
-		(pts
-			(xy 156.21 167.64) (xy 156.21 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61479df8-227a-405f-8a56-481d66df243e")
-	)
-	(junction
-		(at 156.21 167.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "357d988e-90c8-474f-b745-9932601734af")
-	)
-	(label "USB_D+"
-		(at 156.21 168.91 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8a02471f-5824-4679-87ec-9a2d6390814d")
 	)
 	(sheet
 		(at 176.53 153.67)
