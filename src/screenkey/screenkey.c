@@ -14,14 +14,19 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/display.h>
 #include <zephyr/drivers/gpio.h>
+#include <zephyr/drivers/led.h>
 #include <zephyr/drivers/pwm.h>
+#include <zephyr/drivers/regulator.h>
+#include <zephyr/drivers/spi.h>
 #include <zephyr/init.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/pm/device.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/util.h>
 
 #include <zmk/event_manager.h>
+#include <zmk/events/activity_state_changed.h>
 #include <zmk/events/position_state_changed.h>
 
 #include "face.h"
@@ -60,6 +65,9 @@ static atomic_t sad_faces;
 /* Bit i: ScreenKey i needs redrawing. */
 static atomic_t dirty;
 static K_SEM_DEFINE(redraw_sem, 0, 1);
+/* Held while drawing. Once powered_off is set, nothing is drawn. */
+static K_MUTEX_DEFINE(draw_lock);
+static bool powered_off;
 
 /* Static RAM is required by EasyDMA, which also cannot read flash. */
 static uint8_t strip[STRIP_BYTES] __aligned(4);
@@ -108,6 +116,37 @@ static int backlight_init(void)
 static int backlight_set(uint32_t percent)
 {
 	return pwm_set_pulse_dt(&backlight, backlight.period * percent / 100U);
+}
+#elif DT_NODE_HAS_PROP(SCREENKEYS_NODE, backlight_controller)
+#define SCREENKEY_BACKLIGHT_CHECK(node)                                                            \
+	BUILD_ASSERT(DT_NODE_HAS_PROP(node, backlight_channel),                                    \
+		     "Each ScreenKey needs a backlight-channel");
+DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_BACKLIGHT_CHECK)
+
+#define SCREENKEY_BACKLIGHT_CHANNEL(node) DT_PROP(node, backlight_channel),
+
+static const struct device *const backlight =
+	DEVICE_DT_GET(DT_PHANDLE(SCREENKEYS_NODE, backlight_controller));
+static const uint32_t backlight_channels[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_BACKLIGHT_CHANNEL)};
+
+static int backlight_init(void)
+{
+	return device_is_ready(backlight) ? 0 : -ENODEV;
+}
+
+static int backlight_set(uint32_t percent)
+{
+	int ret = 0;
+
+	for (size_t i = 0; i < ARRAY_SIZE(backlight_channels); i++) {
+		const int err = led_set_brightness(backlight, backlight_channels[i], percent);
+
+		if (err < 0) {
+			ret = err;
+		}
+	}
+	return ret;
 }
 #else
 static int backlight_init(void)
@@ -191,7 +230,8 @@ static void screenkey_redraw_dirty(atomic_val_t usable)
 {
 	const atomic_val_t pending = atomic_clear(&dirty) & usable;
 
-	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
+	k_mutex_lock(&draw_lock, K_FOREVER);
+	for (size_t i = 0; i < SCREENKEY_COUNT && !powered_off; i++) {
 		if (!(pending & BIT(i))) {
 			continue;
 		}
@@ -201,6 +241,7 @@ static void screenkey_redraw_dirty(atomic_val_t usable)
 			LOG_ERR("Drawing ScreenKey %zu failed (%d)", i, err);
 		}
 	}
+	k_mutex_unlock(&draw_lock);
 }
 
 void screenkey_redraw(size_t key)
@@ -218,7 +259,7 @@ static void screenkey_thread(void)
 	atomic_val_t usable = 0;
 
 	if (backlight_init() < 0 || backlight_set(0) < 0) {
-		LOG_ERR("Backlight PWM is not ready");
+		LOG_ERR("The backlight is not ready");
 	}
 	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
 		if (screenkey_check_display(displays[i]) == 0) {
@@ -266,3 +307,67 @@ static int screenkey_position_listener(const zmk_event_t *eh)
 
 ZMK_LISTENER(cca_screenkey, screenkey_position_listener);
 ZMK_SUBSCRIPTION(cca_screenkey, zmk_position_state_changed);
+
+#if DT_NODE_HAS_PROP(SCREENKEYS_NODE, vdd_supply)
+#define SCREENKEY_DISPLAY_NODE(node) DT_PHANDLE(node, display)
+#define SCREENKEY_BUS(node) DEVICE_DT_GET(DT_BUS(SCREENKEY_DISPLAY_NODE(node))),
+#define SCREENKEY_CS(node) SPI_CS_GPIOS_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node)),
+#define SCREENKEY_DC(node) GPIO_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node), cmd_data_gpios),
+
+static const struct device *const vdd = DEVICE_DT_GET(DT_PHANDLE(SCREENKEYS_NODE, vdd_supply));
+
+static const struct device *const buses[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_BUS)};
+
+/* Every GPIO that drives a display input. */
+static const struct gpio_dt_spec signal_gpios[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_CS)
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_DC)
+#if DT_NODE_HAS_PROP(SCREENKEYS_NODE, reset_gpios)
+	GPIO_DT_SPEC_GET(SCREENKEYS_NODE, reset_gpios),
+#endif
+};
+
+/*
+ * Deep sleep keeps every GPIO as it is, so a supply left on stays on. Switch
+ * the displays' supply off, first releasing every line into them: a panel's
+ * inputs must not be driven while it is unpowered. Waking up is a reset, which
+ * powers and initializes the displays again.
+ */
+static void screenkey_power_off(void)
+{
+	k_mutex_lock(&draw_lock, K_FOREVER);
+	powered_off = true;
+	k_mutex_unlock(&draw_lock);
+
+	(void)backlight_set(0);
+#if IS_ENABLED(CONFIG_PM_DEVICE)
+	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
+		(void)pm_device_action_run(displays[i], PM_DEVICE_ACTION_SUSPEND);
+	}
+	/* Puts the bus pins in their sleep state. */
+	for (size_t i = 0; i < ARRAY_SIZE(buses); i++) {
+		(void)pm_device_action_run(buses[i], PM_DEVICE_ACTION_SUSPEND);
+	}
+#endif
+	for (size_t i = 0; i < ARRAY_SIZE(signal_gpios); i++) {
+		(void)gpio_pin_configure_dt(&signal_gpios[i], GPIO_DISCONNECTED);
+	}
+	if (regulator_disable(vdd) < 0) {
+		LOG_ERR("Switching the displays' supply off failed");
+	}
+}
+
+static int screenkey_activity_listener(const zmk_event_t *eh)
+{
+	const struct zmk_activity_state_changed *ev = as_zmk_activity_state_changed(eh);
+
+	if (ev != NULL && ev->state == ZMK_ACTIVITY_SLEEP) {
+		screenkey_power_off();
+	}
+	return ZMK_EV_EVENT_BUBBLE;
+}
+
+ZMK_LISTENER(cca_screenkey_power, screenkey_activity_listener);
+ZMK_SUBSCRIPTION(cca_screenkey_power, zmk_activity_state_changed);
+#endif

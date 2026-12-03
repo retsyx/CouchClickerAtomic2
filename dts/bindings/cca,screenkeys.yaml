@@ -25,7 +25,22 @@ properties:
     type: phandle-array
     description: |
       Backlight PWM shared by all ScreenKeys. Omit it when the backlights are
-      not controlled by the MCU.
+      not controlled by the MCU, or have a backlight-controller.
+
+  backlight-controller:
+    type: phandle
+    description: |
+      LED controller with one channel per ScreenKey backlight, for boards
+      without a shared backlight PWM. Each child then needs a
+      backlight-channel.
+
+  vdd-supply:
+    type: phandle
+    description: |
+      Regulator that powers the displays, on boards that can switch it. It
+      must be on when the display drivers start (regulator-boot-on). It is
+      switched off when ZMK enters deep sleep, after the displays' signal
+      lines are released. Omit it when the displays are always powered.
 
 child-binding:
   description: A single ScreenKey.
@@ -39,3 +54,7 @@ child-binding:
       type: int
       required: true
       description: ZMK key position (matrix transform index) of the ScreenKey's switch.
+
+    backlight-channel:
+      type: int
+      description: The backlight's channel on the parent's backlight-controller.

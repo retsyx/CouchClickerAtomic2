@@ -3,7 +3,9 @@ config CCA_SCREENKEY
 	default y
 	depends on DT_HAS_CCA_SCREENKEYS_ENABLED
 	select DISPLAY
-	select PWM
+	select PWM if $(dt_nodelabel_has_prop,screenkeys,pwms)
+	select LED if $(dt_nodelabel_has_prop,screenkeys,backlight-controller)
+	select REGULATOR if $(dt_nodelabel_has_prop,screenkeys,vdd-supply)
 	help
 	  Drive the ScreenKey displays described by the "cca,screenkeys"
 	  devicetree node. Each ScreenKey shows its uploaded image, or a
