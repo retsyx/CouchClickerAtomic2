@@ -70,3 +70,36 @@ module-str = ScreenKey
 source "subsys/logging/Kconfig.template.log_config"
 
 endif # CCA_SCREENKEY
+
+config CCA_MOTION
+	bool "Motion sensing with a BMA400"
+	default y
+	depends on DT_HAS_BOSCH_BMA400_ENABLED
+	select I2C
+	help
+	  Count movement of the remote as activity, so that picking it up
+	  wakes it from idle and from deep sleep.
+
+if CCA_MOTION
+
+config CCA_MOTION_HOLD_MS
+	int "Milliseconds between a motion event and arming the sensor again"
+	default 5000
+
+config CCA_MOTION_RETRY_MS
+	int "Milliseconds before trying again when the sensor does not respond"
+	default 60000
+
+config CCA_MOTION_THREAD_STACK_SIZE
+	int "Motion work queue stack size"
+	default 2048
+
+config CCA_MOTION_THREAD_PRIORITY
+	int "Motion work queue thread priority"
+	default 10
+
+module = CCA_MOTION
+module-str = Motion
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # CCA_MOTION

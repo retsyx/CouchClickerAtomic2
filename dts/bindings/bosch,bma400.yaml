@@ -1,0 +1,13 @@
+description: |
+  Bosch BMA400 accelerometer on I2C, used to detect that the remote has been
+  moved (see CONFIG_CCA_MOTION).
+
+compatible: "bosch,bma400"
+
+include: i2c-device.yaml
+
+properties:
+  int1-gpios:
+    type: phandle-array
+    required: true
+    description: The INT1 pin, which signals motion (active high).
