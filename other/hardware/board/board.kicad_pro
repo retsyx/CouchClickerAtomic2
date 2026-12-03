@@ -83,68 +83,20 @@
       ],
       "drc_exclusions": [
         [
-          "lib_footprint_mismatch|105950000|116617500|6d64fc08-cda8-4f86-b46b-1d16482f6d71|00000000-0000-0000-0000-000000000000",
-          ""
+          "hole_clearance|106068750|159070000|6d112212-6c98-40a9-ac85-1a39a5ca59f4|b8f34942-3b70-49c4-b320-d44b61732715",
+          "Stock GCT USB4105 footprint: unplated peg hole 0.195 mm from GND pad. Accepted."
         ],
         [
-          "lib_footprint_mismatch|105950000|73755000|08091467-aa9b-4620-8e40-6e23b75273c4|00000000-0000-0000-0000-000000000000",
-          ""
+          "hole_clearance|106068750|159070000|6df1410c-5f33-4160-8d9b-e787e8dd7cc0|b8f34942-3b70-49c4-b320-d44b61732715",
+          "Stock GCT USB4105 footprint: unplated peg hole 0.195 mm from GND pad. Accepted."
         ],
         [
-          "lib_footprint_mismatch|105950000|92805000|0e948981-d2c7-40eb-baef-cf4bbe7506e0|00000000-0000-0000-0000-000000000000",
-          ""
+          "hole_clearance|112168750|159070000|928a8af3-9307-4e95-913b-495d03ffa084|16c83f64-2391-4e35-a055-0f04bc91fdb0",
+          "Stock GCT USB4105 footprint: unplated peg hole 0.195 mm from GND pad. Accepted."
         ],
         [
-          "lib_footprint_mismatch|125000000|107092500|c72ffa0c-0d93-446c-bc5c-4ca75e635c5e|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|125000000|83280000|73ac95bc-de70-4292-902e-6c934ff11b61|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|153575000|102330000|79ea4f00-3cfb-4a63-bf3a-0aa95450d049|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|153575000|121380000|23137f8e-e77d-44d4-aa23-c24811b4c482|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|153575000|83280000|8efdbe9e-f471-413f-8e87-2dd308c34535|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|179279599|101710500|bab6a8b5-c3db-46bf-a8c0-08cd78ec386c|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|39275000|128523750|1e0f1228-30f5-44fe-a638-8cbd337f6157|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|63087500|111855000|995141d1-05c7-4826-bd2e-d6e7c259c4f4|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|63087500|130905000|d519bc49-12a5-4179-8c8b-f0e40c2a06b4|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|63087500|73755000|90e24ef7-8d17-4db0-ab47-dbc5e9133782|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|63087500|92805000|a1ab97fa-45c9-4f27-ad9f-0cc00cedbf21|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|86900000|107092500|8944f380-77cc-4073-9ef5-bda1eb8adecf|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_mismatch|86900000|83280000|c291e434-6142-4f88-9a39-b290f466e4d7|00000000-0000-0000-0000-000000000000",
-          ""
+          "hole_clearance|112168750|159070000|dbf01cf3-7659-4fad-bb29-f53cc004e0b1|16c83f64-2391-4e35-a055-0f04bc91fdb0",
+          "Stock GCT USB4105 footprint: unplated peg hole 0.195 mm from GND pad. Accepted."
         ]
       ],
       "meta": {
