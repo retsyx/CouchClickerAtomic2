@@ -4716,7 +4716,6 @@
 		(color 0 0 0 0)
 		(uuid "0febb307-6803-4ce0-b6ba-07368c299ae8")
 	)
-
 	(junction
 		(at 99.06 50.8)
 		(diameter 0)
@@ -4963,7 +4962,6 @@
 		(color 0 0 0 0)
 		(uuid "e5843d9e-e66e-436c-8b26-a67b92685d63")
 	)
-
 	(junction
 		(at 25.4 48.26)
 		(diameter 0)
@@ -5029,16 +5027,6 @@
 	(no_connect
 		(at 140.97 78.74)
 		(uuid "f2d7370e-aec2-4962-9d10-9d30e4cbb55e")
-	)
-	(wire
-		(pts
-			(xy 116.84 187.96) (xy 124.46 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e103b84-95e3-4ef7-a853-97063b6b5ed3")
 	)
 	(wire
 		(pts
@@ -5109,6 +5097,16 @@
 			(type default)
 		)
 		(uuid "0c2821e3-b90e-46c9-a5ec-dd17175c7eb1")
+	)
+	(wire
+		(pts
+			(xy 116.84 187.96) (xy 124.46 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e103b84-95e3-4ef7-a853-97063b6b5ed3")
 	)
 	(wire
 		(pts
@@ -5380,7 +5378,6 @@
 		)
 		(uuid "51767151-a29c-4d1d-88f7-d69a144d2597")
 	)
-
 	(wire
 		(pts
 			(xy 237.49 59.69) (xy 245.11 59.69)
@@ -6165,30 +6162,6 @@
 			)
 		)
 	)
-	(global_label "I2C_SDA"
-		(shape bidirectional)
-		(at 260.35 97.79 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "17942be6-4530-43e6-898d-e22d3b14238a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.05 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "MOSI"
 		(shape input)
 		(at 176.53 95.25 0)
@@ -6202,6 +6175,30 @@
 		(uuid "170179e0-2d47-447a-ada3-ccf4c9e03cf9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 184.1114 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 260.35 97.79 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "17942be6-4530-43e6-898d-e22d3b14238a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 270.05 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6322,30 +6319,6 @@
 		(uuid "2214487e-8624-416a-9d7f-8ae58884ac51")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.8647 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape output)
-		(at 260.35 102.87 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6accfd60-403a-46d1-8ae5-824e468e06ea")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 270.8947 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6898,6 +6871,30 @@
 		(uuid "64a5606d-ffac-46c3-ab68-2de08dbe54e6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 183.2042 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape output)
+		(at 260.35 102.87 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6accfd60-403a-46d1-8ae5-824e468e06ea")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 270.8947 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

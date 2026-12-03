@@ -9756,7 +9756,7 @@
 			(remove_unused_layers no)
 			(net "GND")
 			(pinfunction "SHIELD_SH")
-			(pintype "passive+no_connect")
+			(pintype "passive")
 			(uuid "111ba591-0d9d-4ac0-86d1-a09be07e0b82")
 		)
 		(pad "SH" thru_hole oval
@@ -9768,7 +9768,7 @@
 			(remove_unused_layers no)
 			(net "GND")
 			(pinfunction "SHIELD_SH")
-			(pintype "passive+no_connect")
+			(pintype "passive")
 			(uuid "8299afd5-7961-49ca-af20-610581dfeab1")
 		)
 		(pad "SH" thru_hole oval
@@ -9780,7 +9780,7 @@
 			(remove_unused_layers no)
 			(net "GND")
 			(pinfunction "SHIELD_SH")
-			(pintype "passive+no_connect")
+			(pintype "passive")
 			(uuid "27eea126-6996-40bf-9910-0cd1f1da3412")
 		)
 		(pad "SH" thru_hole oval
@@ -9792,7 +9792,7 @@
 			(remove_unused_layers no)
 			(net "GND")
 			(pinfunction "SHIELD_SH")
-			(pintype "passive+no_connect")
+			(pintype "passive")
 			(uuid "f1be6655-f809-441f-8d6e-36578f108d6f")
 		)
 		(embedded_fonts no)
@@ -11133,23 +11133,16 @@
 				(justify mirror)
 			)
 		)
-		(property "KiLib_Generator" "package/no_lead"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "4f3ef7cc-1971-41e7-87d7-2dbbe3b79920")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(property ki_fp_filters "DFN*3x2mm*P0.5mm*EP1.7x1.4mm*")
 		(path "/23e57c91-9bbe-442d-b7f9-de49d4972cde")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "8" "7" "1" "2" "6" "3" "4" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11362,6 +11355,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBUS")
+			(pinfunction "V_{DD}_1")
+			(pintype "passive")
 			(uuid "14445459-d55b-4332-a6d7-a2cc630771a2")
 		)
 		(pad "2" smd roundrect
@@ -11370,6 +11365,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBUS")
+			(pinfunction "V_{DD}_2")
+			(pintype "power_in")
 			(uuid "2367e728-34d3-4056-a89a-68389074c1f7")
 		)
 		(pad "3" smd roundrect
@@ -11378,6 +11375,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBAT")
+			(pinfunction "V_{BAT}_3")
+			(pintype "power_out")
 			(uuid "6a73cff2-878d-4851-9549-570ebf6635ee")
 		)
 		(pad "4" smd roundrect
@@ -11386,6 +11385,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "VBAT")
+			(pinfunction "V_{BAT}_4")
+			(pintype "passive")
 			(uuid "52082ae1-3584-4db2-8198-ec07ff2559d4")
 		)
 		(pad "5" smd roundrect
@@ -11394,6 +11395,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-STAT)")
+			(pinfunction "STAT_5")
+			(pintype "tri_state")
 			(uuid "fd80fdb0-dc0d-468c-9a90-9c7ec27af45b")
 		)
 		(pad "6" smd rect
@@ -11402,6 +11405,8 @@
 			(property pad_prop_heatsink)
 			(layers "B.Cu" "B.Mask")
 			(net "GND")
+			(pinfunction "V_{SS}_6")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "dcdea615-1d5c-47dc-9a25-689ccbf26136")
 		)
@@ -11411,6 +11416,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "V_{SS}_6")
+			(pintype "power_in")
 			(uuid "7fad1c14-6125-4f5f-bb2f-ec883979a975")
 		)
 		(pad "7" smd roundrect
@@ -11419,6 +11426,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-NC-Pad7)")
+			(pinfunction "NC_7")
+			(pintype "no_connect")
 			(uuid "1f730170-f7bc-43a7-9c92-94e2c68ac4db")
 		)
 		(pad "8" smd roundrect
@@ -11427,6 +11436,8 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-PROG)")
+			(pinfunction "PROG_8")
+			(pintype "input")
 			(uuid "461af6f0-33a9-482c-9b64-69d047333b96")
 		)
 		(embedded_fonts no)
@@ -11507,7 +11518,7 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1" "2" "3" "4")
+				(pins "1" "5" "3" "4" "2" "6")
 			)
 		)
 		(attr exclude_from_pos_files exclude_from_bom)
@@ -11649,8 +11660,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "VDD")
-			(pinfunction "Pin_1_1")
-			(pintype "passive")
+			(pinfunction "VCC_1")
+			(pintype "power_in")
 			(uuid "d5ccf8d7-c868-4a0b-a751-0bd9d7225eab")
 		)
 		(pad "2" connect circle
@@ -11658,8 +11669,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "SWDIO")
-			(pinfunction "Pin_2_2")
-			(pintype "passive")
+			(pinfunction "SWDIO_2")
+			(pintype "bidirectional")
 			(uuid "755efc00-51cb-40a0-8424-a689e15a60f4")
 		)
 		(pad "3" connect circle
@@ -11667,8 +11678,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J5-~{RESET}-Pad3)")
-			(pinfunction "Pin_3_3")
-			(pintype "passive")
+			(pinfunction "~{RESET}_3")
+			(pintype "open_collector+no_connect")
 			(uuid "7487b29f-f25a-448f-be89-ace8dce12931")
 		)
 		(pad "4" connect circle
@@ -11676,8 +11687,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "SWDCLK")
-			(pinfunction "Pin_4_4")
-			(pintype "passive")
+			(pinfunction "SWCLK_4")
+			(pintype "output")
 			(uuid "353e31a9-5d7c-4c3a-a318-98a8f4b5d2ed")
 		)
 		(pad "5" connect circle
@@ -11685,6 +11696,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "GND")
+			(pinfunction "GND_5")
+			(pintype "power_in")
 			(uuid "3ce8e24d-c2f3-4f37-b111-42343992bf7f")
 		)
 		(pad "6" connect circle
@@ -11692,6 +11705,8 @@
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J5-SWO-Pad6)")
+			(pinfunction "SWO_6")
+			(pintype "input+no_connect")
 			(uuid "f2f0c0e2-06c1-4b01-b262-37ab6442a239")
 		)
 		(zone
