@@ -3,7 +3,8 @@
  * level. REG0's output is set by UICR.REGOUT0 and is 1.8 V until that is
  * programmed, which is too low for the displays' inputs: they run from the
  * 3.0 V VSCREEN rail. Program 3.0 V once, then reset for it to take effect.
- * A chip erase clears UICR; the next boot programs it again.
+ * A chip erase clears UICR; the next boot programs it again. The bootloader
+ * (other/bootloader) programs the same value, and usually runs first.
  */
 
 #include <zephyr/init.h>

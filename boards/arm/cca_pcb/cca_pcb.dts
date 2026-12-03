@@ -231,25 +231,43 @@ zephyr_udc0: &usbd {
     };
 };
 
-/* No bootloader and no external flash: everything is in the SoC's 1 MB. */
+/*
+ * No external flash: everything is in the SoC's 1 MB, laid out around the
+ * Adafruit nRF52 UF2 bootloader (docs/bootloader.md). A firmware update writes
+ * only the pages its UF2 file covers, so the ScreenKey images and the settings
+ * survive it. Both stay out of 0xe0000-0xea000, where the bootloader stages an
+ * update of itself, and below 0xf4000, which it write-protects before starting
+ * the firmware.
+ */
 &flash0 {
     partitions {
         compatible = "fixed-partitions";
         #address-cells = <1>;
         #size-cells = <1>;
 
-        code_partition: partition@0 {
-            reg = <0x00000000 0x000d4000>;
+        /* MBR and S140 SoftDevice. ZMK doesn't use the SoftDevice. */
+        sd_partition: partition@0 {
+            reg = <0x00000000 0x00026000>;
+        };
+
+        code_partition: partition@26000 {
+            reg = <0x00026000 0x00096000>;
         };
 
         /* One 36 KB slot per ScreenKey. */
-        screenkey_images_partition: partition@d4000 {
+        screenkey_images_partition: partition@bc000 {
             label = "screenkey-images";
-            reg = <0x000d4000 0x00024000>;
+            reg = <0x000bc000 0x00024000>;
         };
 
-        storage_partition: partition@f8000 {
-            reg = <0x000f8000 0x00008000>;
+        /* 0xe0000-0xec000 unused. */
+
+        storage_partition: partition@ec000 {
+            reg = <0x000ec000 0x00008000>;
+        };
+
+        boot_partition: partition@f4000 {
+            reg = <0x000f4000 0x0000c000>;
         };
     };
 };

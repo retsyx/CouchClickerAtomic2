@@ -7,9 +7,10 @@ CONFIG_PINCTRL=y
 CONFIG_GPIO=y
 CONFIG_I2C=y
 
-# No bootloader: the firmware starts at the bottom of flash and is programmed
-# over SWD.
+# The UF2 bootloader starts the firmware at code_partition, above the
+# SoftDevice, and installs zmk.uf2.
 CONFIG_USE_DT_CODE_PARTITION=y
+CONFIG_BUILD_OUTPUT_UF2=y
 
 CONFIG_MPU_ALLOW_FLASH_WRITE=y
 CONFIG_NVS=y
