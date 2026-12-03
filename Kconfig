@@ -17,6 +17,10 @@ config CCA_SCREENKEY_BACKLIGHT_PERCENT
 	int "Backlight brightness in percent"
 	range 0 100
 	default 100
+	help
+	  0 is off. 100 is the brightest the board allows: full PWM duty, or,
+	  with an LED controller, its full output at the devicetree's
+	  backlight-max-current-microamp.
 
 config CCA_SCREENKEY_IDLE_BACKLIGHT_PERCENT
 	int "Backlight brightness in percent while idle"

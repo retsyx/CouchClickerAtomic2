@@ -115,6 +115,8 @@
         reset-gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;           /* RST */
         vdd-supply = <&vscreen>;
         backlight-controller = <&screenkey_backlight>;
+        /* The LP5562's maximum. The panels' LEDs are rated for more. */
+        backlight-max-current-microamp = <25500>;
         image-partition = <&screenkey_images_partition>;
 
         screenkey_0 {

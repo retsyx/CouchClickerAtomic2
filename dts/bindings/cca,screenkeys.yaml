@@ -34,6 +34,14 @@ properties:
       without a shared backlight PWM. Each child then needs a
       backlight-channel.
 
+  backlight-max-current-microamp:
+    type: int
+    description: |
+      Current of each backlight at 100 % brightness, for a ti,lp5562
+      backlight-controller: at most 25500. Omit it to keep the LP5562's
+      power-on 17500. Temporary: newer Zephyr has *-output-current properties
+      on the LP5562 node itself, which replace this.
+
   vdd-supply:
     type: phandle
     description: |

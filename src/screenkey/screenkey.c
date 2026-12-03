@@ -16,6 +16,7 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/display.h>
 #include <zephyr/drivers/gpio.h>
+#include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/led.h>
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/drivers/regulator.h>
@@ -138,9 +139,53 @@ static const struct device *const backlight =
 static const uint32_t backlight_channels[] = {
 	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_BACKLIGHT_CHANNEL)};
 
+#if DT_NODE_HAS_PROP(SCREENKEYS_NODE, backlight_max_current_microamp)
+/*
+ * Temporary. Zephyr 3.5's LP5562 driver leaves the outputs at the chip's
+ * power-on current, 17.5 mA. Newer Zephyr sets it from *-output-current
+ * properties on the LP5562's own devicetree node. When ZMK moves to one, set
+ * those instead and delete this, with backlight-max-current-microamp.
+ */
+#define BACKLIGHT_NODE DT_PHANDLE(SCREENKEYS_NODE, backlight_controller)
+#define LP5562_CURRENT_STEP_MICROAMP 100
+#define LP5562_CURRENT                                                                             \
+	(DT_PROP(SCREENKEYS_NODE, backlight_max_current_microamp) / LP5562_CURRENT_STEP_MICROAMP)
+
+BUILD_ASSERT(DT_NODE_HAS_COMPAT(BACKLIGHT_NODE, ti_lp5562),
+	     "backlight-max-current-microamp needs a ti,lp5562 backlight-controller");
+BUILD_ASSERT(LP5562_CURRENT <= UINT8_MAX, "An LP5562 output sinks at most 25.5 mA");
+
+/* Current registers of the B, G, R and W outputs, in LED channel order. */
+static const uint8_t lp5562_current_regs[] = {0x05, 0x06, 0x07, 0x0f};
+
+static int backlight_set_max_current(void)
+{
+	const struct i2c_dt_spec bus = I2C_DT_SPEC_GET(BACKLIGHT_NODE);
+
+	for (size_t i = 0; i < ARRAY_SIZE(backlight_channels); i++) {
+		int err;
+
+		if (backlight_channels[i] >= ARRAY_SIZE(lp5562_current_regs)) {
+			return -EINVAL;
+		}
+		err = i2c_reg_write_byte_dt(&bus, lp5562_current_regs[backlight_channels[i]],
+					    LP5562_CURRENT);
+		if (err < 0) {
+			return err;
+		}
+	}
+	return 0;
+}
+#else
+static int backlight_set_max_current(void)
+{
+	return 0;
+}
+#endif
+
 static int backlight_init(void)
 {
-	return device_is_ready(backlight) ? 0 : -ENODEV;
+	return device_is_ready(backlight) ? backlight_set_max_current() : -ENODEV;
 }
 
 static int backlight_set(uint32_t percent)
