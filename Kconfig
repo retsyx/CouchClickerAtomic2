@@ -18,6 +18,16 @@ config CCA_SCREENKEY_BACKLIGHT_PERCENT
 	range 0 100
 	default 100
 
+config CCA_SCREENKEY_IDLE_BACKLIGHT_PERCENT
+	int "Backlight brightness in percent while idle"
+	range 0 100
+	default 0
+	help
+	  Backlight brightness while ZMK is idle: from CONFIG_ZMK_IDLE_TIMEOUT
+	  after the last key press or movement until the next one. At 0 the
+	  displays also sleep, which takes their current from milliamps to
+	  microamps.
+
 config CCA_SCREENKEY_RESET_INIT_PRIORITY
 	int "Shared display reset init priority"
 	default 80

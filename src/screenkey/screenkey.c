@@ -7,7 +7,9 @@
  * slot's image clears the sad face.
  *
  * Redraw requests only flag a key; a low-priority thread reads the image (or
- * renders the face) and sends it, so callers are never blocked by SPI.
+ * renders the face) and sends it, so callers are never blocked by SPI. The
+ * same thread darkens the displays while ZMK is idle and lights them again on
+ * activity.
  */
 
 #include <zephyr/device.h>
@@ -25,6 +27,7 @@
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/util.h>
 
+#include <zmk/activity.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/activity_state_changed.h>
 #include <zmk/events/position_state_changed.h>
@@ -50,7 +53,8 @@ BUILD_ASSERT(FACE_WIDTH == SCREENKEY_WIDTH && FACE_HEIGHT == SCREENKEY_HEIGHT,
 #define STRIP_BYTES (SCREENKEY_WIDTH * STRIP_ROWS * FACE_BYTES_PER_PIXEL)
 BUILD_ASSERT(SCREENKEY_HEIGHT % STRIP_ROWS == 0, "Strips must tile the display");
 
-#define SCREENKEY_DISPLAY(node) DEVICE_DT_GET(DT_PHANDLE(node, display)),
+#define SCREENKEY_DISPLAY_NODE(node) DT_PHANDLE(node, display)
+#define SCREENKEY_DISPLAY(node) DEVICE_DT_GET(SCREENKEY_DISPLAY_NODE(node)),
 
 static const struct device *const displays[] = {
 	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_DISPLAY)};
@@ -64,8 +68,12 @@ static const uint32_t key_positions[] = {
 static atomic_t sad_faces;
 /* Bit i: ScreenKey i needs redrawing. */
 static atomic_t dirty;
-static K_SEM_DEFINE(redraw_sem, 0, 1);
-/* Held while drawing. Once powered_off is set, nothing is drawn. */
+/* Wakes the thread: a key needs redrawing, or ZMK's activity state changed. */
+static K_SEM_DEFINE(update_sem, 0, 1);
+/*
+ * Held while drawing or changing the displays' power. Once powered_off is set,
+ * the displays are left alone.
+ */
 static K_MUTEX_DEFINE(draw_lock);
 static bool powered_off;
 
@@ -226,12 +234,12 @@ static int screenkey_draw(size_t key)
 	return 0;
 }
 
+/* Called with draw_lock held. */
 static void screenkey_redraw_dirty(atomic_val_t usable)
 {
 	const atomic_val_t pending = atomic_clear(&dirty) & usable;
 
-	k_mutex_lock(&draw_lock, K_FOREVER);
-	for (size_t i = 0; i < SCREENKEY_COUNT && !powered_off; i++) {
+	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
 		if (!(pending & BIT(i))) {
 			continue;
 		}
@@ -241,7 +249,86 @@ static void screenkey_redraw_dirty(atomic_val_t usable)
 			LOG_ERR("Drawing ScreenKey %zu failed (%d)", i, err);
 		}
 	}
-	k_mutex_unlock(&draw_lock);
+}
+
+/*
+ * Panel sleep. The display driver's power management sends the same commands,
+ * but waits out the settling time for one panel after another, and needs
+ * CONFIG_PM_DEVICE. Sending them here lets all the panels settle at once. The
+ * driver releases the bus after every call, so this does not disturb it, and
+ * its suspend at deep sleep repeats SLPIN, which a sleeping panel ignores. A
+ * sleeping panel keeps its memory and can still be drawn.
+ */
+#define ST7735_CMD_SLPIN 0x10
+#define ST7735_CMD_SLPOUT 0x11
+/* After SLPIN or SLPOUT the ST7735 takes no command for 120 ms. */
+#define ST7735_SLEEP_SETTLE_TIME K_MSEC(120)
+
+#define SCREENKEY_SPI(node)                                                                        \
+	SPI_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node), SPI_OP_MODE_MASTER | SPI_WORD_SET(8), 0),
+#define SCREENKEY_DC(node) GPIO_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node), cmd_data_gpios),
+
+static const struct spi_dt_spec display_spis[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_SPI)};
+static const struct gpio_dt_spec display_dcs[] = {
+	DT_FOREACH_CHILD_STATUS_OKAY(SCREENKEYS_NODE, SCREENKEY_DC)};
+
+static int screenkey_send_command(size_t key, uint8_t cmd)
+{
+	const struct spi_buf buf = {.buf = &cmd, .len = sizeof(cmd)};
+	const struct spi_buf_set bufs = {.buffers = &buf, .count = 1};
+	/* Active selects a command, as in the display driver. */
+	const int err = gpio_pin_set_dt(&display_dcs[key], 1);
+
+	return err < 0 ? err : spi_write_dt(&display_spis[key], &bufs);
+}
+
+static void screenkey_sleep_panels(atomic_val_t usable, bool sleep)
+{
+	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
+		if (!(usable & BIT(i))) {
+			continue;
+		}
+		const int err =
+			screenkey_send_command(i, sleep ? ST7735_CMD_SLPIN : ST7735_CMD_SLPOUT);
+
+		if (err < 0) {
+			LOG_ERR("%s ScreenKey %zu failed (%d)", sleep ? "Sleeping" : "Waking", i, err);
+		}
+	}
+	k_sleep(ST7735_SLEEP_SETTLE_TIME);
+}
+
+/*
+ * Follow ZMK's activity state: lit while active, dimmed while idle, and at 0 %
+ * with the panels asleep. The backlights go dark before the panels sleep and
+ * light only once they have woken. Called with draw_lock held. Returns whether
+ * the displays are now idle.
+ */
+static bool screenkey_follow_activity(atomic_val_t usable, bool idle)
+{
+	const bool sleep = CONFIG_CCA_SCREENKEY_IDLE_BACKLIGHT_PERCENT == 0;
+	const bool now_idle = zmk_activity_get_state() != ZMK_ACTIVITY_ACTIVE;
+
+	if (now_idle == idle) {
+		return idle;
+	}
+	if (now_idle) {
+		if (backlight_set(CONFIG_CCA_SCREENKEY_IDLE_BACKLIGHT_PERCENT) < 0) {
+			LOG_ERR("Dimming the backlight failed");
+		}
+		if (sleep) {
+			screenkey_sleep_panels(usable, true);
+		}
+	} else {
+		if (sleep) {
+			screenkey_sleep_panels(usable, false);
+		}
+		if (backlight_set(CONFIG_CCA_SCREENKEY_BACKLIGHT_PERCENT) < 0) {
+			LOG_ERR("Setting the backlight failed");
+		}
+	}
+	return now_idle;
 }
 
 void screenkey_redraw(size_t key)
@@ -250,13 +337,14 @@ void screenkey_redraw(size_t key)
 		/* Show the slot's new contents, not the sad face. */
 		atomic_clear_bit(&sad_faces, key);
 		atomic_or(&dirty, BIT(key));
-		k_sem_give(&redraw_sem);
+		k_sem_give(&update_sem);
 	}
 }
 
 static void screenkey_thread(void)
 {
 	atomic_val_t usable = 0;
+	bool idle = false;
 
 	if (backlight_init() < 0 || backlight_set(0) < 0) {
 		LOG_ERR("The backlight is not ready");
@@ -269,7 +357,9 @@ static void screenkey_thread(void)
 
 	/* Draw every key before turning the displays and backlight on. */
 	atomic_or(&dirty, usable);
+	k_mutex_lock(&draw_lock, K_FOREVER);
 	screenkey_redraw_dirty(usable);
+	k_mutex_unlock(&draw_lock);
 	for (size_t i = 0; i < SCREENKEY_COUNT; i++) {
 		if ((usable & BIT(i)) && display_blanking_off(displays[i]) < 0) {
 			LOG_ERR("Turning on ScreenKey %zu failed", i);
@@ -280,8 +370,18 @@ static void screenkey_thread(void)
 	}
 
 	while (true) {
-		k_sem_take(&redraw_sem, K_FOREVER);
-		screenkey_redraw_dirty(usable);
+		k_sem_take(&update_sem, K_FOREVER);
+		k_mutex_lock(&draw_lock, K_FOREVER);
+		if (!powered_off) {
+			/*
+			 * Draw first, even into sleeping panels, so that a key
+			 * press that wakes the displays shows its result as
+			 * soon as they light.
+			 */
+			screenkey_redraw_dirty(usable);
+			idle = screenkey_follow_activity(usable, idle);
+		}
+		k_mutex_unlock(&draw_lock);
 	}
 }
 
@@ -299,7 +399,7 @@ static int screenkey_position_listener(const zmk_event_t *eh)
 		if (key_positions[i] == ev->position) {
 			atomic_xor(&sad_faces, BIT(i));
 			atomic_or(&dirty, BIT(i));
-			k_sem_give(&redraw_sem);
+			k_sem_give(&update_sem);
 		}
 	}
 	return ZMK_EV_EVENT_BUBBLE;
@@ -309,10 +409,8 @@ ZMK_LISTENER(cca_screenkey, screenkey_position_listener);
 ZMK_SUBSCRIPTION(cca_screenkey, zmk_position_state_changed);
 
 #if DT_NODE_HAS_PROP(SCREENKEYS_NODE, vdd_supply)
-#define SCREENKEY_DISPLAY_NODE(node) DT_PHANDLE(node, display)
 #define SCREENKEY_BUS(node) DEVICE_DT_GET(DT_BUS(SCREENKEY_DISPLAY_NODE(node))),
 #define SCREENKEY_CS(node) SPI_CS_GPIOS_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node)),
-#define SCREENKEY_DC(node) GPIO_DT_SPEC_GET(SCREENKEY_DISPLAY_NODE(node), cmd_data_gpios),
 
 static const struct device *const vdd = DEVICE_DT_GET(DT_PHANDLE(SCREENKEYS_NODE, vdd_supply));
 
@@ -357,17 +455,26 @@ static void screenkey_power_off(void)
 		LOG_ERR("Switching the displays' supply off failed");
 	}
 }
+#endif
 
 static int screenkey_activity_listener(const zmk_event_t *eh)
 {
 	const struct zmk_activity_state_changed *ev = as_zmk_activity_state_changed(eh);
 
-	if (ev != NULL && ev->state == ZMK_ACTIVITY_SLEEP) {
-		screenkey_power_off();
+	if (ev == NULL) {
+		return ZMK_EV_EVENT_BUBBLE;
 	}
+#if DT_NODE_HAS_PROP(SCREENKEYS_NODE, vdd_supply)
+	/* The SoC powers off as soon as the listeners return. */
+	if (ev->state == ZMK_ACTIVITY_SLEEP) {
+		screenkey_power_off();
+		return ZMK_EV_EVENT_BUBBLE;
+	}
+#endif
+	/* Waking the panels takes too long for a listener: the thread does it. */
+	k_sem_give(&update_sem);
 	return ZMK_EV_EVENT_BUBBLE;
 }
 
 ZMK_LISTENER(cca_screenkey_power, screenkey_activity_listener);
 ZMK_SUBSCRIPTION(cca_screenkey_power, zmk_activity_state_changed);
-#endif
