@@ -1,0 +1,7 @@
+(version 1)
+
+# The LP5562's DSBGA balls are on a 0.4 mm pitch, 0.175 mm apart: allow 0.15 mm around them, the finest spacing both
+# OSH Park (0.127 mm) and PCBWay (0.15 mm on outer layers) build without extra cost.
+(rule "U5 DSBGA ball pitch"
+	(condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5')")
+	(constraint clearance (min 0.15mm)))
