@@ -8655,7 +8655,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm"
+		(property "Footprint" "Board:DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm_EP-Pin6"
 			(at 36.83 156.21 0)
 			(hide yes)
 			(show_name no)
