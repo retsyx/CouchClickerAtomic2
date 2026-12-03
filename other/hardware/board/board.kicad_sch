@@ -5019,10 +5019,6 @@
 		(uuid "a0f34e94-9f21-47c7-bc40-8f2996435b0f")
 	)
 	(no_connect
-		(at 116.84 187.96)
-		(uuid "b82a839a-9736-4ff2-b394-82345e340b24")
-	)
-	(no_connect
 		(at 140.97 76.2)
 		(uuid "ce4e47ac-0d3a-4361-acf3-0214d9e1fa26")
 	)
@@ -5033,6 +5029,16 @@
 	(no_connect
 		(at 140.97 78.74)
 		(uuid "f2d7370e-aec2-4962-9d10-9d30e4cbb55e")
+	)
+	(wire
+		(pts
+			(xy 116.84 187.96) (xy 124.46 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e103b84-95e3-4ef7-a853-97063b6b5ed3")
 	)
 	(wire
 		(pts
