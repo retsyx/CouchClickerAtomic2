@@ -1,0 +1,11 @@
+file_format: "1"
+id: cca_pcb
+name: Couch Clicker Atomic 2 PCB
+type: board
+arch: arm
+url: https://github.com/retsyx/CouchClickerAtomic2
+features:
+  - keys
+outputs:
+  - usb
+  - ble

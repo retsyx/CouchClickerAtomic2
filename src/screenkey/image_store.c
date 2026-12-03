@@ -18,7 +18,7 @@
 
 #define IMAGE_PARTITION_NODE DT_PHANDLE(SCREENKEYS_NODE, image_partition)
 
-/* SPI NOR flash erases 4 KB sectors. */
+/* SPI NOR flash and the nRF52840's own flash both erase 4 KB sectors. */
 #define SECTOR_SIZE 0x1000
 #define HEADER_SIZE SECTOR_SIZE
 #define SLOT_SIZE (HEADER_SIZE + ROUND_UP(IMAGE_SIZE, SECTOR_SIZE))

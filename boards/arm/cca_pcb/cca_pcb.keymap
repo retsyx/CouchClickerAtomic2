@@ -1,0 +1,77 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    behaviors {
+        // Use a macro because can't place <&bt BT_CLR> directly in hold-tap
+        ZMK_MACRO(bt_clr, bindings = <&bt BT_CLR>;)
+
+        // Unpair/unbind BLE with a 6 second hold of the combo that triggers this operation
+        unbind_bt: unbind_bt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <6000>;
+            flavor = "tap-preferred";
+            bindings = <&bt_clr>, <&none>;
+        };
+        // Reset the firmware with a 6 second hold of the combo that triggers this operation
+        mreset: mreset {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <6000>;
+            flavor = "tap-preferred";
+            bindings = <&sys_reset>, <&none>;
+        };
+        // Reset the firmware to the bootloader with a 10 second hold of the combo that triggers this operation
+        mbootloader: mbootloader {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <10000>;
+            flavor = "tap-preferred";
+            bindings = <&bootloader>, <&none>;
+        };
+    };
+
+    // Key positions:
+    //    0 Power                   1 *
+    //    2 F1    3 F2    4 F3    5 F4
+    //       6 Back   7 Up    8 Select
+    //       9 Left  10 Down 11 Right
+    //   12 Home 13 Mute 14 Vol- 15 Vol+
+    combos {
+        compatible = "zmk,combos";
+        // Power + Vol+
+        combo_unpair {
+            timeout-ms = <50>;
+            key-positions = <0 15>;
+            bindings = <&unbind_bt 0 0>;
+        };
+        // Power + Mute
+        combo_reset {
+            timeout-ms = <50>;
+            key-positions = <0 13>;
+            bindings = <&mreset 0 0>;
+        };
+        // Power + Back + Select
+        combo_bootloader {
+            timeout-ms = <50>;
+            key-positions = <0 6 8>;
+            bindings = <&mbootloader 0 0>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &kp K_POWER                                    &kp KP_MULTIPLY
+                &kp F1          &kp F2          &kp F3          &kp F4
+                      &kp ESC        &kp UP_ARROW      &kp ENTER
+                   &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW
+                 &kp HOME     &kp K_MUTE     &kp K_VOL_DN     &kp K_VOL_UP
+            >;
+        };
+    };
+};

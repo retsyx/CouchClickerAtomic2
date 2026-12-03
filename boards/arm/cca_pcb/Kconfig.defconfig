@@ -1,0 +1,24 @@
+if BOARD_CCA_PCB
+
+config BOARD
+    default "cca_pcb"
+
+config ZMK_KEYBOARD_NAME
+    default "Couch Clicker"
+
+if USB_DEVICE_STACK
+
+config USB_NRFX
+    default y
+
+endif # USB_DEVICE_STACK
+
+config BT_CTLR
+    default BT
+
+# Power the displays before the SPI driver drives their chip selects: the
+# panel's inputs must not be driven high while it is unpowered.
+config REGULATOR_FIXED_INIT_PRIORITY
+    default 60
+
+endif # BOARD_CCA_PCB

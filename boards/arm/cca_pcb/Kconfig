@@ -1,0 +1,13 @@
+# The MDBT50Q module contains REG1's inductor. L1 on the board is REG0's.
+
+config BOARD_ENABLE_DCDC
+    bool "Enable DCDC mode"
+    select SOC_DCDC_NRF52X
+    default y
+    depends on BOARD_CCA_PCB
+
+config BOARD_ENABLE_DCDC_HV
+    bool "High voltage DCDC converter"
+    select SOC_DCDC_NRF52X_HV
+    default y
+    depends on BOARD_CCA_PCB

@@ -1,0 +1,14 @@
+identifier: cca_pcb
+name: Couch Clicker Atomic 2 PCB
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+  - xtools
+supported:
+  - adc
+  - usb_device
+  - ble
+  - i2c
+  - spi

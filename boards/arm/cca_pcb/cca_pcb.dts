@@ -1,0 +1,253 @@
+/*
+ * Couch Clicker Atomic 2 PCB (other/hardware/board): a Raytac MDBT50Q-1MV2
+ * (nRF52840) with a 4x4 key matrix, four ScreenKey displays on FPC
+ * connectors, an LP5562 sinking their backlights, and a BMA400 accelerometer.
+ *
+ * Pin names in comments are the schematic's net names.
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf52840_qiaa.dtsi>
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
+#include <screenkey-panel.dtsi>
+
+#include "cca_pcb-pinctrl.dtsi"
+
+/ {
+    model = "Couch Clicker Atomic 2";
+    compatible = "cca,pcb";
+
+    chosen {
+        zephyr,code-partition = &code_partition;
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zmk,battery = &vbatt;
+        zmk,physical-layout = &default_layout;
+    };
+
+    /* Switch SWn is at row (n - 1) / 4, column (n - 1) % 4. */
+    kscan: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        col-gpios
+            = <&gpio0 31 GPIO_ACTIVE_HIGH>                      /* COL0 */
+            , <&gpio0 30 GPIO_ACTIVE_HIGH>                      /* COL1 */
+            , <&gpio0 22 GPIO_ACTIVE_HIGH>                      /* COL2 */
+            , <&gpio0 21 GPIO_ACTIVE_HIGH>                      /* COL3 */
+            ;
+
+        row-gpios
+            = <&gpio0 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* ROW0 */
+            , <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* ROW1 */
+            , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* ROW2 */
+            , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* ROW3 */
+            ;
+    };
+
+    /* Key positions, in keymap order, as the keys sit on the board. */
+    default_transform: default_transform {
+        compatible = "zmk,matrix-transform";
+        columns = <4>;
+        rows = <4>;
+
+        map = <
+            RC(0, 0)                            RC(1, 0)    /* Power, * */
+            RC(0, 1)   RC(0, 2)   RC(1, 1)   RC(1, 2)       /* F1, F2, F3, F4 */
+                 RC(0, 3)   RC(2, 3)   RC(1, 3)             /* Back, Up, Select */
+                 RC(2, 2)   RC(2, 0)   RC(2, 1)             /* Left, Down, Right */
+              RC(3, 3)  RC(3, 2)  RC(3, 0)  RC(3, 1)        /* Home, Mute, Vol-, Vol+ */
+        >;
+    };
+
+    default_layout: default_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Default Layout";
+        transform = <&default_transform>;
+        kscan = <&kscan>;
+
+        keys  //                     w   h    x    y     rot    rx    ry
+            = <&key_physical_attrs 100 100   16    0       0     0     0>
+            , <&key_physical_attrs 100 100  366    0       0     0     0>
+            , <&key_physical_attrs 100 100    0  175       0     0     0>
+            , <&key_physical_attrs 100 100  119  175       0     0     0>
+            , <&key_physical_attrs 100 100  238  175       0     0     0>
+            , <&key_physical_attrs 100 100  356  175       0     0     0>
+            , <&key_physical_attrs 100 100   53  338       0     0     0>
+            , <&key_physical_attrs 100 100  178  338       0     0     0>
+            , <&key_physical_attrs 100 100  303  338       0     0     0>
+            , <&key_physical_attrs 100 100   78  438       0     0     0>
+            , <&key_physical_attrs 100 100  178  438       0     0     0>
+            , <&key_physical_attrs 100 100  278  438       0     0     0>
+            , <&key_physical_attrs 100 100   28  575       0     0     0>
+            , <&key_physical_attrs 100 100  128  575       0     0     0>
+            , <&key_physical_attrs 100 100  228  575       0     0     0>
+            , <&key_physical_attrs 100 100  328  575       0     0     0>
+            ;
+    };
+
+    /* The battery is the module's VDDH, which the SoC can measure itself. */
+    vbatt: vbatt {
+        compatible = "zmk,battery-nrf-vddh";
+    };
+
+    /*
+     * VSCREEN: the 3.0 V buck (U3) that powers the displays and enables the
+     * LP5562. On from boot; the ScreenKey driver switches it off for deep sleep.
+     */
+    vscreen: vscreen {
+        compatible = "regulator-fixed";
+        regulator-name = "vscreen";
+        enable-gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;         /* SK_EN */
+        regulator-boot-on;
+        startup-delay-us = <5000>;
+    };
+
+    /*
+     * ScreenKey i is the schematic's "ScreenKey i" connector, under F(i + 1).
+     * Its backlight is the LP5562 output wired to SK_LEDKi: B, W, R, G.
+     */
+    screenkeys: screenkeys {
+        compatible = "cca,screenkeys";
+        reset-gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;           /* RST */
+        vdd-supply = <&vscreen>;
+        backlight-controller = <&screenkey_backlight>;
+        image-partition = <&screenkey_images_partition>;
+
+        screenkey_0 {
+            display = <&screenkey_lcd0>;
+            key-position = <2>;
+            backlight-channel = <0>;                        /* B */
+        };
+
+        screenkey_1 {
+            display = <&screenkey_lcd1>;
+            key-position = <3>;
+            backlight-channel = <3>;                        /* W */
+        };
+
+        screenkey_2 {
+            display = <&screenkey_lcd2>;
+            key-position = <4>;
+            backlight-channel = <2>;                        /* R */
+        };
+
+        screenkey_3 {
+            display = <&screenkey_lcd3>;
+            key-position = <5>;
+            backlight-channel = <1>;                        /* G */
+        };
+    };
+};
+
+&adc {
+    status = "okay";
+};
+
+&gpiote {
+    status = "okay";
+};
+
+&gpio0 {
+    status = "okay";
+    /* ACC_INT1 is detected with SENSE, so it can wake the SoC from deep sleep. */
+    sense-edge-mask = <0x00002000>;
+};
+
+&gpio1 {
+    status = "okay";
+};
+
+zephyr_udc0: &usbd {
+    status = "okay";
+};
+
+&i2c0 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-1 = <&i2c0_sleep>;
+    pinctrl-names = "default", "sleep";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+
+    /* SDO is tied low. */
+    bma400: bma400@14 {
+        compatible = "bosch,bma400";
+        reg = <0x14>;
+        int1-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;          /* ACC_INT1 */
+    };
+
+    /* Both address pins are tied low. Powered and enabled by VSCREEN. */
+    screenkey_backlight: lp5562@30 {
+        compatible = "ti,lp5562";
+        reg = <0x30>;
+    };
+};
+
+&spi2 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&spi2_default>;
+    pinctrl-1 = <&spi2_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios
+        = <&gpio1 6 GPIO_ACTIVE_LOW>                        /* CS0 */
+        , <&gpio1 7 GPIO_ACTIVE_LOW>                        /* CS1 */
+        , <&gpio1 4 GPIO_ACTIVE_LOW>                        /* CS2 */
+        , <&gpio0 28 GPIO_ACTIVE_LOW>                       /* CS3 */
+        ;
+
+    screenkey_lcd0: lcd@0 {
+        compatible = "sitronix,st7735r";
+        reg = <0>;
+        cmd-data-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;        /* DC */
+        SCREENKEY_PANEL_PROPERTIES
+    };
+
+    screenkey_lcd1: lcd@1 {
+        compatible = "sitronix,st7735r";
+        reg = <1>;
+        cmd-data-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+        SCREENKEY_PANEL_PROPERTIES
+    };
+
+    screenkey_lcd2: lcd@2 {
+        compatible = "sitronix,st7735r";
+        reg = <2>;
+        cmd-data-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+        SCREENKEY_PANEL_PROPERTIES
+    };
+
+    screenkey_lcd3: lcd@3 {
+        compatible = "sitronix,st7735r";
+        reg = <3>;
+        cmd-data-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+        SCREENKEY_PANEL_PROPERTIES
+    };
+};
+
+/* No bootloader and no external flash: everything is in the SoC's 1 MB. */
+&flash0 {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        code_partition: partition@0 {
+            reg = <0x00000000 0x000d4000>;
+        };
+
+        /* One 36 KB slot per ScreenKey. */
+        screenkey_images_partition: partition@d4000 {
+            label = "screenkey-images";
+            reg = <0x000d4000 0x00024000>;
+        };
+
+        storage_partition: partition@f8000 {
+            reg = <0x000f8000 0x00008000>;
+        };
+    };
+};

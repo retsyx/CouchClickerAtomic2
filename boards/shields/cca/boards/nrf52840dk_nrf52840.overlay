@@ -8,7 +8,7 @@
 
 #include <zephyr/dt-bindings/pwm/pwm.h>
 
-#include "../screenkey-panel.dtsi"
+#include <screenkey-panel.dtsi>
 
 /* Key matrix: 5 columns x 3 rows, col2row diodes. */
 #define CCA_COL0 &gpio0 3                           /* A0 */
