@@ -7598,7 +7598,7 @@
 	)
 	(global_label "VBUS"
 		(shape input)
-		(at 154.94 147.32 0)
+		(at 162.56 147.32 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7608,7 +7608,7 @@
 		)
 		(uuid "782678ff-c9fb-42ee-9991-059c058d0dca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.8238 147.32 0)
+			(at 170.4438 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14548,7 +14548,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 154.94 147.32 0)
+		(at 162.56 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14559,7 +14559,7 @@
 		(fields_autoplaced yes)
 		(uuid "b1b7562e-bf9d-4d3f-aaee-6ae6604bd693")
 		(property "Reference" "#FLG03"
-			(at 154.94 145.415 0)
+			(at 162.56 145.415 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14570,7 +14570,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 154.94 142.24 0)
+			(at 162.56 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14580,7 +14580,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 147.32 0)
+			(at 162.56 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14591,7 +14591,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 147.32 0)
+			(at 162.56 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14602,7 +14602,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 154.94 147.32 0)
+			(at 162.56 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15788,7 +15788,7 @@
 		(dnp no)
 		(uuid "d44951cc-b04f-43cc-9e83-69e3d3dc0ad0")
 		(property "Reference" "R7"
-			(at 160.02 160.02 90)
+			(at 160.02 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15798,7 +15798,7 @@
 			)
 		)
 		(property "Value" "27"
-			(at 160.02 162.56 90)
+			(at 160.02 160.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17194,7 +17194,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 147.32) (xy 143.51 147.32)
+			(xy 139.7 147.32) (xy 151.13 147.32)
 		)
 		(stroke
 			(width 0)
@@ -17204,7 +17204,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 147.32) (xy 154.94 147.32)
+			(xy 158.75 147.32) (xy 162.56 147.32)
 		)
 		(stroke
 			(width 0)
@@ -17214,7 +17214,7 @@
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 147.32 147.32 90)
+		(at 154.94 147.32 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17224,7 +17224,7 @@
 		(dnp no)
 		(uuid "aee905bd-5976-441d-8dcd-1c4287c22076")
 		(property "Reference" "F1"
-			(at 147.32 142.24 90)
+			(at 154.94 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17234,7 +17234,7 @@
 			)
 		)
 		(property "Value" "750mA"
-			(at 147.32 144.78 90)
+			(at 154.94 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17244,7 +17244,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 147.32 147.32 90)
+			(at 154.94 147.32 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17255,7 +17255,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
-			(at 147.32 147.32 90)
+			(at 154.94 147.32 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17266,7 +17266,7 @@
 			)
 		)
 		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 147.32 147.32 90)
+			(at 154.94 147.32 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17277,7 +17277,7 @@
 			)
 		)
 		(property "MPN" "Bourns MF-NSMF075/13X-2"
-			(at 147.32 147.32 90)
+			(at 154.94 147.32 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17301,6 +17301,68 @@
 				)
 			)
 		)
+	)
+	(label "VBUS_IN"
+		(at 140.97 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7d9f90f-0d58-46d7-aa1b-19c685f937df")
+	)
+	(wire
+		(pts
+			(xy 156.21 165.1) (xy 156.21 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d4d7130-df40-47c7-81ea-495e0daf93bc")
+	)
+	(junction
+		(at 156.21 165.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da878b0d-3d97-400c-ab59-de8e753d260d")
+	)
+	(label "USB_D-"
+		(at 156.21 163.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d30cc5c-ffe1-45b4-8dc6-f238105196d3")
+	)
+	(wire
+		(pts
+			(xy 156.21 167.64) (xy 156.21 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61479df8-227a-405f-8a56-481d66df243e")
+	)
+	(junction
+		(at 156.21 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "357d988e-90c8-474f-b745-9932601734af")
+	)
+	(label "USB_D+"
+		(at 156.21 168.91 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a02471f-5824-4679-87ec-9a2d6390814d")
 	)
 	(sheet
 		(at 176.53 153.67)
