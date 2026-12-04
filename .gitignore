@@ -12,3 +12,4 @@ fp-info-cache
 **/board-backups
 .zmk/
 .codex/
+*.kicad_prl
