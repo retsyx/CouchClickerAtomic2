@@ -21998,6 +21998,78 @@
 			)
 		)
 	)
+	(gr_text "VDD"
+		(at 129.406905 25.865 0)
+		(layer "B.SilkS")
+		(uuid "356eb93d-c617-4785-ba0f-0a8521e3fa4f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SWDIO"
+		(at 129.406905 27.135 0)
+		(layer "B.SilkS")
+		(uuid "6ec248dd-3f69-46fe-a2c0-6e90f2b16c63")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "NC"
+		(at 134.220714 25.865 0)
+		(layer "B.SilkS")
+		(uuid "f2c18b74-5820-4b6b-8da9-0cbbf8a0594d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SWCLK"
+		(at 134.220714 27.135 0)
+		(layer "B.SilkS")
+		(uuid "7f4bf4a3-f5a6-46b4-9c83-d53caa3db86d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 139.034525 25.865 0)
+		(layer "B.SilkS")
+		(uuid "034fbb1f-7ee7-4a50-8f3b-c3718a7a18c2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "NC"
+		(at 139.034525 27.135 0)
+		(layer "B.SilkS")
+		(uuid "4c2e0de5-34ba-4747-a4f9-c19798e97ef2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "+"
 		(at 139.362798 135.330125 0)
 		(layer "B.SilkS")
