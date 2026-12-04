@@ -30,13 +30,14 @@ Without a USB host, the bootloader returns to the firmware after 3 seconds. It a
 
 ## Building the bootloader
 
-Needs git, make, python3 with `intelhex`, and `arm-none-eabi-gcc` from the [Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) on the PATH. The bootloader's releases use 12.3.Rel1. The `arm-zephyr-eabi-gcc` in nRF Connect's toolchain won't do: it has no newlib-nano.
-
 ```sh
-other/bootloader/build.sh ~/src
+other/bootloader/setup.sh
+other/bootloader/build.sh
 ```
 
-It clones the bootloader into the given directory, adds the board and builds:
+`setup.sh` is run once. It fetches the [Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) 12.3.Rel1, which the bootloader's releases are built with, a Python environment with `intelhex`, and the bootloader's source. All of it goes into `other/bootloader/build`, which git ignores, and nothing is installed elsewhere. It needs git, curl and python3. The `arm-zephyr-eabi-gcc` in nRF Connect's toolchain won't do: it has no newlib-nano.
+
+`build.sh` needs make. It adds the board to that source, with the USB ID and drive name from [other/bootloader/custom.conf](../other/bootloader/custom.conf), and builds into `other/bootloader/build`:
 
 - `cca_pcb_bootloader-0.11.0_s140_6.1.1.hex`: MBR, SoftDevice and bootloader, for SWD.
 - `update-cca_pcb_bootloader-0.11.0_nosd.uf2`: replaces an installed bootloader through its own drive. It is accepted only by a bootloader with the same USB VID/PID.
@@ -61,7 +62,7 @@ The board has no reset button, so a firmware that can't reach `&bootloader` can 
 
 ## Notes
 
-- The USB VID/PID, 0x1209/0x0001, is pid.codes' test PID, for in-house testing only. Units that leave the house need a PID of their own in `other/bootloader/cca_pcb/board.h`.
+- The USB VID/PID, 0x1209/0x0001, is pid.codes' test PID, for in-house testing only. Units that leave the house need a PID of their own in `other/bootloader/custom.conf`.
 - Other boards' bootloaders drive LED and button pins, and nearly all of them use pins this board uses: the nice!nano's LED pin is this board's I2C SDA. The README names the one stock binary that fits.
 
 Not verified on hardware yet. Checked offline: the firmware is linked at 0x26000, `zmk.uf2` has family 0xada52840 and covers only the firmware's pages, and the bootloader builds with this board definition.

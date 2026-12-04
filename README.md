@@ -42,12 +42,12 @@ With it, the bootloader's drive is named `FTHR840BOOT` and carries Adafruit's US
 
 #### Building our own
 
-This is needed for a USB ID and drive name of our own, which are fixed in the binary. The board definition is in [other/bootloader/cca_pcb](other/bootloader/cca_pcb). It drives no pins, names the drive `CCA2BOOT`, sets the supply to 3.0 V itself, and for now carries pid.codes' test USB ID (0x1209/0x0001), which is for in-house use only.
+This is needed for a USB ID and drive name of our own, which are fixed in the binary. [other/bootloader](other/bootloader) has what builds it:
 
-1. Install the [Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) 12.3.Rel1, the version the bootloader's releases are built with: download the `arm-none-eabi` archive for the host, unpack it and put its `bin` directory on the `PATH`. The toolchain that builds ZMK can't build the bootloader.
-2. Have git, make and python3 with the `intelhex` package (`pip3 install intelhex`).
-3. Set the USB ID and the names in `other/bootloader/cca_pcb/board.h`.
-4. Run `other/bootloader/build.sh DIR`. It clones the bootloader's source into `DIR`, adds the board and builds `cca_pcb_bootloader-0.11.0_s140_6.1.1.hex`.
-5. Install that file over SWD, which erases the chip, then copy `zmk.uf2` to the drive.
+1. `other/bootloader/setup.sh` fetches the toolchain and the bootloader's source into `other/bootloader/build`. It is run once.
+2. `other/bootloader/custom.conf` holds the USB ID and the drive name. For now they are pid.codes' test USB ID (0x1209/0x0001), which is for in-house use only, and `CCA2BOOT`.
+3. `other/bootloader/build.sh` builds `cca_pcb_bootloader-0.11.0_s140_6.1.1.hex` into `other/bootloader/build`.
+
+Install that file over SWD, which erases the chip, then copy `zmk.uf2` to the drive. Unlike the ready-made binary, this bootloader drives no pins and sets the supply to 3.0 V itself.
 
 A bootloader replaces itself from a `.uf2` file only if the new one has the same USB ID. Moving from the ready-made binary to our own, or to a new USB ID, therefore goes over SWD again.

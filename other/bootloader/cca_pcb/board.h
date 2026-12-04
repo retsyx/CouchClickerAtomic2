@@ -28,16 +28,12 @@
 #define BLEDIS_MODEL        "Couch Clicker Atomic 2"
 
 /*
- * pid.codes test VID/PID. It is not unique and must not be used outside
- * test environments: get a PID for this board before units are distributed.
- * A UF2 bootloader update is only accepted if it carries the same VID/PID.
+ * USB_DESC_VID, USB_DESC_UF2_PID, USB_DESC_CDC_ONLY_PID and UF2_VOLUME_LABEL.
+ * build.sh writes this header from custom.conf.
  */
-#define USB_DESC_VID          0x1209
-#define USB_DESC_UF2_PID      0x0001
-#define USB_DESC_CDC_ONLY_PID 0x0001
+#include "cca_pcb_custom.h"
 
 #define UF2_PRODUCT_NAME "Couch Clicker Atomic 2"
-#define UF2_VOLUME_LABEL "CCA2BOOT"
 #define UF2_BOARD_ID     "nRF52840-CCA2-v1"
 #define UF2_INDEX_URL    "https://github.com/retsyx/CouchClickerAtomic2"
 
