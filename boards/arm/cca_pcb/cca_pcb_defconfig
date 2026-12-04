@@ -28,3 +28,7 @@ CONFIG_ZMK_SLEEP=y
 
 # Idle, and so dark ScreenKeys, after 15 s without a key press or movement.
 CONFIG_ZMK_IDLE_TIMEOUT=15000
+
+# 17.5 mA a backlight, the LP5562's power-on current, of the 25.5 mA the
+# devicetree allows.
+CONFIG_CCA_SCREENKEY_BACKLIGHT_PERCENT=69
