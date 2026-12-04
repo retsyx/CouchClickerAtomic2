@@ -15963,6 +15963,12 @@
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/6e238d46-e948-48ec-96ac-f79b3037ddbe")
 		(sheetname "/board 2/")
 		(sheetfile "board2.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17348,7 +17354,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.10-Pad3)")
 			(pinfunction "P1.10_3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "80cc622f-0aa5-4030-b345-728344cb95e0")
 		)
 		(pad "4" smd rect
@@ -17357,7 +17363,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.11-Pad4)")
 			(pinfunction "P1.11_4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "0e0ee602-2d6e-4d79-aaa7-80f66dd7ff89")
 		)
 		(pad "5" smd rect
@@ -17366,7 +17372,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.12-Pad5)")
 			(pinfunction "P1.12_5")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d903a394-71e1-4145-81d4-864491f77557")
 		)
 		(pad "6" smd rect
@@ -17375,7 +17381,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.13-Pad6)")
 			(pinfunction "P1.13_6")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "2286f446-6ead-4a15-b633-5997577a1c61")
 		)
 		(pad "7" smd rect
@@ -17384,7 +17390,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.14-Pad7)")
 			(pinfunction "P1.14_7")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "2d22c788-96f7-48a7-9653-2fe432ece00b")
 		)
 		(pad "8" smd rect
@@ -17393,7 +17399,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.15-Pad8)")
 			(pinfunction "P1.15_8")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "6ba9ce1d-a510-4bf3-a819-2a5260be8331")
 		)
 		(pad "9" smd rect
@@ -17402,7 +17408,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.03-Pad9)")
 			(pinfunction "P0.03_9")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "00a63778-d8fe-47d4-8d90-09e7c190efbe")
 		)
 		(pad "10" smd rect
@@ -17420,7 +17426,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.02-Pad11)")
 			(pinfunction "P0.02_11")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d304af17-4017-443c-9aa1-e51910a0efaf")
 		)
 		(pad "12" smd rect
@@ -17465,7 +17471,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.27-Pad16)")
 			(pinfunction "P0.27_16")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "87f81c81-e948-4b38-bd4c-d81cb497cd37")
 		)
 		(pad "17" smd rect
@@ -17492,7 +17498,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.26-Pad19)")
 			(pinfunction "P0.26_19")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "36fcb3ec-ec5b-4949-8118-1acf3d96ceed")
 		)
 		(pad "20" smd rect
@@ -17501,7 +17507,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.04-Pad20)")
 			(pinfunction "P0.04_20")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "f9830f09-32ca-4503-8d14-a5b818231be5")
 		)
 		(pad "21" smd rect
@@ -17510,7 +17516,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.05-Pad21)")
 			(pinfunction "P0.05_21")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "fe6f7963-cb87-42a2-8d9e-a38bce86d553")
 		)
 		(pad "22" smd rect
@@ -17528,7 +17534,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.07-Pad23)")
 			(pinfunction "P0.07_23")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "77670d66-6a72-453a-b65d-0263ecac4dd9")
 		)
 		(pad "24" smd rect
@@ -17546,7 +17552,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.08-Pad25)")
 			(pinfunction "P1.08_25")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "15adec68-4807-4181-8df2-4983583a7e97")
 		)
 		(pad "26" smd rect
@@ -17564,7 +17570,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.11-Pad27)")
 			(pinfunction "P0.11_27")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "fe360bf3-308c-4a5b-986e-f11b66e26967")
 		)
 		(pad "28" smd rect
@@ -17582,7 +17588,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.12-Pad29)")
 			(pinfunction "P0.12_29")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "db8bbfd8-4078-4134-bcdf-fe1826630047")
 		)
 		(pad "30" smd rect
@@ -17645,7 +17651,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.14-Pad36)")
 			(pinfunction "P0.14_36")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "ebc8706a-2745-424c-9f12-aad4c732169d")
 		)
 		(pad "37" smd rect
@@ -17663,7 +17669,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.16-Pad38)")
 			(pinfunction "P0.16_38")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "06b30a48-0998-438f-8a9c-054714e2a1d2")
 		)
 		(pad "39" smd rect
@@ -17681,7 +17687,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.18-Pad40)")
 			(pinfunction "P0.18_40")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d12c9b82-eeb1-497e-a13e-97d8cf4e43d3")
 		)
 		(pad "41" smd rect
@@ -17726,7 +17732,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.23-Pad45)")
 			(pinfunction "P0.23_45")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "2a13fb87-d3a6-4814-abfe-93528c096746")
 		)
 		(pad "46" smd rect
@@ -17744,7 +17750,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.00-Pad47)")
 			(pinfunction "P1.00_47")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "3258b238-c518-4981-93d5-ec9f04c808a2")
 		)
 		(pad "48" smd rect
@@ -17762,7 +17768,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.25-Pad49)")
 			(pinfunction "P0.25_49")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "7d19405b-977c-4292-983e-bb9990b88065")
 		)
 		(pad "50" smd rect
@@ -17771,7 +17777,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.02-Pad50)")
 			(pinfunction "P1.02_50")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "eba72222-69a1-46fc-806c-cc2f11d41e98")
 		)
 		(pad "51" smd rect
@@ -17789,7 +17795,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.09-Pad52)")
 			(pinfunction "P0.09_52")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "aee6a02d-a8de-49b9-abbc-a5a1ed5582f0")
 		)
 		(pad "53" smd rect
@@ -17807,7 +17813,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P0.10-Pad54)")
 			(pinfunction "P0.10_54")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "f9f77f97-4cf6-4696-9e0e-81372357fc97")
 		)
 		(pad "55" smd rect
@@ -17870,7 +17876,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-P1.01-Pad61)")
 			(pinfunction "P1.01_61")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "5a19ce15-348d-4ed5-98eb-da0dfc4db253")
 		)
 		(zone
@@ -19197,19 +19203,6 @@
 				(justify mirror)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "9b32eea3-3e36-4f07-b55e-433d7cede740")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(property "MPN" "Bourns MF-NSMF075/13X-2"
 			(at 0 0 0)
 			(unlocked yes)
@@ -19228,6 +19221,12 @@
 		(path "/aee905bd-5976-441d-8dcd-1c4287c22076")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19290,6 +19289,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.2)
 			(net "/VBUS_IN")
+			(pintype "passive")
 			(uuid "159dca50-3984-4599-904d-ef14a71b32cf")
 		)
 		(pad "2" smd roundrect
@@ -19298,6 +19298,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.2)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "40fbddf9-f63a-4d78-aeac-83f6e16af43e")
 		)
 		(embedded_fonts no)
