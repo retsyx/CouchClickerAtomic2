@@ -62,6 +62,6 @@ The board has no reset button, so a firmware that can't reach `&bootloader` can 
 ## Notes
 
 - The USB VID/PID, 0x1209/0x0001, is pid.codes' test PID, for in-house testing only. Units that leave the house need a PID of their own in `other/bootloader/cca_pcb/board.h`.
-- Don't install another board's bootloader. They drive LED and button pins, and the nice!nano's LED pin is this board's I2C SDA.
+- Other boards' bootloaders drive LED and button pins, and nearly all of them use pins this board uses: the nice!nano's LED pin is this board's I2C SDA. The README names the one stock binary that fits.
 
 Not verified on hardware yet. Checked offline: the firmware is linked at 0x26000, `zmk.uf2` has family 0xada52840 and covers only the firmware's pages, and the bootloader builds with this board definition.
