@@ -8663,7 +8663,7 @@
 		(layer "B.Cu")
 		(uuid "343c2bd8-8648-4cbe-b63d-f2fd2302bfcf")
 		(at 143.051562 69.2375)
-		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n.")
+		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
 		(tags "FPC FFC connector slot ScreenKey GCT FFC2B28")
 		(property "Reference" "J4"
 			(at -1.651562 13.8625 180)
@@ -9041,6 +9041,30 @@
 			)
 			(layer "B.Fab")
 			(uuid "a33cf343-98cd-4340-9d37-475062854179")
+		)
+		(fp_text user "12"
+			(at -5.3 9.8 180)
+			(layer "B.SilkS")
+			(uuid "3ef4e1a9-41ed-4165-b43c-4ce5da43b252")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "1"
+			(at 4.95 9.8 180)
+			(layer "B.SilkS")
+			(uuid "22459a8d-70bb-452b-8d4e-1e399c227a20")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
 		)
 		(fp_text user "FPC"
 			(at 0 6.8 180)
@@ -9979,7 +10003,7 @@
 		(layer "B.Cu")
 		(uuid "5cb035a1-fd66-4328-9d86-eb13bddd476f")
 		(at 97.807812 69.2375)
-		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n.")
+		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
 		(tags "FPC FFC connector slot ScreenKey GCT FFC2B28")
 		(property "Reference" "J3"
 			(at -1.647812 13.8625 180)
@@ -10357,6 +10381,30 @@
 			)
 			(layer "B.Fab")
 			(uuid "4f9d9c49-4806-47ae-9b29-f0433e6e610e")
+		)
+		(fp_text user "12"
+			(at -5.3 9.8 180)
+			(layer "B.SilkS")
+			(uuid "fe5aa86f-9a89-4f5b-a8a4-9fb827f77240")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "1"
+			(at 4.95 9.8 180)
+			(layer "B.SilkS")
+			(uuid "6920da12-cd97-4ea5-aaf0-dfaa5062d9bf")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
 		)
 		(fp_text user "FPC"
 			(at 0 6.8 180)
@@ -13322,7 +13370,7 @@
 		(layer "B.Cu")
 		(uuid "8af66c0d-e8fe-46cd-866b-a59c76eff6e9")
 		(at 120.429688 69.2375)
-		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n.")
+		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
 		(tags "FPC FFC connector slot ScreenKey GCT FFC2B28")
 		(property "Reference" "J2"
 			(at -1.649688 13.8625 180)
@@ -13700,6 +13748,30 @@
 			)
 			(layer "B.Fab")
 			(uuid "a476fcd9-a259-4a49-abc8-c38dec830d20")
+		)
+		(fp_text user "12"
+			(at -5.3 9.8 180)
+			(layer "B.SilkS")
+			(uuid "a690823c-d46c-4ee3-9d70-aacbd163db6f")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "1"
+			(at 4.95 9.8 180)
+			(layer "B.SilkS")
+			(uuid "8ea5d90d-7993-4641-aa3a-7b3f38962d48")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
 		)
 		(fp_text user "FPC"
 			(at 0 6.8 180)
@@ -18613,7 +18685,7 @@
 		(layer "B.Cu")
 		(uuid "c9c27bc2-7b58-4ef7-ae57-8c9c759a4a96")
 		(at 75.185938 69.2375)
-		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n.")
+		(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the switch centre: place on B.Cu at the switch position, rotation 0, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
 		(tags "FPC FFC connector slot ScreenKey GCT FFC2B28")
 		(property "Reference" "J1"
 			(at -1.645938 13.8625 180)
@@ -18991,6 +19063,30 @@
 			)
 			(layer "B.Fab")
 			(uuid "e95c6ff5-291b-48ee-a1dc-c154c9ab3fb7")
+		)
+		(fp_text user "12"
+			(at -5.3 9.8 180)
+			(layer "B.SilkS")
+			(uuid "fc2e299a-80e0-4503-b594-d6ab3567aa89")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "1"
+			(at 4.95 9.8 180)
+			(layer "B.SilkS")
+			(uuid "4d50dbea-985b-49d3-bb73-df3116908b1e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
 		)
 		(fp_text user "FPC"
 			(at 0 6.8 180)
