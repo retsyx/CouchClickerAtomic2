@@ -799,7 +799,7 @@
 	)
 	(text "SW13 Vol-"
 		(exclude_from_sim no)
-		(at 252.73 82.55 0)
+		(at 252.73 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -829,7 +829,7 @@
 	)
 	(text "SW14 Vol+"
 		(exclude_from_sim no)
-		(at 252.73 92.71 0)
+		(at 252.73 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -839,7 +839,7 @@
 	)
 	(text "SW10 Right"
 		(exclude_from_sim no)
-		(at 163.83 92.71 0)
+		(at 163.83 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -849,7 +849,7 @@
 	)
 	(text "SW8 Select"
 		(exclude_from_sim no)
-		(at 74.93 113.03 0)
+		(at 74.93 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -880,7 +880,7 @@
 	)
 	(text "SW15 Mute"
 		(exclude_from_sim no)
-		(at 252.73 102.87 0)
+		(at 252.73 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -890,7 +890,7 @@
 	)
 	(text "SW4 Back"
 		(exclude_from_sim no)
-		(at 74.93 92.71 0)
+		(at 74.93 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -900,7 +900,7 @@
 	)
 	(text "SW1 Power"
 		(exclude_from_sim no)
-		(at 74.93 82.55 0)
+		(at 74.93 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -921,7 +921,7 @@
 	)
 	(text "SW11 Left"
 		(exclude_from_sim no)
-		(at 163.83 102.87 0)
+		(at 163.83 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2340,7 +2340,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 163.83 106.68 0)
+		(at 163.83 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2350,7 +2350,7 @@
 		(dnp no)
 		(uuid "1bfa96a1-0059-487a-b65b-b4252b9957c4")
 		(property "Reference" "D24"
-			(at 172.72 105.41 0)
+			(at 172.72 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2361,7 +2361,7 @@
 			)
 		)
 		(property "Value" "597-6901-607F"
-			(at 172.72 107.95 0)
+			(at 172.72 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2372,7 +2372,7 @@
 			)
 		)
 		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
-			(at 163.83 106.68 0)
+			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2383,7 +2383,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
-			(at 163.83 106.68 0)
+			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2394,7 +2394,7 @@
 			)
 		)
 		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
-			(at 163.83 106.68 0)
+			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2405,7 +2405,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 163.83 106.68 0)
+			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3273,7 +3273,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 74.93 116.84 0)
+		(at 74.93 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3283,7 +3283,7 @@
 		(dnp no)
 		(uuid "73fea899-d146-4b6b-b5b1-858cd5f10aab")
 		(property "Reference" "D21"
-			(at 83.82 115.57 0)
+			(at 83.82 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3294,7 +3294,7 @@
 			)
 		)
 		(property "Value" "597-6901-607F"
-			(at 83.82 118.11 0)
+			(at 83.82 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3305,7 +3305,7 @@
 			)
 		)
 		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
-			(at 74.93 116.84 0)
+			(at 74.93 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3316,7 +3316,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
-			(at 74.93 116.84 0)
+			(at 74.93 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3327,7 +3327,7 @@
 			)
 		)
 		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
-			(at 74.93 116.84 0)
+			(at 74.93 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3338,7 +3338,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 74.93 116.84 0)
+			(at 74.93 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3786,7 +3786,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 163.83 96.52 0)
+		(at 163.83 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3796,7 +3796,7 @@
 		(dnp no)
 		(uuid "adf5f7c1-0d4f-4753-b642-ab01a2b8e192")
 		(property "Reference" "D23"
-			(at 172.72 95.25 0)
+			(at 172.72 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3807,7 +3807,7 @@
 			)
 		)
 		(property "Value" "597-6901-607F"
-			(at 172.72 97.79 0)
+			(at 172.72 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3818,7 +3818,7 @@
 			)
 		)
 		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
-			(at 163.83 96.52 0)
+			(at 163.83 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3829,7 +3829,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
-			(at 163.83 96.52 0)
+			(at 163.83 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3840,7 +3840,7 @@
 			)
 		)
 		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
-			(at 163.83 96.52 0)
+			(at 163.83 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3851,7 +3851,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 163.83 96.52 0)
+			(at 163.83 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4114,7 +4114,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 252.73 86.36 0)
+		(at 252.73 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4124,6 +4124,98 @@
 		(dnp no)
 		(uuid "d91ee8cb-d2b4-4035-8f27-33d47b8f175b")
 		(property "Reference" "D26"
+			(at 261.62 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "597-6901-607F"
+			(at 261.62 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
+			(at 252.73 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
+			(at 252.73 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
+			(at 252.73 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 252.73 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7468d1c7-a107-4519-8c88-004e14d6e714")
+		)
+		(pin "2"
+			(uuid "715389d8-51d5-42e9-b06b-8ee88cfced9c")
+		)
+		(instances
+			(project "board"
+				(path "/8af21ac9-b765-4330-ab10-c83e78670426/ad8bef4e-c676-4e5d-ac49-b6fa11e33594"
+					(reference "D26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 252.73 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dbfec0ee-3528-4e6a-ac8d-67cb7dae5e59")
+		(property "Reference" "D28"
 			(at 261.62 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4190,15 +4282,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7468d1c7-a107-4519-8c88-004e14d6e714")
+			(uuid "a0d13f68-95c2-4df5-af7c-bb641e7177d9")
 		)
 		(pin "2"
-			(uuid "715389d8-51d5-42e9-b06b-8ee88cfced9c")
+			(uuid "1f0cdbb4-ab14-45f6-83ac-4a91960b227c")
 		)
 		(instances
 			(project "board"
 				(path "/8af21ac9-b765-4330-ab10-c83e78670426/ad8bef4e-c676-4e5d-ac49-b6fa11e33594"
-					(reference "D26")
+					(reference "D28")
 					(unit 1)
 				)
 			)
@@ -4214,8 +4306,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dbfec0ee-3528-4e6a-ac8d-67cb7dae5e59")
-		(property "Reference" "D28"
+		(uuid "e10d7bf6-527c-4f5b-bad4-235b2e42cba6")
+		(property "Reference" "D27"
 			(at 261.62 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4272,98 +4364,6 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 252.73 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a0d13f68-95c2-4df5-af7c-bb641e7177d9")
-		)
-		(pin "2"
-			(uuid "1f0cdbb4-ab14-45f6-83ac-4a91960b227c")
-		)
-		(instances
-			(project "board"
-				(path "/8af21ac9-b765-4330-ab10-c83e78670426/ad8bef4e-c676-4e5d-ac49-b6fa11e33594"
-					(reference "D28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 252.73 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e10d7bf6-527c-4f5b-bad4-235b2e42cba6")
-		(property "Reference" "D27"
-			(at 261.62 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "597-6901-607F"
-			(at 261.62 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
-			(at 252.73 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
-			(at 252.73 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
-			(at 252.73 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 252.73 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4593,7 +4593,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 74.93 86.36 0)
+		(at 74.93 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4603,6 +4603,98 @@
 		(dnp no)
 		(uuid "f2960d27-c64b-4bcc-9d7b-dd28b33c65bc")
 		(property "Reference" "D18"
+			(at 83.82 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "597-6901-607F"
+			(at 83.82 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
+			(at 74.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
+			(at 74.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
+			(at 74.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 74.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c6c4375-17b1-4cfd-be7f-ff72f56d96a3")
+		)
+		(pin "2"
+			(uuid "8c47758b-a129-43e8-ad6b-ffe7b2e26364")
+		)
+		(instances
+			(project "board"
+				(path "/8af21ac9-b765-4330-ab10-c83e78670426/ad8bef4e-c676-4e5d-ac49-b6fa11e33594"
+					(reference "D18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 74.93 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fb7e7c64-1576-43fb-b706-b06b93f591fe")
+		(property "Reference" "D19"
 			(at 83.82 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4659,98 +4751,6 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 74.93 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0c6c4375-17b1-4cfd-be7f-ff72f56d96a3")
-		)
-		(pin "2"
-			(uuid "8c47758b-a129-43e8-ad6b-ffe7b2e26364")
-		)
-		(instances
-			(project "board"
-				(path "/8af21ac9-b765-4330-ab10-c83e78670426/ad8bef4e-c676-4e5d-ac49-b6fa11e33594"
-					(reference "D18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 74.93 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fb7e7c64-1576-43fb-b706-b06b93f591fe")
-		(property "Reference" "D19"
-			(at 83.82 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "597-6901-607F"
-			(at 83.82 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
-			(at 74.93 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
-			(at 74.93 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Dialight 597-6901-607F white reverse-mount chip LED, 3.2x1.6x1.1 mm, 20 mA max, shines through a 1.98 mm hole in the board"
-			(at 74.93 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 74.93 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
