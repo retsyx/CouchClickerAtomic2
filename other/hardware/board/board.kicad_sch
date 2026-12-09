@@ -8075,8 +8075,8 @@
 			)
 		)
 	)
-	(global_label "I2C1_SDA"
-		(shape bidirectional)
+	(global_label "I2C1_SCL"
+		(shape output)
 		(at 262.89 151.13 270)
 		(effects
 			(font
@@ -8122,8 +8122,8 @@
 			)
 		)
 	)
-	(global_label "I2C1_SCL"
-		(shape output)
+	(global_label "I2C1_SDA"
+		(shape bidirectional)
 		(at 219.71 87.63 180)
 		(effects
 			(font
