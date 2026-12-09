@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Dialight 597-6xx1-60xF reverse-mount chip LED, 3.2x1.6x1.1 mm. The lens points into the board and shines out of the other side through the hole. Land pattern per Dialight drawing C-17970. Pad 1 is the cathode.")
+	(descr "Dialight 597-6xx1-60xF reverse-mount chip LED, 3.2x1.6x1.1 mm. The lens points into the board and shines out of the other side through the hole. Land pattern per Dialight drawing C-17970, except that the inner edge of each pad is pulled back 0.195 mm to clear the hole by 0.25 mm. Pad 1 is the cathode.")
 	(tags "LED reverse mount 1206 Dialight 597")
 	(property "Reference" "REF**"
 		(at 0 -2.2 0)
@@ -181,14 +181,14 @@
 		(uuid "cb52840d-bcf5-457f-8acb-45aedb65e637")
 	)
 	(pad "1" smd rect
-		(at -1.795 0)
-		(size 1.5 1.59)
+		(at -1.8925 0)
+		(size 1.305 1.59)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "c86f1f6b-68e6-49cd-9f3c-10cf5f137a51")
 	)
 	(pad "2" smd rect
-		(at 1.795 0)
-		(size 1.5 1.59)
+		(at 1.8925 0)
+		(size 1.305 1.59)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "593aa7ca-98c3-4c2e-9fd5-19765525bd11")
 	)
