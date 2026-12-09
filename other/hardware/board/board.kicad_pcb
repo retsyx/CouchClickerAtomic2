@@ -29547,6 +29547,14 @@
 		(uuid "8e8f616f-9fe8-44f2-81f5-9b88616fd228")
 	)
 	(via
+		(at 114.94 36.9)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "8f098b32-3240-4fd4-852e-77e178806df8")
+	)
+	(via
 		(at 136.5 132.616)
 		(size 0.6)
 		(drill 0.3)
