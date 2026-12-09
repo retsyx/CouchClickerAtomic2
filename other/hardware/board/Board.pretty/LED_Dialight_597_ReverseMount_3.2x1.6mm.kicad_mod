@@ -193,4 +193,15 @@
 		(uuid "593aa7ca-98c3-4c2e-9fd5-19765525bd11")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

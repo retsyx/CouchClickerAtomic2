@@ -5778,6 +5778,17 @@
 			(uuid "dbf622d9-0329-4847-84bd-a2a314b56a38")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
 		(layer "B.Cu")
@@ -6006,6 +6017,17 @@
 			(uuid "f7f9d164-b1b2-4890-9882-f56d695e4a54")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
 		(layer "B.Cu")
@@ -6234,6 +6256,17 @@
 			(uuid "1ad29114-4a46-4814-ac42-f7fd62144c36")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "B.Cu")
@@ -6848,6 +6881,17 @@
 			(uuid "18197efe-dbdb-4cbc-b831-b30aae32dd9a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
 		(layer "B.Cu")
@@ -7289,6 +7333,17 @@
 			(uuid "61ca430c-4099-44cf-bcbc-56175f1e6827")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:LED_Dialight_597_ReverseMount_3.2x1.6mm"
 		(layer "B.Cu")
@@ -7517,6 +7572,17 @@
 			(uuid "2e9a8aef-eace-4e71-a102-0a0e6c23d476")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -9180,6 +9246,17 @@
 			(uuid "d6a60e38-8ad9-4709-8b3f-56064f555920")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -10133,6 +10210,17 @@
 			(uuid "78eadc20-db35-48c9-9e0b-c56991f329c6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
@@ -14113,6 +14201,17 @@
 			(uuid "8673e870-4960-43bb-889a-bf1e5d6213cc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -15981,6 +16080,17 @@
 			(uuid "736b7392-e15c-4141-b4f3-5584da892d8c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:ScreenKey_FFC2B28-12_Slot"
 		(layer "B.Cu")
@@ -17377,6 +17487,17 @@
 			(uuid "1baee392-2801-4cae-9a33-e3ae7fa45353")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -22244,6 +22365,17 @@
 			(uuid "12419a2c-ad12-42bc-b7f6-f6e1bdb6ba2f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Board:ScreenKey_FFC2B28-12_Slot"
 		(layer "B.Cu")
@@ -23201,6 +23333,17 @@
 			(uuid "de816703-9afe-4546-a671-517ceb9fbbfd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_SO:MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm"
 		(layer "B.Cu")
@@ -24344,6 +24487,17 @@
 			(uuid "24ae0022-d77f-4f9d-83d8-d116e037a998")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -24874,6 +25028,17 @@
 			(uuid "2657a5ae-d94e-4faa-aab8-2afd80d6f3cd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
@@ -25266,6 +25431,17 @@
 			(uuid "b7fbb83b-f4fe-4f36-8387-e21b0b021acd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Board.3dshapes/LED_Dialight_597_ReverseMount_3.2x1.6mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")

@@ -376,4 +376,15 @@
 		(uuid "25666f70-fd18-4a79-9a42-ab6dd560f0c0")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/Board.3dshapes/Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
