@@ -5629,10 +5629,6 @@
 		(uuid "1e11bb3c-03d4-4e96-a652-ae5bc1aab63d")
 	)
 	(no_connect
-		(at 260.35 148.59)
-		(uuid "2776dcc9-b0a8-41d4-8f39-9deb083cc854")
-	)
-	(no_connect
 		(at 219.71 151.13)
 		(uuid "2b2b1da5-6e41-453c-84e0-8159ae0e6157")
 	)
@@ -5739,10 +5735,6 @@
 	(no_connect
 		(at 260.35 100.33)
 		(uuid "d8676393-0bf1-4e9e-9f41-eef10320fda7")
-	)
-	(no_connect
-		(at 219.71 87.63)
-		(uuid "dab6ad95-3640-4abf-b50e-2aaf5ce23d4a")
 	)
 	(no_connect
 		(at 176.53 77.47)
@@ -5881,6 +5873,16 @@
 			(type default)
 		)
 		(uuid "10211130-e1af-4393-bbbf-c17f81ecc79a")
+	)
+	(wire
+		(pts
+			(xy 260.35 148.59) (xy 262.89 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1113c51f-04fb-4a6c-892b-e9dc8ebcd0b4")
 	)
 	(wire
 		(pts
@@ -6191,6 +6193,16 @@
 			(type default)
 		)
 		(uuid "61479df8-227a-405f-8a56-481d66df243e")
+	)
+	(wire
+		(pts
+			(xy 262.89 148.59) (xy 262.89 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a220f90-e3bc-4492-9d4d-06be364fc447")
 	)
 	(wire
 		(pts
@@ -7974,6 +7986,29 @@
 			)
 		)
 	)
+	(global_label "I2C1_SDA"
+		(shape bidirectional)
+		(at 262.89 151.13 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8e35bccf-946c-405f-ba5e-07eb8815ebbd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 262.89 151.13 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "VDD"
 		(shape input)
 		(at 271.78 146.05 270)
@@ -8019,6 +8054,29 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "I2C1_SCL"
+		(shape output)
+		(at 219.71 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "93acaf89-ac9d-41dd-8313-3128d72736d9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 219.71 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
