@@ -1,0 +1,196 @@
+(footprint "LED_Dialight_597_ReverseMount_3.2x1.6mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Dialight 597-6xx1-60xF reverse-mount chip LED, 3.2x1.6x1.1 mm. The lens points into the board and shines out of the other side through the hole. Land pattern per Dialight drawing C-17970. Pad 1 is the cathode.")
+	(tags "LED reverse mount 1206 Dialight 597")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "f22c4027-a896-43ba-8712-289517c76ab3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_Dialight_597_ReverseMount_3.2x1.6mm"
+		(at 0 2.2 0)
+		(layer "F.Fab")
+		(uuid "18e71da4-7115-4a7a-b38b-d6b8c65db90a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.dialightsignalsandcomponents.com/597-smd-led-1206-pkg-revmount-white-7-reel"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6ca7fde7-79cf-483a-9624-739966dc499e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Dialight 597 series reverse-mount chip LED"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4277e5a5-19bb-4c45-a79c-5cedb10c8847")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.95 -1.2)
+		(end -2.95 1.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f9b504c6-fb7e-42fd-9c62-c37e8566e90c")
+	)
+	(fp_line
+		(start -2.95 1.2)
+		(end 1.6 1.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3d5a6008-79a6-44bc-9925-cb2bf43e47bb")
+	)
+	(fp_line
+		(start 1.6 -1.2)
+		(end -2.95 -1.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "afaca8d9-13c1-44e7-8739-924b650cf667")
+	)
+	(fp_line
+		(start -3.2 -1.45)
+		(end 3.2 -1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "91604dc9-e482-4e94-a27b-32e4181b41e0")
+	)
+	(fp_line
+		(start -3.2 1.45)
+		(end -3.2 -1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6566bd53-e759-4922-be30-e8b4b8dfdd0b")
+	)
+	(fp_line
+		(start 3.2 -1.45)
+		(end 3.2 1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "43d77b6d-f430-48b1-a5c3-e45e44480477")
+	)
+	(fp_line
+		(start 3.2 1.45)
+		(end -3.2 1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e89cd6aa-c0d3-4035-bbb0-86c0ace49c12")
+	)
+	(fp_line
+		(start -1.6 -0.4)
+		(end -1.2 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3557938f-fe27-4a4e-b6f2-c10f0942f4cc")
+	)
+	(fp_line
+		(start -1.6 0.8)
+		(end -1.6 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "237f1195-d6d6-45d4-8aed-fd104dba9c46")
+	)
+	(fp_line
+		(start -1.2 -0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7a9af62d-0a4e-41c1-9671-2fbf35da71d1")
+	)
+	(fp_line
+		(start 1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cc56b28b-d6c4-437a-81fa-fe8e3fc3c689")
+	)
+	(fp_line
+		(start 1.6 0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9b71a631-3cc6-4309-b403-702401fcf023")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 1.98 1.98)
+		(drill 1.98)
+		(layers "*.Cu" "*.Mask")
+		(uuid "cb52840d-bcf5-457f-8acb-45aedb65e637")
+	)
+	(pad "1" smd rect
+		(at -1.795 0)
+		(size 1.5 1.59)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c86f1f6b-68e6-49cd-9f3c-10cf5f137a51")
+	)
+	(pad "2" smd rect
+		(at 1.795 0)
+		(size 1.5 1.59)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "593aa7ca-98c3-4c2e-9fd5-19765525bd11")
+	)
+	(embedded_fonts no)
+)
