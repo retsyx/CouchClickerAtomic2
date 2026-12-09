@@ -7586,9 +7586,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/123ed24c-4f4b-40a5-a2c0-2c126c5a36ef")
-		(sheetname "/board 3/")
-		(sheetfile "board3.kicad_sch")
+		(path "/d4cf48a8-56c3-48d3-8dfa-7f77651b3dab")
+		(sheetname "/")
+		(sheetfile "board.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19363,9 +19363,9 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/1ce07755-1216-45a4-8e65-379d6f514c31")
-		(sheetname "/board 3/")
-		(sheetfile "board3.kicad_sch")
+		(path "/7e54bcfb-fbfa-4cf4-93ca-9ec1a41be1ff")
+		(sheetname "/")
+		(sheetfile "board.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24400,7 +24400,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/9b9282a2-a56f-4dfd-aad4-85f238461314")
+		(path "/bdb109c4-b315-4f24-bc1a-9398168dbb31")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
 		(units
@@ -25935,7 +25935,7 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
-		(path "/e4bd1c3f-5ae5-4d4c-9cec-74bcbcd94565")
+		(path "/add5b88e-ac84-445e-a44a-b4524073a71c")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
 		(units
