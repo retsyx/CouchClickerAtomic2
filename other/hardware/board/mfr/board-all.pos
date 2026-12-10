@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-12-09T19:06:39 ###
+### Footprint positions - created on 2026-12-09T19:14:35 ###
 ### Printed by KiCad version 10.0.6
 ## Unit = mm, Angle = deg.
 ## Side : All
@@ -53,6 +53,9 @@ D28       597-6901-607F                LED_Dialight_597_ReverseMount_3.2x1.6mm  
 D29       597-6901-607F                LED_Dialight_597_ReverseMount_3.2x1.6mm                    80.5438  -150.3675    0.0000  bottom
 D30       SMF5V0A                      D_SMF                                                     119.9500  -154.7500  180.0000  bottom
 F1        750mA                        Fuse_1206_3216Metric                                      114.6000  -155.9000    0.0000  bottom
+FID1      Fiducial                     Fiducial_1mm_Mask2mm                                       61.1187   -31.0000    0.0000  bottom
+FID2      Fiducial                     Fiducial_1mm_Mask2mm                                      157.1188   -31.0000    0.0000  bottom
+FID3      Fiducial                     Fiducial_1mm_Mask2mm                                       61.1187  -154.5000    0.0000  bottom
 J1        ScreenKey_0                  ScreenKey_FFC2B28-12_Slot                                  75.1859   -79.0775    0.0000  bottom
 J2        ScreenKey_2                  ScreenKey_FFC2B28-12_Slot                                 120.4297   -79.0775    0.0000  bottom
 J3        ScreenKey_1                  ScreenKey_FFC2B28-12_Slot                                  97.8078   -79.0775    0.0000  bottom
