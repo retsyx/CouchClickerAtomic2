@@ -247,8 +247,8 @@
 	)
 	(pad "" thru_hole oval
 		(at 5 -5.15)
-		(size 2.6 2.1)
-		(drill oval 2 1.5)
+		(size 2.1 2.6)
+		(drill oval 1.5 2)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "725f7ecc-45e6-4232-abf3-eed348893a5d")
