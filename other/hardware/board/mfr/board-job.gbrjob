@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.6"
     },
-    "CreationDate": "2026-12-09T16:29:05-08:00"
+    "CreationDate": "2026-12-09T19:56:50-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -18,7 +18,7 @@
       "Y": 145.05
     },
     "LayerNumber": 4,
-    "BoardThickness": 1.6,
+    "BoardThickness": 1.561,
     "Finish": "None"
   },
   "DesignRules": [
@@ -119,8 +119,8 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.1,
-      "Material": "FR4",
+      "Thickness": 0.1855,
+      "Material": "FR4 7628 RC46%",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
     },
@@ -131,7 +131,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 1.24,
+      "Thickness": 1.03,
       "Material": "FR4",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
@@ -143,8 +143,8 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.1,
-      "Material": "FR4",
+      "Thickness": 0.1855,
+      "Material": "FR4 7628 RC46%",
       "Name": "In2.Cu/B.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to B.Cu)"
     },
