@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-12-09T16:29:11 ###
+### Footprint positions - created on 2026-12-09T17:43:56 ###
 ### Printed by KiCad version 10.0.6
 ## Unit = mm, Angle = deg.
 ## Side : All
@@ -52,10 +52,10 @@ D27       597-6901-607F                LED_Dialight_597_ReverseMount_3.2x1.6mm  
 D28       597-6901-607F                LED_Dialight_597_ReverseMount_3.2x1.6mm                    99.5938  -150.3675    0.0000  bottom
 D29       597-6901-607F                LED_Dialight_597_ReverseMount_3.2x1.6mm                    80.5438  -150.3675    0.0000  bottom
 F1        750mA                        Fuse_1206_3216Metric                                      114.6000  -155.9000    0.0000  bottom
-J1        ScreenKey_0                  ScreenKey_FFC2B28-12_Slot                                  75.1859   -69.2375    0.0000  bottom
-J2        ScreenKey_2                  ScreenKey_FFC2B28-12_Slot                                 120.4297   -69.2375    0.0000  bottom
-J3        ScreenKey_1                  ScreenKey_FFC2B28-12_Slot                                  97.8078   -69.2375    0.0000  bottom
-J4        ScreenKey_3                  ScreenKey_FFC2B28-12_Slot                                 143.0516   -69.2375    0.0000  bottom
+J1        ScreenKey_0                  ScreenKey_FFC2B28-12_Slot                                  75.1859   -79.0775    0.0000  bottom
+J2        ScreenKey_2                  ScreenKey_FFC2B28-12_Slot                                 120.4297   -79.0775    0.0000  bottom
+J3        ScreenKey_1                  ScreenKey_FFC2B28-12_Slot                                  97.8078   -79.0775    0.0000  bottom
+J4        ScreenKey_3                  ScreenKey_FFC2B28-12_Slot                                 143.0516   -79.0775    0.0000  bottom
 J6        USB_C_Receptacle_USB2.0_16P  USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal   109.1187  -162.3250  180.0000  bottom
 J7        Battery_Connector            JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal                   141.6937  -134.7906    0.0000  bottom
 L1        10uH                         L_0603_1608Metric                                         106.7188   -37.8700  180.0000  bottom
