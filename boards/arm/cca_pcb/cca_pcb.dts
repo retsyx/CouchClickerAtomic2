@@ -1,7 +1,8 @@
 /*
  * Couch Clicker Atomic 2 PCB (other/hardware/board): a Raytac MDBT50Q-1MV2
  * (nRF52840) with a 4x4 key matrix, four ScreenKey displays on FPC
- * connectors, an LP5562 sinking their backlights, and a BMA400 accelerometer.
+ * connectors, an IS31FL3746A sinking their backlights and the key LEDs, and a
+ * BMA400 accelerometer.
  *
  * Pin names in comments are the schematic's net names.
  */
@@ -96,7 +97,8 @@
 
     /*
      * VSCREEN: the 3.0 V buck (U3) that powers the displays and enables the
-     * LP5562. On from boot; the ScreenKey driver switches it off for deep sleep.
+     * LED driver. On from boot; the ScreenKey driver switches it off for deep
+     * sleep.
      */
     vscreen: vscreen {
         compatible = "regulator-fixed";
@@ -108,39 +110,37 @@
 
     /*
      * ScreenKey i is the schematic's "ScreenKey i" connector, under F(i + 1).
-     * Its backlight is the LP5562 output wired to SK_LEDKi: B, W, R, G.
+     * Its backlight is the LED driver output wired to SK_LEDKi.
      */
     screenkeys: screenkeys {
         compatible = "cca,screenkeys";
         reset-gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;           /* RST */
         vdd-supply = <&vscreen>;
-        backlight-controller = <&screenkey_backlight>;
-        /* The LP5562's maximum. The panels' LEDs are rated for more. */
-        backlight-max-current-microamp = <25500>;
+        backlight-controller = <&led_driver>;
         image-partition = <&screenkey_images_partition>;
 
         screenkey_0 {
             display = <&screenkey_lcd0>;
             key-position = <2>;
-            backlight-channel = <0>;                        /* B */
+            backlight-channel = <3>;                        /* CS4 */
         };
 
         screenkey_1 {
             display = <&screenkey_lcd1>;
             key-position = <3>;
-            backlight-channel = <3>;                        /* W */
+            backlight-channel = <4>;                        /* CS5 */
         };
 
         screenkey_2 {
             display = <&screenkey_lcd2>;
             key-position = <4>;
-            backlight-channel = <2>;                        /* R */
+            backlight-channel = <5>;                        /* CS6 */
         };
 
         screenkey_3 {
             display = <&screenkey_lcd3>;
             key-position = <5>;
-            backlight-channel = <1>;                        /* G */
+            backlight-channel = <7>;                        /* CS8 */
         };
     };
 };
@@ -182,10 +182,36 @@ zephyr_udc0: &usbd {
         int1-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;          /* ACC_INT1 */
     };
 
-    /* Both address pins are tied low. Powered and enabled by VSCREEN. */
-    screenkey_backlight: lp5562@30 {
-        compatible = "ti,lp5562";
-        reg = <0x30>;
+    /*
+     * U5. Both address pins are tied low. Powered by the battery, enabled by
+     * VSCREEN. The ScreenKey backlights get the most R11 allows; the panels'
+     * LEDs are rated for more. The key LEDs get their test current, a quarter
+     * of their limit. Nothing lights the key LEDs yet.
+     */
+    led_driver: is31fl3746a@60 {
+        compatible = "issi,is31fl3746a";
+        reg = <0x60>;
+        riset-ohms = <13300>;                               /* R11 */
+        led-currents-microamp
+            = <0>                                           /* CS1 */
+            , <5000>                                        /* CS2: D19, Back */
+            , <5000>                                        /* CS3: D18, Power */
+            , <25500>                                       /* CS4: SK_LEDK0 */
+            , <25500>                                       /* CS5: SK_LEDK1 */
+            , <25500>                                       /* CS6: SK_LEDK2 */
+            , <5000>                                        /* CS7: D20, * */
+            , <25500>                                       /* CS8: SK_LEDK3 */
+            , <5000>                                        /* CS9: D21, Select */
+            , <5000>                                        /* CS10: D24, Left */
+            , <5000>                                        /* CS11: D22, Down */
+            , <5000>                                        /* CS12: D25, Up */
+            , <5000>                                        /* CS13: D29, Home */
+            , <5000>                                        /* CS14: D23, Right */
+            , <5000>                                        /* CS15: D27, Vol+ */
+            , <5000>                                        /* CS16: D26, Vol- */
+            , <5000>                                        /* CS17: D28, Mute */
+            , <0>                                           /* CS18 */
+            ;
     };
 };
 
