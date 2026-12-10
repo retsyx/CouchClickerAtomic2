@@ -1,0 +1,23 @@
+description: |
+  Lumissil IS31FL3746A LED driver on I2C, with its 18 CSy outputs used as
+  plain current sinks: one LED per output, SW1-SW4 unconnected. LED n of the
+  LED API is output CS(n + 1). Its brightness is the output's PWM duty.
+
+compatible: "issi,is31fl3746a"
+
+include: i2c-device.yaml
+
+properties:
+  riset-ohms:
+    type: int
+    required: true
+    description: |
+      The resistor from ISET to ground. An output sinks at most 343 V divided
+      by it.
+
+  led-currents-microamp:
+    type: array
+    required: true
+    description: |
+      Current through each output's LED at 100 % brightness, CS1 first: 18
+      entries. 0 for an output with no LED.

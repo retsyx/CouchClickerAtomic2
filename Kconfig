@@ -85,6 +85,16 @@ source "subsys/logging/Kconfig.template.log_config"
 
 endif # CCA_SCREENKEY
 
+config CCA_IS31FL3746A
+	bool "IS31FL3746A LED driver"
+	default y
+	depends on LED
+	depends on DT_HAS_ISSI_IS31FL3746A_ENABLED
+	select I2C
+	help
+	  LED driver for a Lumissil IS31FL3746A whose outputs each sink one
+	  LED: the "issi,is31fl3746a" devicetree node.
+
 config CCA_MOTION
 	bool "Motion sensing with a BMA400"
 	default y
