@@ -6951,6 +6951,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Epson FC-135 32.7680KA-AC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8f914b39-8dfa-4499-843a-1a19a3fea83b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "Crystal*")
 		(path "/fb35e6f4-ff59-4fd1-8905-af5099ce170b")
 		(sheetname "/")

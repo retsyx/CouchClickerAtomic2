@@ -17544,6 +17544,17 @@
 				)
 			)
 		)
+		(property "MPN" "Epson FC-135 32.7680KA-AC"
+			(at 273.05 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "055b18ab-7244-4c48-ab68-ae683189c750")
 		)
