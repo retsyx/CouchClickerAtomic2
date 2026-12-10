@@ -5595,12 +5595,6 @@
 		(uuid "0febb307-6803-4ce0-b6ba-07368c299ae8")
 	)
 	(junction
-		(at 257.81 26.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "116d8d42-88d9-48f1-aa92-1d0cf7c76716")
-	)
-	(junction
 		(at 99.06 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5891,6 +5885,10 @@
 		(uuid "1e11bb3c-03d4-4e96-a652-ae5bc1aab63d")
 	)
 	(no_connect
+		(at 262.89 148.59)
+		(uuid "29f2aeb8-7b0c-4bd6-84f6-0415176a565a")
+	)
+	(no_connect
 		(at 219.71 151.13)
 		(uuid "2b2b1da5-6e41-453c-84e0-8159ae0e6157")
 	)
@@ -5965,6 +5963,10 @@
 	(no_connect
 		(at 260.35 143.51)
 		(uuid "864e8e29-1d30-4626-aed6-282c4ae354a8")
+	)
+	(no_connect
+		(at 219.71 87.63)
+		(uuid "926f5fc6-4077-47f3-9c1b-eda898493479")
 	)
 	(no_connect
 		(at 140.97 34.29)
@@ -6288,16 +6290,6 @@
 	)
 	(wire
 		(pts
-			(xy 260.35 21.59) (xy 257.81 21.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c84fdee-5c3d-4bf1-a90c-9ff87b6f96ba")
-	)
-	(wire
-		(pts
 			(xy 86.36 104.14) (xy 99.06 104.14)
 		)
 		(stroke
@@ -6475,16 +6467,6 @@
 			(type default)
 		)
 		(uuid "61479df8-227a-405f-8a56-481d66df243e")
-	)
-	(wire
-		(pts
-			(xy 262.89 148.59) (xy 262.89 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a220f90-e3bc-4492-9d4d-06be364fc447")
 	)
 	(wire
 		(pts
@@ -6708,16 +6690,6 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 31.75) (xy 257.81 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b909ad6-a6f8-4d6f-bc1a-2a6bf74725a0")
-	)
-	(wire
-		(pts
 			(xy 219.71 50.8) (xy 219.71 59.69)
 		)
 		(stroke
@@ -6828,16 +6800,6 @@
 	)
 	(wire
 		(pts
-			(xy 260.35 31.75) (xy 257.81 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4bb5385-7642-4b0b-a941-248eb42749e4")
-	)
-	(wire
-		(pts
 			(xy 151.13 175.26) (xy 151.13 172.72)
 		)
 		(stroke
@@ -6895,16 +6857,6 @@
 			(type default)
 		)
 		(uuid "bed825c8-4b79-400e-8686-3218d4d4f106")
-	)
-	(wire
-		(pts
-			(xy 257.81 26.67) (xy 255.27 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c273ae53-84aa-4e72-97bc-a55bba87657f")
 	)
 	(wire
 		(pts
@@ -7138,16 +7090,6 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 26.67) (xy 257.81 21.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fcabd09d-a2e7-4484-b86b-3b9028cfa730")
-	)
-	(wire
-		(pts
 			(xy 30.48 55.88) (xy 25.4 55.88)
 		)
 		(stroke
@@ -7233,29 +7175,6 @@
 		(uuid "040a66ee-3066-474c-ad77-e9639b9ec290")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.6442 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "VDD"
-		(shape input)
-		(at 255.27 26.67 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "06a0dd15-138b-4573-a9e8-cae8594a0f0e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 255.27 26.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7455,29 +7374,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "I2C1_SCL"
-		(shape input)
-		(at 267.97 21.59 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1d0b772b-f11b-47d2-8684-686d9095a0b5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 267.97 21.59 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -8345,29 +8241,6 @@
 			)
 		)
 	)
-	(global_label "I2C1_SCL"
-		(shape output)
-		(at 262.89 151.13 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8e35bccf-946c-405f-ba5e-07eb8815ebbd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 262.89 151.13 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "SK_LEDK3"
 		(shape input)
 		(at 176.53 74.93 0)
@@ -8389,29 +8262,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "I2C1_SDA"
-		(shape bidirectional)
-		(at 219.71 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "93acaf89-ac9d-41dd-8313-3128d72736d9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 219.71 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -9002,29 +8852,6 @@
 		(uuid "ea679486-01c6-43ce-8036-1a89fb64b911")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 213.0358 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "I2C1_SDA"
-		(shape bidirectional)
-		(at 267.97 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f1573b63-c978-4d74-9089-34fbea725f22")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 267.97 31.75 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14038,98 +13865,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 264.16 21.59 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7e54bcfb-fbfa-4cf4-93ca-9ec1a41be1ff")
-		(property "Reference" "R12"
-			(at 266.065 18.415 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 266.065 15.875 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 264.16 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 264.16 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Yageo RC0603FR-074K7L"
-			(at 264.16 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "74636fe3-f8c9-4bc2-9f4f-23801751a74d")
-		)
-		(pin "2"
-			(uuid "98689f34-14e1-4caf-b410-b364423b887d")
-		)
-		(instances
-			(project "board"
-				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 255.27 59.69 0)
 		(unit 1)
@@ -17845,98 +17580,6 @@
 			(project "board"
 				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 264.16 31.75 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d4cf48a8-56c3-48d3-8dfa-7f77651b3dab")
-		(property "Reference" "R11"
-			(at 266.065 28.575 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 266.065 26.035 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 264.16 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 264.16 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Yageo RC0603FR-074K7L"
-			(at 264.16 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "42021db8-f46c-4eb8-b90b-fdaeffdc3fd1")
-		)
-		(pin "2"
-			(uuid "fe05ec3e-53ab-4d90-b0d8-7d7461b5c632")
-		)
-		(instances
-			(project "board"
-				(path "/8af21ac9-b765-4330-ab10-c83e78670426"
-					(reference "R11")
 					(unit 1)
 				)
 			)

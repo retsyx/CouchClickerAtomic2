@@ -566,7 +566,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LP5562TME"
+	(symbol "IS31FL3746A"
 		(pin_names
 			(offset 1.016)
 		)
@@ -576,7 +576,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 5.08 12.7 0)
+			(at 5.08 -29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -586,8 +586,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LP5562TME"
-			(at 5.08 10.16 0)
+		(property "Value" "IS31FL3746A"
+			(at 5.08 -31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -597,7 +597,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Board:Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm"
+		(property "Footprint" "Board:Lumissil_QFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -608,7 +608,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lp5562.pdf"
+		(property "Datasheet" "https://www.lumissil.com/assets/pdf/core/IS31FL3746A_DS.pdf"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -619,7 +619,7 @@
 				)
 			)
 		)
-		(property "Description" "TI LP5562 4-channel I2C LED driver, 0-25.5 mA constant-current sinks, 8-bit PWM, 2.7-5.5 V, DSBGA-12 (YQE)"
+		(property "Description" "Lumissil IS31FL3746A I2C LED driver, 18 current sinks (18x4 matrix or sink only), 8-bit current and 8-bit PWM per output, 2.7-5.5 V, QFN-32 4x4 mm"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -630,7 +630,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "LED driver RGBW I2C current sink"
+		(property "ki_keywords" "LED driver matrix I2C current sink"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -641,10 +641,10 @@
 				)
 			)
 		)
-		(symbol "LP5562TME_0_1"
+		(symbol "IS31FL3746A_0_1"
 			(rectangle
-				(start -10.16 7.62)
-				(end 10.16 -10.16)
+				(start -12.7 25.4)
+				(end 12.7 -25.4)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -654,18 +654,18 @@
 				)
 			)
 		)
-		(symbol "LP5562TME_1_1"
+		(symbol "IS31FL3746A_1_1"
 			(pin power_in line
-				(at -2.54 10.16 270)
+				(at -2.54 27.94 270)
 				(length 2.54)
-				(name "VDD"
+				(name "VCC"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "A2"
+				(number "29"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -674,16 +674,16 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 10.16 270)
+				(at 2.54 27.94 270)
 				(length 2.54)
-				(name "EN/VCC"
+				(name "VIO"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "C3"
+				(number "19"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -692,7 +692,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -12.7 5.08 0)
+				(at -15.24 20.32 0)
 				(length 2.54)
 				(name "SDA"
 					(effects
@@ -701,7 +701,7 @@
 						)
 					)
 				)
-				(number "C1"
+				(number "23"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -710,7 +710,7 @@
 				)
 			)
 			(pin input line
-				(at -12.7 2.54 0)
+				(at -15.24 17.78 0)
 				(length 2.54)
 				(name "SCL"
 					(effects
@@ -719,7 +719,7 @@
 						)
 					)
 				)
-				(number "C2"
+				(number "21"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -728,16 +728,16 @@
 				)
 			)
 			(pin input line
-				(at -12.7 -2.54 0)
+				(at -15.24 12.7 0)
 				(length 2.54)
-				(name "CLK_32K"
+				(name "SDB"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "A3"
+				(number "20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -746,16 +746,16 @@
 				)
 			)
 			(pin input line
-				(at -12.7 -5.08 0)
+				(at -15.24 7.62 0)
 				(length 2.54)
-				(name "ADDR_SEL0"
+				(name "ADDR1"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "B2"
+				(number "22"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -764,16 +764,106 @@
 				)
 			)
 			(pin input line
-				(at -12.7 -7.62 0)
+				(at -15.24 5.08 0)
 				(length 2.54)
-				(name "ADDR_SEL1"
+				(name "ADDR2"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "B1"
+				(number "24"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "ISET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "31"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at -15.24 -10.16 0)
+				(length 2.54)
+				(name "SW1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "28"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at -15.24 -12.7 0)
+				(length 2.54)
+				(name "SW2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "27"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at -15.24 -15.24 0)
+				(length 2.54)
+				(name "SW3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "26"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at -15.24 -17.78 0)
+				(length 2.54)
+				(name "SW4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "25"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -782,16 +872,16 @@
 				)
 			)
 			(pin open_collector line
-				(at 12.7 5.08 180)
+				(at 15.24 21.59 180)
 				(length 2.54)
-				(name "B"
+				(name "CS1"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "A4"
+				(number "32"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -800,16 +890,16 @@
 				)
 			)
 			(pin open_collector line
-				(at 12.7 2.54 180)
+				(at 15.24 19.05 180)
 				(length 2.54)
-				(name "G"
+				(name "CS2"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "B4"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -818,16 +908,16 @@
 				)
 			)
 			(pin open_collector line
-				(at 12.7 0 180)
+				(at 15.24 16.51 180)
 				(length 2.54)
-				(name "R"
+				(name "CS3"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "C4"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -836,16 +926,268 @@
 				)
 			)
 			(pin open_collector line
-				(at 12.7 -2.54 180)
+				(at 15.24 13.97 180)
 				(length 2.54)
-				(name "W"
+				(name "CS4"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "A1"
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 11.43 180)
+				(length 2.54)
+				(name "CS5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 8.89 180)
+				(length 2.54)
+				(name "CS6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 6.35 180)
+				(length 2.54)
+				(name "CS7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 3.81 180)
+				(length 2.54)
+				(name "CS8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 1.27 180)
+				(length 2.54)
+				(name "CS9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -1.27 180)
+				(length 2.54)
+				(name "CS10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -3.81 180)
+				(length 2.54)
+				(name "CS11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -6.35 180)
+				(length 2.54)
+				(name "CS12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -8.89 180)
+				(length 2.54)
+				(name "CS13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -11.43 180)
+				(length 2.54)
+				(name "CS14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -13.97 180)
+				(length 2.54)
+				(name "CS15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -16.51 180)
+				(length 2.54)
+				(name "CS16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -19.05 180)
+				(length 2.54)
+				(name "CS17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 15.24 -21.59 180)
+				(length 2.54)
+				(name "CS18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -854,7 +1196,7 @@
 				)
 			)
 			(pin power_in line
-				(at 5.08 -12.7 90)
+				(at -2.54 -27.94 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -863,7 +1205,43 @@
 						)
 					)
 				)
-				(number "B3"
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -27.94 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "30"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -27.94 90)
+				(length 2.54)
+				(name "EP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "33"
 					(effects
 						(font
 							(size 1.27 1.27)
