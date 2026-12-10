@@ -7638,19 +7638,6 @@
 				(justify mirror)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "b7ebb6d0-37df-4362-a00f-28e9c557270f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(property ki_fp_filters "R_*")
 		(path "/d4cf48a8-56c3-48d3-8dfa-7f77651b3dab")
 		(sheetname "/")
@@ -19470,19 +19457,6 @@
 				(justify mirror)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "2bf96e37-fb0f-41d1-8a83-4f65268469fb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(property ki_fp_filters "R_*")
 		(path "/7e54bcfb-fbfa-4cf4-93ca-9ec1a41be1ff")
 		(sheetname "/")
@@ -19630,19 +19604,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "17aedb28-be38-43f6-9fd7-fa34eac58f0e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -20881,7 +20842,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "I2C1_SDA")
 			(pinfunction "P0.05_21")
-			(pintype "bidirectional+no_connect")
+			(pintype "bidirectional")
 			(uuid "fe6f7963-cb87-42a2-8d9e-a38bce86d553")
 		)
 		(pad "22" smd rect
@@ -20899,7 +20860,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "I2C1_SCL")
 			(pinfunction "P0.07_23")
-			(pintype "bidirectional+no_connect")
+			(pintype "bidirectional")
 			(uuid "77670d66-6a72-453a-b65d-0263ecac4dd9")
 		)
 		(pad "24" smd rect
@@ -21367,19 +21328,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "1aa0f931-ae6f-4b04-b958-c2aa99043d4d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -25090,19 +25038,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "2914e43d-2187-4877-9b89-911304833673")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 				(justify mirror)
 			)
