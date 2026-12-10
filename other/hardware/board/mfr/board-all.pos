@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-12-09T19:14:35 ###
+### Footprint positions - created on 2026-12-09T20:18:10 ###
 ### Printed by KiCad version 10.0.6
 ## Unit = mm, Angle = deg.
 ## Side : All
@@ -79,7 +79,7 @@ R12       4.7k                         R_0603_1608Metric                        
 R13       4.7                          R_0603_1608Metric                                         103.3500   -43.2000  180.0000  bottom
 U1        MDBT50Q-1MV2                 Raytac_MDBT50Q                                            109.1187   -28.7500  180.0000  bottom
 U2        MCP73831-2-MC                DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm_EP-Pin6                120.3000  -160.4000  180.0000  bottom
-U3        TPS62842DGR                  MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm                      119.5000   -88.2000  180.0000  bottom
+U3        TPS62842DGR                  MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm_FullPaste            119.5000   -88.2000  180.0000  bottom
 U4        BMA400                       LGA-12_2x2mm_P0.5mm                                        95.7375   -42.5000  180.0000  bottom
 U5        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               111.0000   -88.5000  180.0000  bottom
 U6        USBLC6-2SC6                  SOT-23-6                                                  109.1187  -153.5000   90.0000  bottom
@@ -87,12 +87,6 @@ U7        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4
 U8        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               118.5000  -110.0000  180.0000  bottom
 U9        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               118.5000  -135.0000  180.0000  bottom
 Y1        32.768KHz                    Crystal_SMD_3215-2Pin_3.2x1.5mm                           112.2375   -38.2900  180.0000  bottom
-H1        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                 158.1188   -25.0000   90.0000  top
-H2        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                  60.1187   -25.0000  -90.0000  top
-H3        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                 158.1188  -162.0000   90.0000  top
-H4        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                  60.1187  -162.0000  -90.0000  top
-H5        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                  60.1187  -103.5000  -90.0000  top
-H6        MountingHole_Pad             MountingHole_3.2mm_M3_Pad                                 158.1188  -103.5000   90.0000  top
 SW1       SW_Power                     SW_Kailh_Choc_V2                                           78.1625   -35.9000  180.0000  top
 SW2       SW_F1                        SW_Kailh_Choc_V2                                           75.1859   -69.2375  180.0000  top
 SW3       SW_F2                        SW_Kailh_Choc_V2                                           97.8078   -69.2375  180.0000  top
