@@ -9295,6 +9295,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 219.71 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4df66099-4305-4533-9300-1a75336af9c9")
 		)
@@ -9474,6 +9485,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 73.66 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "dbb3217e-03ab-45bd-8f23-04df24e4cbe5")
 		)
@@ -9544,6 +9566,17 @@
 		)
 		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 171.45 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 171.45 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9731,6 +9764,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 81.28 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 81.28 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9983,6 +10027,17 @@
 				)
 			)
 		)
+		(property "MPN" "Microchip MCP73831T-2ACI/MC"
+			(at 35.56 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "dd77016d-c46b-45b8-a1fe-f8cf540160e5")
 		)
@@ -10102,6 +10157,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 73.66 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9282b957-b34c-4920-80b1-0113e105cf81")
 		)
@@ -10185,6 +10251,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 58.42 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Lite-On LTST-C191KRKT"
 			(at 58.42 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -10286,6 +10363,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 111.76 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 111.76 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10445,6 +10533,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 143.51 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-075K1L"
 			(at 143.51 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -10769,6 +10868,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 67.31 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b1804c9a-2570-4ed8-b173-3bf25e184461")
 		)
@@ -10870,6 +10980,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 99.06 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9821e1fd-0026-43e1-8f4d-1575d9f12a28")
 		)
@@ -10939,6 +11060,17 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 44.45 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "JST S2B-PH-K-S(LF)(SN)"
 			(at 44.45 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -11019,6 +11151,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 93.98 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 93.98 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -11110,6 +11253,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 157.48 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5d24d823-430b-4a48-8a8f-077283755202")
 		)
@@ -11180,6 +11334,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 68.58 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 68.58 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -11350,6 +11515,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 193.04 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1d5383fb-03b4-47ef-b3e9-11e7a37709e2")
 		)
@@ -11420,6 +11596,17 @@
 		)
 		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 135.89 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 135.89 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11629,6 +11816,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 86.36 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 86.36 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11957,6 +12155,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 58.42 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-07470RL"
 			(at 58.42 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -12301,6 +12510,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 86.36 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "35af7849-6d49-4049-bd22-ff7d59e344e7")
 		)
@@ -12371,6 +12591,17 @@
 		)
 		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 171.45 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 171.45 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12490,6 +12721,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 93.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3819a1de-1cae-4eb8-b51e-333fc18d859b")
 		)
@@ -12591,6 +12833,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 86.36 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d3a0ad64-6573-4e31-ac1e-61eb966bc921")
 		)
@@ -12660,6 +12913,17 @@
 			)
 		)
 		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 124.46 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCT USB4105-GF-A"
 			(at 124.46 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -12785,6 +13049,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 106.68 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 106.68 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -12953,6 +13228,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 81.28 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "34fb6bf3-0d6b-4843-8bc1-48173093faad")
 		)
@@ -13023,6 +13309,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 81.28 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 81.28 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -13269,6 +13566,17 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-075K1L"
+			(at 143.51 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5dd706cd-19e3-4f28-b089-7d35e5bf1b2e")
 		)
@@ -13418,6 +13726,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 287.02 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo CC0603JRNPO9BN120"
+			(at 276.86 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13599,6 +13918,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 68.58 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0d49722b-8d26-4d8a-8e4c-63a975d92d57")
 		)
@@ -13681,6 +14011,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 255.27 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "209d7d9e-ed52-42f9-9e5f-44689b61781e")
 		)
@@ -13752,6 +14093,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 264.16 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
 			(at 264.16 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -13912,6 +14264,17 @@
 			)
 		)
 		(property "Description" "Multiprotocol BLE/ANT/2.4 GHz/802.15.4 Cortex-M4F SoC, nRF52840 module"
+			(at 240.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Raytac MDBT50Q-1MV2"
 			(at 240.03 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -14179,6 +14542,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c7366c8e-5f67-48d6-a135-57e633f98622")
 		)
@@ -14436,6 +14810,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 111.76 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0993b0da-eeab-4a55-921d-e4717b3b8eaa")
 		)
@@ -14537,6 +14922,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 73.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2c6cd694-1a18-473c-bfec-a5860ccefc97")
 		)
@@ -14608,6 +15004,17 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 151.13 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "STMicroelectronics USBLC6-2SC6"
 			(at 151.13 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -14798,6 +15205,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 111.76 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 111.76 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -15046,6 +15464,17 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074R7L"
+			(at 255.27 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cd3b8e55-4499-4ad5-885f-aede3e61ec74")
 		)
@@ -15116,6 +15545,17 @@
 		)
 		(property "Description" "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 135.89 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 135.89 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15225,6 +15665,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 106.68 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 106.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -15393,6 +15844,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 68.58 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "532af9ff-59c2-4a18-ab85-d5936f942552")
 		)
@@ -15464,6 +15926,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 223.52 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
 			(at 223.52 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15547,6 +16020,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 228.6 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 228.6 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15647,6 +16131,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 99.06 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 99.06 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -15819,6 +16314,17 @@
 			)
 		)
 		(property "Description" "Inductor, small symbol"
+			(at 245.11 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TDK MLZ1608M100WTD25"
 			(at 245.11 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -16086,6 +16592,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 99.06 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f3e2a400-b38f-41b7-9596-2fba81cad6f3")
 		)
@@ -16235,6 +16752,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 223.52 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
 			(at 223.52 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -16482,6 +17010,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 106.68 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a19462e3-e122-4e85-9f98-2c9cd14efbc8")
 		)
@@ -16583,6 +17122,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 73.66 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "dd679f38-e40d-4136-9f22-bf3a4e01c0e3")
 		)
@@ -16653,6 +17203,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 93.98 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 93.98 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -16821,6 +17382,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 68.58 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3a85e0e2-abda-4911-99aa-aef6daa976fe")
 		)
@@ -16892,6 +17464,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 157.48 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
 			(at 157.48 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -16981,6 +17564,17 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 93.98 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c503e83a-d264-44ed-8fca-800d3a3fe397")
 		)
@@ -17051,6 +17645,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 160.02 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-0727RL"
 			(at 160.02 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -17219,6 +17824,17 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-0727RL"
+			(at 160.02 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0ea1ad0a-357d-4c08-b7f3-34d32ad2d416")
 		)
@@ -17290,6 +17906,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 264.16 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
 			(at 264.16 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -17381,6 +18008,17 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo CC0603JRNPO9BN120"
+			(at 276.86 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3d2b0bb3-5a4b-4ae0-bb17-da3672d1be67")
 		)
@@ -17450,6 +18088,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 25.4 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-072KL"
 			(at 25.4 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -17551,6 +18200,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 99.06 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 99.06 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -17888,6 +18548,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 111.76 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
 			(at 111.76 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -18292,6 +18963,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 193.04 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1652e09f-aa0c-4c67-b117-aa82dd9b7654")
 		)
@@ -18483,6 +19165,17 @@
 				)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 86.36 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2756a9b2-7b95-4969-b781-d85161afcde5")
 		)
@@ -18565,6 +19258,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 49.53 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3d83b372-a65f-4484-bca4-cc09eb7be348")
 		)
@@ -18635,6 +19339,17 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
+			(at 81.28 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
 			(at 81.28 96.52 0)
 			(hide yes)
 			(show_name no)

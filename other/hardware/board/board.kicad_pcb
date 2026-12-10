@@ -205,6 +205,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f304985-5071-47c8-a861-bbb2cf4e6856")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/859388ca-7cfc-4353-9ba4-4b6c11ff3836")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -482,6 +495,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "94e471bf-66b9-47ea-a7c0-7ffbee9f4351")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c941b87-4fe9-4b6b-827f-33cdc6d5be7f")
 			(effects
 				(font
 					(size 1 1)
@@ -773,6 +799,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "548f6d9f-0efb-4840-a6de-e39cd70c8ce2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/41633672-dd28-49a2-8ad0-99bc279fb864")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -1050,6 +1089,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f41821aa-4bb6-47c9-8387-80f2bbca2f91")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a29a384-5fc2-43e4-82c9-87c15c789601")
 			(effects
 				(font
 					(size 1 1)
@@ -1668,6 +1720,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92df16bd-e3e0-41ba-89c8-2e35eead7381")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7d4af3d0-7c56-4909-b744-40b016e9c0ce")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -1945,6 +2010,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d78b7d41-3fe8-482f-975a-d24d0a3b6e6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50521d14-54b2-4263-bb46-b39f230a1af8")
 			(effects
 				(font
 					(size 1 1)
@@ -2236,6 +2314,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1720f5d5-cd24-4bcd-abc5-aa6c35934ba9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cff1fd5e-0795-47e7-9aa6-6c0ef641d050")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -2520,6 +2611,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d424f243-e869-4aaa-8743-4fc40e2bbe90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3ee25b10-f388-44d6-bd4d-73b237ea2fbd")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -2797,6 +2901,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fa5b176c-ed72-48eb-a4f2-88fb566ab1e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2cec639-42e8-4848-a896-a74c361330dd")
 			(effects
 				(font
 					(size 1 1)
@@ -3197,6 +3314,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3cc67edc-d2a4-43c1-87b8-354b91392dd4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a37d62aa-d4fd-496c-b7f2-b7c11dff4d1d")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -3481,6 +3611,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae11e0aa-b033-41b9-8bd6-263cd712e26d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/c634f31a-34d5-4458-a104-79464932e625")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -3758,6 +3901,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0604ff71-12e0-4ff3-860a-6eefef83c798")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5134e537-e2db-448e-96d6-f2b8f4575bdc")
 			(effects
 				(font
 					(size 1 1)
@@ -4158,6 +4314,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec1b3ef5-9e27-405a-92d5-0ad3233571a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1ad4ec32-456a-45b8-a216-6efdabfa92d4")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -4435,6 +4604,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cce77b6d-e8ce-4bd6-9110-802d7e21abe0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "773a5c01-7d94-4400-bace-7a15d0f11cf4")
 			(effects
 				(font
 					(size 1 1)
@@ -4726,6 +4908,19 @@
 				)
 			)
 		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e6ef094-090e-4692-b33f-d168fcb088b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/764cc30e-ef41-4ea8-a910-2e4e9d28aea8")
 		(sheetname "/")
 		(sheetfile "board.kicad_sch")
@@ -5003,6 +5198,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4bc3f171-ed40-4819-9678-685d6f740ec6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "Kailh CPG135301D03"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95b6b0af-054f-4b29-8625-37a4d2448f61")
 			(effects
 				(font
 					(size 1 1)
@@ -5403,6 +5611,20 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.1905)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb30daa8-4437-4fde-bd06-411f6f7c9855")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -5859,6 +6081,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8d145bb1-26ac-4e8f-bcd9-b365031a1c37")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/dbfec0ee-3528-4e6a-ac8d-67cb7dae5e59")
 		(sheetname "/board 3/")
@@ -6098,6 +6334,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "62947ac5-d9a2-42ee-a50d-13f4401eafb9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/56754eb1-ca1c-4a27-af7a-8820a6ce5727")
 		(sheetname "/board 3/")
@@ -6323,6 +6573,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GCT USB4105-GF-A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "afa7b077-d1fd-4d7a-8a3e-bd1304ca23b7")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -6721,6 +6985,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074R7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "edd1b709-99a0-472f-bd3c-893177675edf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/a240d682-490b-4f2a-b13e-eaf0d4f61bf5")
 		(sheetname "/")
@@ -6876,6 +7154,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5a2f3ddc-9bea-4f3c-8230-f17e3614928f")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -7347,6 +7639,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9babd5d-59af-4967-a354-c3bc0ffe25f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/26e9feab-96e9-4812-aa4e-a0e5b549d892")
 		(sheetname "/board 3/")
@@ -7586,6 +7892,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4ae74149-1191-4981-becc-d12d5e3a9b4e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/73fea899-d146-4b6b-b5b1-858cd5f10aab")
 		(sheetname "/board 3/")
@@ -7810,6 +8130,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0a1f9471-9144-44f7-9f32-9371f4361733")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d4cf48a8-56c3-48d3-8dfa-7f77651b3dab")
 		(sheetname "/")
@@ -7957,6 +8291,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4d081a89-c846-4486-ab70-ac4c9f2dfe8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -8136,6 +8484,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7e6289c2-a7b4-436c-8ba2-f071f51a5112")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "03009932-8ef6-4893-932e-8010f230020f")
 			(effects
 				(font
 					(size 1 1)
@@ -8467,6 +8829,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6e4a47c6-8158-49db-966f-c7127a3bce19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/8f70fbd5-93e2-428b-a31d-a9ead9230e9d")
 		(sheetname "/")
@@ -8758,6 +9134,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "54551935-4472-4b72-a811-ff2f7dfb3d70")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/c3018366-6c80-4537-a3e3-f9c7d9b26516")
 		(sheetname "/board 2/")
@@ -8933,6 +9323,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0dcccc12-a1a7-4360-9eb0-cc6b67c7bc60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0378a2cc-cd80-4086-8734-92d7135a1687")
 			(effects
 				(font
 					(size 1 1)
@@ -9247,6 +9651,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1aa2cb29-5d6c-4a5b-a0ab-0be7bb31b78d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/0d8156dc-c086-489f-8ac6-6905cbb50b83")
 		(sheetname "/board 3/")
@@ -9471,6 +9889,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07470RL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "87270000-714a-4396-a236-3567b2d2609c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/54d5d941-2da4-4009-a087-87ee91e96f57")
 		(sheetname "/")
@@ -9618,6 +10050,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Microchip MCP73831T-2ACI/MC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "88285dbe-fb2a-42b6-bb38-e1e281141b21")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -9994,6 +10440,20 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.1905)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "39eb9497-e505-41ef-a03e-e20bfb80e71f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -10435,6 +10895,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0aa4c26f-a6b8-4edc-89e5-cd2ac1009d17")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/f1bb3a4a-a8b4-4c82-a9ec-269694219c5c")
 		(sheetname "/")
@@ -10582,6 +11056,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-075K1L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2da95a6c-7900-45ca-b104-068b1c5b781a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -11057,6 +11545,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4b6211f3-1ea7-4183-b47d-fcaadfc9d071")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/c6183ef7-5595-4c24-b2e1-5d316225064a")
 		(sheetname "/")
@@ -11342,6 +11844,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "92488736-46fb-4633-b5c8-3a2591ff21d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d48cbb3a-3ffe-4933-ad7d-458c2861a960")
 			(effects
 				(font
 					(size 1 1)
@@ -12237,6 +12753,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d16932b9-638c-4cec-82cc-fa5b72645edb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/29f19a1f-7696-484e-a0f4-791b34616928")
 		(sheetname "/")
@@ -12528,6 +13058,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "59c64257-b9c1-4d47-b133-5ae2a05d636b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/00930756-dbcd-422e-9f6b-e7d504851dbb")
 		(sheetname "/")
@@ -12679,6 +13223,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d5514488-4326-47e4-a1a2-759a971dd5ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/b5db7c5e-8041-4829-b307-fa1bed6d77d0")
 		(sheetname "/board 2/")
@@ -12826,6 +13384,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo CC0603JRNPO9BN120"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e51400fc-ee73-4278-9de3-594bcb32bb29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -13092,6 +13664,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3d77335a-2f91-4a15-87f4-ca4ca9b2e28d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "65fd7fad-005d-4551-8135-542bcbd0f483")
 			(effects
 				(font
 					(size 1 1)
@@ -13662,6 +14248,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Bosch Sensortec BMA400"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bdc5f618-236c-4515-9a4a-29579ca4a1d0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/5ec94b00-1977-4d13-b153-9d74042b6189")
 		(sheetname "/board 2/")
 		(sheetfile "board2.kicad_sch")
@@ -13972,6 +14572,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e205e29c-c83a-4bf1-8144-949873836056")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/401e99fe-627e-428f-82f2-fc2f318f02d8")
 		(sheetname "/")
@@ -14119,6 +14733,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TDK MLZ1608M100WTD25"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "68f73753-6e09-4915-b84c-ce0fb0ae5241")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -14298,6 +14926,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "21a07d7b-3259-403e-acab-a9a0d824343a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "39ff3f4b-6a8c-465b-9caa-fc81f4704960")
 			(effects
 				(font
 					(size 1 1)
@@ -14612,6 +15254,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f514b5ea-9b93-4707-ad1f-4af4a63da8ca")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/fb7e7c64-1576-43fb-b706-b06b93f591fe")
 		(sheetname "/board 3/")
@@ -14860,6 +15516,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a33f7a30-000c-4642-b621-910ca257686c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5e621c45-22e7-48d7-bce6-a90e634f681a")
 			(effects
 				(font
 					(size 1 1)
@@ -15173,6 +15843,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Lite-On LTST-C191KRKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e39cca3-0a8f-4ac5-be3d-4fc6a06fa0dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/282f4b40-031d-485b-b21b-f1bc1c17a3f8")
 		(sheetname "/")
@@ -15371,6 +16055,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-0727RL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "234420c2-f1af-4d50-b4ed-7284d869c738")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -15639,6 +16337,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "JST S2B-PH-K-S(LF)(SN)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "87511654-bf3f-499b-b59b-466f14a9f14b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -16102,6 +16814,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a7e5e853-f175-4faf-9caa-85350ea364d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/3ba8f017-4d2c-4fd7-b15b-b09d435180ab")
 		(sheetname "/")
@@ -16391,6 +17117,20 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.1905)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "699d436b-eb28-4007-9d4a-fc1b59d88b1d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -16826,6 +17566,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d542d6bc-3a53-4b20-9db9-73793c18e3be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3d95c467-d0dc-4160-b966-84b7359adf6c")
 			(effects
 				(font
 					(size 1 1)
@@ -17396,6 +18150,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "156b818b-da1c-495b-ac77-583022c6ce07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ce16cc5c-b8de-47a6-b4ef-61b69bcb0bd5")
 		(sheetname "/")
@@ -17543,6 +18311,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-075K1L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a98ba057-30a1-4524-aae8-78b766ef7c20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -17698,6 +18480,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0559064e-bfde-4a65-9f88-8ddcca1893a1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/3a1a1d6d-192b-4f63-8e90-b6c2e0232aae")
 		(sheetname "/")
@@ -17845,6 +18641,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd92c48b-ad3e-4767-84e5-edb4adadf3c1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -18010,6 +18820,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a17bf3e9-cbec-43c3-8c98-6a3e210dbd1c")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -18263,6 +19087,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3ca85c93-62f4-4231-8303-6baafc11d7e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "311e23a9-a965-445a-ac0c-058c9c8576b2")
 			(effects
 				(font
 					(size 1 1)
@@ -18594,6 +19432,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1155972c-cc5f-48ef-bdef-0dff8d3a962a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/5f00bfb5-c08a-44ec-9a1e-e178da02254d")
 		(sheetname "/")
@@ -18909,6 +19761,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a84ecb0a-27ef-488f-a257-0a8a59de5db8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8ab81cc5-af02-4db9-867e-a3f947063fe7")
 			(effects
 				(font
 					(size 1 1)
@@ -19240,6 +20106,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "65584c87-bc82-4850-aeb7-b5dfc91e720c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/dfd9502b-922f-448f-b2d4-7a77238eb703")
 		(sheetname "/")
@@ -19531,6 +20411,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "336b7d5f-933e-4cdf-8212-0bb481303f78")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/42d3b523-c9a3-4d1b-a4f5-f128e41d9c56")
 		(sheetname "/")
@@ -19678,6 +20572,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-07100KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "582c222d-6361-4e4d-9543-b7d83f82a903")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -19857,6 +20765,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1b151609-348f-4d0f-9802-eda9db877708")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5428dd67-787c-4962-ba30-13b19b1bed52")
 			(effects
 				(font
 					(size 1 1)
@@ -20156,6 +21078,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "024a2a97-bd6a-4b16-bed2-a306ac121fb7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/7e54bcfb-fbfa-4cf4-93ca-9ec1a41be1ff")
 		(sheetname "/")
@@ -20307,6 +21243,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "40dd9427-dcae-4299-982e-eafa3c0fcede")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/2eaa5b04-5046-4b76-94be-2a28b4c40552")
 		(sheetname "/board 3/")
@@ -20454,6 +21404,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a9d42f4d-0923-4c1c-b96d-e6ba893909a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -20806,6 +21770,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bb3d6724-fec7-4a3c-8e99-5effd0e05450")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/487bc4eb-06e2-4f28-9492-2a8cd0c71ce5")
 		(sheetname "/")
@@ -21096,6 +22074,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Raytac MDBT50Q-1MV2"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5a1681c2-fc34-42a1-a789-fe4ec8199a1c")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -22031,6 +23023,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "68248409-d596-41e6-9114-d5ac13945ae1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/fd6a7f6f-6fca-4622-9f72-5514204d75d5")
 		(sheetname "/board 3/")
@@ -22182,6 +23188,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-0727RL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cae32033-d9fa-4a47-ae03-5bfb8e08218b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/d07d400f-21ee-421a-941e-1c5476613ef4")
 		(sheetname "/")
@@ -22329,6 +23349,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "STMicroelectronics USBLC6-2SC6"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9f33ef63-bd8b-4f76-9641-e603075bd4f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -22688,6 +23722,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "207b31e6-6867-47a2-ab96-a89d87bc11f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/adea12e1-628c-4414-aee6-bf6b33ba7add")
 		(sheetname "/")
@@ -22849,6 +23897,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7feb8c71-d8c4-4ed5-be78-9934a02a21f2")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -23072,6 +24134,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4b23b483-f614-41da-80fe-aa24cae1d8f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GCT FFC2B28-12-G"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f675c75a-80aa-4a64-9ea2-bf8db9fba9e1")
 			(effects
 				(font
 					(size 1 1)
@@ -23822,6 +24898,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1772816d-db3e-4894-a81c-0d7973fd9d87")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/d91ee8cb-d2b4-4035-8f27-33d47b8f175b")
 		(sheetname "/board 3/")
@@ -24042,6 +25132,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Texas Instruments TPS62842DGRR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "92b818ea-c0d3-49f3-8d58-e2ce71c590f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -24459,6 +25563,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-0721K5L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c285897a-933a-4815-a914-f9dff2871491")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/dfd174f7-ad51-46e0-8bad-521c7ddee0b0")
 		(sheetname "/board 2/")
@@ -24727,6 +25845,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8132a8a2-8ee7-4e5c-8466-0259f64011eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9b8e24a4-c78c-499f-9260-1705e0789eb1/bdfe8477-687a-4ea7-84aa-1d5aeac33c62")
 		(sheetname "/board 2/")
@@ -24876,6 +26008,20 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.1905)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c035e766-cf36-4ac2-b918-2a4f15d48f5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -25317,6 +26463,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4559a63d-67d2-463e-822b-3888d0158690")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/bdb109c4-b315-4f24-bc1a-9398168dbb31")
 		(sheetname "/")
@@ -25464,6 +26624,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-072KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d5b1e2f7-473a-498e-9a99-c4696a75d53e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -25629,6 +26803,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "df12b5f4-3348-49bb-94d5-3e4783080262")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -25858,6 +27046,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0f7b672c-dfd2-4d9c-97d4-f025f9f19f5a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/ad8bef4e-c676-4e5d-ac49-b6fa11e33594/d0fbf6d2-1575-402c-b51a-cdaa54d8962c")
 		(sheetname "/board 3/")
@@ -26019,6 +27221,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d1c2b2b5-785e-495f-94ce-e1d46e7de627")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -26248,6 +27464,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo CC0603JRNPO9BN120"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a152db0f-b0f9-4c52-b927-19150a47c469")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/7a5331bf-c2f4-4cfd-a9b3-687c3f2db476")
 		(sheetname "/")
@@ -26395,6 +27625,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "11e0bacc-7f4b-46a3-a3a3-8c5c2f9eb6f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -26574,6 +27818,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "617cbafc-2873-46c2-90a6-20d6c90c2a3d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "26150b3b-6b77-4093-ae1f-0bd4f0f6d00c")
 			(effects
 				(font
 					(size 1 1)
@@ -26861,6 +28119,20 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "57f53c1d-54d2-4dca-bb05-aab512b1be9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/add5b88e-ac84-445e-a44a-b4524073a71c")
 		(sheetname "/")
@@ -27036,6 +28308,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1f6bbdf8-db6b-477d-8963-5505cc08196d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "Vishay 1N4148W-E3-08"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "42739f33-1c77-4a07-af6a-6c254a3fcc10")
 			(effects
 				(font
 					(size 1 1)

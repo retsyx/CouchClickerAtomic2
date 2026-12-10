@@ -2485,6 +2485,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 144.78 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3cb170be-63fd-4d12-9c7a-f0be938adff3")
 		)
@@ -2556,6 +2567,17 @@
 			)
 		)
 		(property "Description" "TI LP5562 4-channel I2C LED driver, 0-25.5 mA constant-current sinks, 8-bit PWM, 2.7-5.5 V, DSBGA-12 (YQE)"
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
 			(at 152.4 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -2990,6 +3012,17 @@
 				)
 			)
 		)
+		(property "MPN" "Bosch Sensortec BMA400"
+			(at 60.96 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "05891587-8a35-4919-ae14-94a6d1a051da")
 		)
@@ -3413,6 +3446,17 @@
 				)
 			)
 		)
+		(property "MPN" "Yageo RC0603FR-07100KL"
+			(at 125.73 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "40c07de2-1dfa-416d-827f-7ddae4602b15")
 		)
@@ -3740,6 +3784,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E475KE11D"
+			(at 125.73 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "742d2394-841a-4ca0-8275-49e81341dd53")
 		)
@@ -3822,6 +3877,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 27.94 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1720d1b0-696e-4b5b-b241-6e3e77eaae13")
 		)
@@ -3893,6 +3959,17 @@
 			)
 		)
 		(property "Description" "TI TPS62842 750 mA step-down converter, 60 nA IQ, 1.8-6.5 V in, 1.8-3.6 V out set by a VSET resistor, output discharge, HVSSOP-8 (DGR)"
+			(at 152.4 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Texas Instruments TPS62842DGRR"
 			(at 152.4 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -4005,6 +4082,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GRM188R61E106MA73D"
+			(at 175.26 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "06b0dc21-611d-4067-8b13-f3469a594ef3")
 		)
@@ -4078,6 +4166,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 93.98 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM188R72A104KA35D"
+			(at 93.98 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4315,6 +4414,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 167.64 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0603FR-0721K5L"
 			(at 167.64 62.23 0)
 			(hide yes)
 			(show_name no)

@@ -2323,6 +2323,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 163.83 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c0b9eaae-2e32-4d53-9fdb-1108eec43211")
 		)
@@ -2405,6 +2416,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 163.83 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
 			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -2507,6 +2529,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 252.73 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c928c951-89a1-4ae0-9738-5e8387240640")
 		)
@@ -2578,6 +2611,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 218.44 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
 			(at 218.44 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2737,6 +2781,17 @@
 			)
 		)
 		(property "Description" "TI LP5562 4-channel I2C LED driver, 0-25.5 mA constant-current sinks, 8-bit PWM, 2.7-5.5 V, DSBGA-12 (YQE)"
+			(at 48.26 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
 			(at 48.26 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3013,6 +3068,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 163.83 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
 			(at 163.83 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -3348,6 +3414,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 74.93 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "77574d48-85f7-4540-9af4-1f6c7c9660c2")
 		)
@@ -3662,6 +3739,17 @@
 				)
 			)
 		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
+			(at 226.06 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A1"
 			(uuid "356ee7b3-22f8-4003-a482-8bfd582ef058")
 		)
@@ -3851,6 +3939,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 163.83 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
 			(at 163.83 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4097,6 +4196,17 @@
 				)
 			)
 		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
+			(at 40.64 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1650329b-4c10-41c2-bd6e-1844ca115477")
 		)
@@ -4179,6 +4289,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 252.73 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
 			(at 252.73 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -4281,6 +4402,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 252.73 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a0d13f68-95c2-4df5-af7c-bb641e7177d9")
 		)
@@ -4363,6 +4495,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 252.73 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Dialight 597-6901-607F"
 			(at 252.73 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4465,6 +4608,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 74.93 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0bd6ceb2-248b-4b10-83ef-2a94e2e1dc13")
 		)
@@ -4536,6 +4690,17 @@
 			)
 		)
 		(property "Description" "TI LP5562 4-channel I2C LED driver, 0-25.5 mA constant-current sinks, 8-bit PWM, 2.7-5.5 V, DSBGA-12 (YQE)"
+			(at 137.16 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Texas Instruments LP5562TME/NOPB"
 			(at 137.16 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4668,6 +4833,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 74.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0c6c4375-17b1-4cfd-be7f-ff72f56d96a3")
 		)
@@ -4760,6 +4936,17 @@
 				)
 			)
 		)
+		(property "MPN" "Dialight 597-6901-607F"
+			(at 74.93 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a116e3bf-5ae4-45aa-b636-4c934cfb9802")
 		)
@@ -4831,6 +5018,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 129.54 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GCM188R71C105KA64D"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
