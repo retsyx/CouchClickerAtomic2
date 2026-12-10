@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-12-09T20:18:10 ###
+### Footprint positions - created on 2026-12-09T23:11:42 ###
 ### Printed by KiCad version 10.0.6
 ## Unit = mm, Angle = deg.
 ## Side : All
@@ -18,10 +18,9 @@ C12       100nF                        C_0603_1608Metric                        
 C13       100nF                        C_0603_1608Metric                                          92.7375   -42.5000   90.0000  bottom
 C14       4.7uF                        C_0603_1608Metric                                         115.4800   -87.7500   90.0000  bottom
 C15       10uF                         C_0603_1608Metric                                         121.1250   -85.5800  180.0000  bottom
-C16       1uF                          C_0603_1608Metric                                         111.9750   -86.2000    0.0000  bottom
-C17       1uF                          C_0603_1608Metric                                         119.4750   -95.2000    0.0000  bottom
-C18       1uF                          C_0603_1608Metric                                         119.4750  -107.7000    0.0000  bottom
-C19       1uF                          C_0603_1608Metric                                         119.4750  -132.7000    0.0000  bottom
+C16       100nF                        C_0603_1608Metric                                         117.8750   -96.8500  180.0000  bottom
+C17       1uF                          C_0603_1608Metric                                         117.8750   -98.4000  180.0000  bottom
+C18       100nF                        C_0603_1608Metric                                         123.0000  -100.7250  -90.0000  bottom
 D1        1N4148W                      D_SOD-123                                                  83.6625   -36.4000   90.0000  bottom
 D2        1N4148W                      D_SOD-123                                                  80.6859   -69.7375   90.0000  bottom
 D3        1N4148W                      D_SOD-123                                                 103.3078   -69.7375   90.0000  bottom
@@ -74,18 +73,14 @@ R7        27                           R_0603_1608Metric                        
 R8        27                           R_0603_1608Metric                                         100.7488   -36.6000  -90.0000  bottom
 R9        21.5k_1%                     R_0603_1608Metric                                         120.7750   -90.8200  180.0000  bottom
 R10       100k                         R_0603_1608Metric                                         115.7000   -90.8200  180.0000  bottom
-R11       4.7k                         R_0603_1608Metric                                         116.4000   -35.8000  -90.0000  bottom
-R12       4.7k                         R_0603_1608Metric                                         119.6000   -35.8000  -90.0000  bottom
+R11       13.3k_1%                     R_0603_1608Metric                                         117.8250   -95.2000    0.0000  bottom
 R13       4.7                          R_0603_1608Metric                                         103.3500   -43.2000  180.0000  bottom
 U1        MDBT50Q-1MV2                 Raytac_MDBT50Q                                            109.1187   -28.7500  180.0000  bottom
 U2        MCP73831-2-MC                DFN-8-1EP_3x2mm_P0.5mm_EP1.7x1.4mm_EP-Pin6                120.3000  -160.4000  180.0000  bottom
 U3        TPS62842DGR                  MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm_FullPaste            119.5000   -88.2000  180.0000  bottom
 U4        BMA400                       LGA-12_2x2mm_P0.5mm                                        95.7375   -42.5000  180.0000  bottom
-U5        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               111.0000   -88.5000  180.0000  bottom
+U5        IS31FL3746A                  Lumissil_QFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm              122.0000   -96.6000  -90.0000  bottom
 U6        USBLC6-2SC6                  SOT-23-6                                                  109.1187  -153.5000   90.0000  bottom
-U7        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               118.5000   -97.5000  180.0000  bottom
-U8        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               118.5000  -110.0000  180.0000  bottom
-U9        LP5562TME                    Texas_DSBGA-12_1.65x1.25mm_Layout4x3_P0.4mm               118.5000  -135.0000  180.0000  bottom
 Y1        32.768KHz                    Crystal_SMD_3215-2Pin_3.2x1.5mm                           112.2375   -38.2900  180.0000  bottom
 SW1       SW_Power                     SW_Kailh_Choc_V2                                           78.1625   -35.9000  180.0000  top
 SW2       SW_F1                        SW_Kailh_Choc_V2                                           75.1859   -69.2375  180.0000  top
