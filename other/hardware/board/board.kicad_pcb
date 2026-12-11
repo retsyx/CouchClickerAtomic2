@@ -9,6 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Atomic Couch Clicker 2")
+		(rev "1.0")
 	)
 	(layers
 		(0 "F.Cu" signal)
