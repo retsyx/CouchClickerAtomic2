@@ -1,0 +1,36 @@
+{
+  "format": "key-plate-pcb-handoff",
+  "version": 1,
+  "design": "Layout - 1.50 select+back",
+  "units": "mm",
+  "frame": "Origin at the plate's top-left corner, seen from the keycap side; +x right, +y down (as in KiCad). x, y are centers; a key's is its switch center. In the STL export, x is the same and y = plate.height - y.",
+  "plate": { "width": 101.2375, "height": 139.3375, "thickness": 2, "margin": 14.9 },
+  "switch": { "pitch": 19.05, "plateCutout": 14.1 },
+  "matrix": { "rows": 5, "cols": 4 },
+  "keyFields": "ref: suggested reference, row by row; label: as in the design; wU, hU: keycap size in u (1 u = switch.pitch); rotation: degrees; stabilizer: needed for keys 2 u or larger, along their long side; row, col: a suggested key matrix, by layout row and then left to right",
+  "keys": [
+    { "ref": "SW1", "label": "Power", "x": 19.6625, "y": 14.9, "wU": 1.5, "hU": 1, "rotation": 0, "stabilizer": null, "row": 0, "col": 0 },
+    { "ref": "SW2", "label": "*", "x": 86.3375, "y": 14.9, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 0, "col": 1 },
+    { "ref": "SW3", "label": "F1", "x": 16.6859, "y": 48.2375, "wU": 1.1875, "hU": 1.5, "rotation": 0, "stabilizer": null, "row": 1, "col": 0 },
+    { "ref": "SW4", "label": "F2", "x": 39.3078, "y": 48.2375, "wU": 1.1875, "hU": 1.5, "rotation": 0, "stabilizer": null, "row": 1, "col": 1 },
+    { "ref": "SW5", "label": "F3", "x": 61.9297, "y": 48.2375, "wU": 1.1875, "hU": 1.5, "rotation": 0, "stabilizer": null, "row": 1, "col": 2 },
+    { "ref": "SW6", "label": "F4", "x": 84.5516, "y": 48.2375, "wU": 1.1875, "hU": 1.5, "rotation": 0, "stabilizer": null, "row": 1, "col": 3 },
+    { "ref": "SW7", "label": "Back", "x": 26.8063, "y": 79.1938, "wU": 1.5, "hU": 1, "rotation": 0, "stabilizer": null, "row": 2, "col": 0 },
+    { "ref": "SW8", "label": "Up", "x": 50.6188, "y": 79.1938, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 2, "col": 1 },
+    { "ref": "SW9", "label": "Select", "x": 74.4313, "y": 79.1938, "wU": 1.5, "hU": 1, "rotation": 0, "stabilizer": null, "row": 2, "col": 2 },
+    { "ref": "SW10", "label": "Left", "x": 31.5688, "y": 98.2438, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 3, "col": 0 },
+    { "ref": "SW11", "label": "Down", "x": 50.6188, "y": 98.2438, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 3, "col": 1 },
+    { "ref": "SW12", "label": "Right", "x": 69.6688, "y": 98.2438, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 3, "col": 2 },
+    { "ref": "SW13", "label": "Home", "x": 22.0438, "y": 124.4375, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 4, "col": 0 },
+    { "ref": "SW14", "label": "Mute", "x": 41.0938, "y": 124.4375, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 4, "col": 1 },
+    { "ref": "SW15", "label": "Vol -", "x": 60.1438, "y": 124.4375, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 4, "col": 2 },
+    { "ref": "SW16", "label": "Vol +", "x": 79.1938, "y": 124.4375, "wU": 1, "hU": 1, "rotation": 0, "stabilizer": null, "row": 4, "col": 3 }
+  ],
+  "slotFields": "Cutouts in the plate that are not keys, e.g. for a ScreenKey ribbon cable. wMm, hMm: cutout size; key: the key whose footprint holds the slot's center, or null",
+  "slots": [
+    { "ref": "SLOT1", "x": 16.6859, "y": 38.7125, "wMm": 8, "hMm": 1.5, "key": "SW3" },
+    { "ref": "SLOT2", "x": 39.3078, "y": 38.7125, "wMm": 8, "hMm": 1.5, "key": "SW4" },
+    { "ref": "SLOT3", "x": 61.9297, "y": 38.7125, "wMm": 8, "hMm": 1.5, "key": "SW5" },
+    { "ref": "SLOT4", "x": 84.5516, "y": 38.7125, "wMm": 8, "hMm": 1.5, "key": "SW6" }
+  ]
+}

@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the centre of the connector body, where placement files need it: place on B.Cu, rotation 0, 9.84 mm south of the switch centre, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 8.93 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
+	(descr "ScreenKey ribbon slot plus GCT FFC2B28-12-G (0.5 mm, back-flip, dual contact, H=1.0) on the back, on opposite sides of a Kailh Choc V2 key switch. Origin at the centre of the connector body, where placement files need it: place on B.Cu, rotation 0, 9.84 mm south of the switch centre, with the switch at 180 deg (pins on the slot side). Drawn for a top/bottom flip. Slot centre 9.525 mm north of the switch centre, connector cable entry 8.4 mm south, facing the slot; both provisional until measured with a real Choc V2. Pads are numbered as the GCT pins: ribbon conductor n lands on pin 13-n. The silkscreen 1 and 12 are the ribbon's conductor numbers.")
 	(tags "FPC FFC connector slot ScreenKey GCT FFC2B28")
 	(property "Reference" "REF**"
 		(at 0 -3.26 0)
@@ -52,8 +52,8 @@
 		)
 	)
 	(fp_line
-		(start -3.5 18.019688)
-		(end 3.5 18.019688)
+		(start -3.5 18.615)
+		(end 3.5 18.615)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -62,9 +62,9 @@
 		(uuid "aeb8c17d-bfbb-4deb-9674-fa9df2a1d543")
 	)
 	(fp_arc
-		(start 3.5 18.019688)
-		(mid 3.853553 18.166134)
-		(end 4 18.519688)
+		(start 3.5 18.615)
+		(mid 3.853553 18.761446)
+		(end 4 19.115)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -73,8 +73,8 @@
 		(uuid "096fb5e9-5944-4da4-89fe-08c95dcf7793")
 	)
 	(fp_line
-		(start 4 18.519688)
-		(end 4 19.019688)
+		(start 4 19.115)
+		(end 4 19.615)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -83,9 +83,9 @@
 		(uuid "3366f931-8f10-474e-b11a-d34829f13f61")
 	)
 	(fp_arc
-		(start 4 19.019688)
-		(mid 3.853553 19.373241)
-		(end 3.5 19.519688)
+		(start 4 19.615)
+		(mid 3.853553 19.968553)
+		(end 3.5 20.115)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -94,8 +94,8 @@
 		(uuid "3a311371-e65d-4b3f-876d-9c2cb9d3dc8e")
 	)
 	(fp_line
-		(start 3.5 19.519688)
-		(end -3.5 19.519688)
+		(start 3.5 20.115)
+		(end -3.5 20.115)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -104,9 +104,9 @@
 		(uuid "66111de3-f123-4549-a525-ece88283cb67")
 	)
 	(fp_arc
-		(start -3.5 19.519688)
-		(mid -3.853553 19.373241)
-		(end -4 19.019688)
+		(start -3.5 20.115)
+		(mid -3.853553 19.968553)
+		(end -4 19.615)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -115,8 +115,8 @@
 		(uuid "4de3ec88-cdc0-4d60-b38e-38180abbbc95")
 	)
 	(fp_line
-		(start -4 19.019688)
-		(end -4 18.519688)
+		(start -4 19.615)
+		(end -4 19.115)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -125,9 +125,9 @@
 		(uuid "84cdfdc7-5509-4c5b-b135-87677ab8364a")
 	)
 	(fp_arc
-		(start -4 18.519688)
-		(mid -3.853553 18.166134)
-		(end -3.5 18.019688)
+		(start -4 19.115)
+		(mid -3.853553 18.761446)
+		(end -3.5 18.615)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -187,7 +187,7 @@
 	)
 	(fp_line
 		(start 3.25 1.44)
-		(end 3.25 18.019688)
+		(end 3.25 18.615)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -196,8 +196,8 @@
 		(uuid "f024eddc-b263-476a-945a-a483985a5ca3")
 	)
 	(fp_line
-		(start 3.25 18.019688)
-		(end -3.25 18.019688)
+		(start 3.25 18.615)
+		(end -3.25 18.615)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -206,7 +206,7 @@
 		(uuid "da6d5085-4ca9-4e99-af4b-68aa59752335")
 	)
 	(fp_line
-		(start -3.25 18.019688)
+		(start -3.25 18.615)
 		(end -3.25 1.44)
 		(stroke
 			(width 0.1)
@@ -269,7 +269,7 @@
 	)
 	(fp_line
 		(start 3.5 1.44)
-		(end 3.5 17.719688)
+		(end 3.5 18.315)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -278,8 +278,8 @@
 		(uuid "a1ae10af-9e00-4111-a4ba-adb355e4cf64")
 	)
 	(fp_line
-		(start 3.5 17.719688)
-		(end 4.3 17.719688)
+		(start 3.5 18.315)
+		(end 4.3 18.315)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -288,8 +288,8 @@
 		(uuid "c72b52d1-1adf-436b-b159-7be018350252")
 	)
 	(fp_line
-		(start 4.3 17.719688)
-		(end 4.3 19.819688)
+		(start 4.3 18.315)
+		(end 4.3 20.415)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -298,8 +298,8 @@
 		(uuid "95121446-2dff-4ae7-aa44-b7562dcf26a7")
 	)
 	(fp_line
-		(start 4.3 19.819688)
-		(end -4.3 19.819688)
+		(start 4.3 20.415)
+		(end -4.3 20.415)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -308,8 +308,8 @@
 		(uuid "800b9157-f552-45f2-8e4c-1be6ea14b41a")
 	)
 	(fp_line
-		(start -4.3 19.819688)
-		(end -4.3 17.719688)
+		(start -4.3 20.415)
+		(end -4.3 18.315)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -318,8 +318,8 @@
 		(uuid "75c5af18-93be-4071-9b36-d1535cb49940")
 	)
 	(fp_line
-		(start -4.3 17.719688)
-		(end -3.5 17.719688)
+		(start -4.3 18.315)
+		(end -3.5 18.315)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -328,7 +328,7 @@
 		(uuid "7e583d98-0f36-45a8-b834-14083bf775f1")
 	)
 	(fp_line
-		(start -3.5 17.719688)
+		(start -3.5 18.315)
 		(end -3.5 1.44)
 		(stroke
 			(width 0.05)
